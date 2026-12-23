@@ -18,6 +18,7 @@ body{position:fixed;inset:0;font-family:Sora,system-ui,sans-serif;-webkit-text-s
 [data-step="1"]{--c:#7cbcff;--n:77,155,255}[data-step="2"]{--c:#ffd54a;--n:255,196,40}[data-step="3"]{--c:#ff93cb;--n:255,111,184}[data-step="4"]{--c:#58e69b;--n:53,217,127}
 #world,#flat,#shade{position:absolute;inset:0;width:100%;height:100%;display:block}
 #world{opacity:0;transition:opacity .9s ease-out;cursor:grab}#world.on{opacity:1}#world.held{cursor:grabbing}.blink #world,.blink #flat{opacity:.25;transition-duration:.09s}
+@property --push{syntax:'<length>';inherits:true;initial-value:0px}
 #flat{object-fit:cover;object-position:100% 50%;transition:opacity .25s}#flat[hidden]{display:none}
 #shade{pointer-events:none;background:linear-gradient(0deg,rgba(5,8,18,.82) 0,rgba(5,8,18,.55) 6%,transparent 15%),linear-gradient(90deg,rgba(5,8,18,.9) 0,rgba(5,8,18,.88) 20%,rgba(5,8,18,.82) 28%,rgba(5,8,18,.7) 34%,rgba(5,8,18,.53) 38%,rgba(5,8,18,.3) 42%,rgba(5,8,18,.13) 45%,rgba(5,8,18,.04) 48%,transparent 51%);transition:opacity .6s}.over #shade,.far #shade{opacity:0}
 main{position:absolute;inset:0;pointer-events:none}
@@ -27,6 +28,10 @@ main{position:absolute;inset:0;pointer-events:none}
 .l{position:absolute;top:calc(19.5vh + clamp(14px,1.5vw,30px)*3.1);left:0;font-weight:700;font-size:clamp(17px,1.95vw,42px);line-height:1.2;color:var(--c);white-space:nowrap}
 .t{position:absolute;top:calc(19.5vh + clamp(14px,1.5vw,30px)*3.1 + clamp(17px,1.95vw,42px)*1.95);left:0;width:100%;font-weight:600;font-size:var(--fs,2.6vw);line-height:1.27;letter-spacing:-.012em;text-wrap:pretty}
 .line .t{font-weight:600}
+.t h2{font-size:1em;font-weight:600}.t p{position:relative;padding-left:.85em;margin-top:.62em;font-weight:600}.t p:first-child{margin-top:0}.t p:before{content:'';position:absolute;left:0;top:.44em;width:.36em;height:.36em;border-radius:50%;background:var(--c);box-shadow:0 0 .5em rgba(var(--n),.9)}
+.t>*{transition:opacity .5s}.t>.wait{opacity:.3;transition:none}.t p:before{transition:background .4s,box-shadow .4s}.t p.wait:before{background:rgba(var(--n),.4);box-shadow:none}
+@keyframes lit{35%{box-shadow:0 0 .5em .16em rgba(var(--n),.9);scale:1.5}}.t .lit:before{animation:lit .9s ease-out}
+.link .k{letter-spacing:.06em}.link .t{font-weight:600;top:calc(19.5vh + clamp(14px,1.5vw,30px)*2.4)}
 .cover h1{position:absolute;top:50%;left:0;translate:0 -54%;font-size:min(5.2vw,12vh);line-height:1.04;font-weight:800;letter-spacing:-.03em}
 .cover .s{display:block;font-size:.43em;letter-spacing:0;font-weight:700;color:var(--c);margin-bottom:.62em}
 .cover .w{display:block;word-spacing:100vw}
@@ -42,7 +47,7 @@ footer{position:absolute;left:0;right:0;bottom:0;padding:0 max(2.2vw,env(safe-ar
 nav{flex:1;display:flex;gap:10px;min-width:0}
 nav a{flex:var(--g) 1 0;display:flex;gap:3px;height:44px;align-items:center;outline-offset:2px;border-radius:6px;min-width:0}
 nav i{flex:1;height:5px;border-radius:3px;background:rgba(var(--n),.45);transition:background .3s,height .3s,box-shadow .3s;min-width:0}
-nav i.big{flex:1.9}
+nav i.big{flex:1.9}nav i.dot{flex:0 0 5px;border-radius:50%}nav i.dot.now{flex-basis:9px}
 nav i.done{background:rgba(var(--n),.95)}nav i.now{background:#fff;height:9px;box-shadow:0 0 12px 1px rgba(var(--n),.95)}
 @media (hover:hover){nav a:hover i{height:8px}button:hover{background:rgba(160,190,255,.2)}}
 .keys{display:flex;gap:6px}
@@ -54,18 +59,19 @@ button .b{display:none;fill:currentColor}button[aria-pressed=true] .a{display:no
 #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* screens that are taller than wide: the picture is on top, the words are under it */
 @media (max-aspect-ratio:49/50){
- #shade{background:linear-gradient(0deg,rgba(5,8,18,.93) 0,rgba(5,8,18,.88) 38%,rgba(5,8,18,.5) 47%,transparent 55%)}
+ #shade{background:linear-gradient(0deg,rgba(5,8,18,.93) 0,rgba(5,8,18,.88) 38%,rgba(5,8,18,.5) 47%,transparent 55%);transform:translateY(var(--push));transition:opacity .6s,transform .5s}
  #flat{height:56%;object-position:86% 50%}
  .slide{left:6vw;width:88vw}
- .k{top:51.5vh;top:51.5dvh;font-size:clamp(14px,3.5vw,26px)}
- .l{top:calc(51.5dvh + clamp(14px,3.5vw,26px)*2.05);font-size:clamp(16px,4.7vw,36px)}
- .t{top:calc(51.5dvh + clamp(14px,3.5vw,26px)*2.05 + clamp(16px,4.7vw,36px)*1.65);line-height:1.26}
+ .k{top:51.5vh;top:calc(51.5dvh + var(--push));font-size:clamp(14px,3.5vw,26px)}
+ .l{top:calc(51.5dvh + var(--push) + clamp(14px,3.5vw,26px)*2.05);font-size:clamp(16px,4.7vw,36px)}
+ .t{top:calc(51.5dvh + var(--push) + clamp(14px,3.5vw,26px)*2.05 + clamp(16px,4.7vw,36px)*1.65);line-height:1.26}
+ .link .t{top:calc(51.5dvh + var(--push) + clamp(14px,3.5vw,26px)*2.2)}
  .cover h1{top:72%;font-size:min(11.6vw,8.6vh)}
  footer{padding-left:6vw;padding-right:4vw;gap:4vw}nav{gap:6px}nav a{gap:1.5px}
 }
 @media (max-width:560px){.keys{gap:4px}#full,#hold{display:none}nav a{gap:1px}}
 @media (max-height:460px) and (min-aspect-ratio:1/1){.k{top:9vh}.l{top:calc(9vh + 32px)}.t{top:calc(9vh + 32px + 30px)}footer{padding-bottom:max(2px,env(safe-area-inset-bottom))}}
-@media (prefers-reduced-motion:reduce){.fresh .k,.fresh .l,.fresh .t,.cover.fresh h1{animation:none}#hold{display:none}}
+@media (prefers-reduced-motion:reduce){.fresh .k,.fresh .l,.fresh .t,.cover.fresh h1,.t .lit:before{animation:none}#hold{display:none}}
 @media (forced-colors:active){nav i{border:1px solid}nav i.now{background:Highlight}}
 </style>
 </head>
@@ -74,64 +80,46 @@ button .b{display:none;fill:currentColor}button[aria-pressed=true] .a{display:no
 <img id="flat" alt="" aria-hidden="true" hidden>
 <div id="shade" aria-hidden="true"></div>
 <main>
-<section class="slide cover on" id="step-1" data-step="1" data-set="" data-title="STEP 1: Manual Work"><h1><span class="s"><span class="e">🟦</span> STEP 1: </span><span class="w">Manual Work</span></h1></section>
-<section class="slide intro" id="step-1a" data-step="1" data-set="step-1a" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <h2 class="t">Identify ALL deliverables listed within the RFP, plus any work it needs but doesn't list (meetings, reports, guides, testing), and extract all relevant details about each deliverable to determine:</h2></section>
-<section class="slide line" id="step-1a-1" data-step="1" data-set="step-1a" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Specific deliverable classification.</p></section>
-<section class="slide line" id="step-1a-2" data-step="1" data-set="step-1a" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Quantity of each deliverable (from the RFP, or our estimate if it gives no number).</p></section>
-<section class="slide line" id="step-1a-3" data-step="1" data-set="step-1a" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Tasks required to complete said deliverable.</p></section>
-<section class="slide line" id="step-1a-4" data-step="1" data-set="step-1a" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Worker type required to complete each task, with the number of people and their level (senior, mid, junior).</p></section>
-<section class="slide line" id="step-1a-5" data-step="1" data-set="step-1a" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Cost per hour for said worker type.</p></section>
-<section class="slide line" id="step-1a-6" data-step="1" data-set="step-1a" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Typical amount of time required to complete each task.</p></section>
-<section class="slide line" id="step-1a-7" data-step="1" data-set="step-1a" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Contract length, plus any travel, materials, extra languages and software the RFP orders.</p></section>
-<section class="slide intro" id="step-1b" data-step="1" data-set="step-1b" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <h2 class="t">Calculate the full cost of completing each deliverable manually using benchmarks + math:</h2></section>
-<section class="slide line" id="step-1b-1" data-step="1" data-set="step-1b" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <p class="t">Use the RFP's own hours, people and dates first. Benchmark only what it doesn't state.</p></section>
-<section class="slide line" id="step-1b-2" data-step="1" data-set="step-1b" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <p class="t">Benchmark the labor hours required to complete each deliverable (quantity × hours for its tasks).</p></section>
-<section class="slide line" id="step-1b-3" data-step="1" data-set="step-1b" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <p class="t">Benchmark the hourly cost of hiring the appropriate worker type.</p></section>
-<section class="slide line" id="step-1b-4" data-step="1" data-set="step-1b" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <p class="t">Calculate the total labor cost per deliverable (labor hours × hourly cost).</p></section>
-<section class="slide line" id="step-1b-5" data-step="1" data-set="step-1b" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <p class="t">Calculate the total manual labor cost across all deliverables.</p></section>
-<section class="slide line" id="step-1b-6" data-step="1" data-set="step-1b" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <p class="t">Give every request an answer: priced, priced on our guess, inside another line, optional, or not in this price. Show anything we can't price yet in red.</p></section>
-<section class="slide cover" id="step-2" data-step="2" data-set="" data-title="STEP 2: Ignite Eligibility"><h1><span class="s"><span class="e">🟨</span> STEP 2: </span><span class="w">Ignite Eligibility</span></h1></section>
-<section class="slide intro" id="step-2a" data-step="2" data-set="step-2a" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <h2 class="t">Review the manual work outputs produced in Step 1:</h2></section>
-<section class="slide line" id="step-2a-1" data-step="2" data-set="step-2a" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Review each deliverable and its classification.</p></section>
-<section class="slide line" id="step-2a-2" data-step="2" data-set="step-2a" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <p class="t">Review the associated tasks, worker type, labor hours, and cost.</p></section>
-<section class="slide intro" id="step-2b" data-step="2" data-set="step-2b" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <h2 class="t">Determine which deliverables can be Ignite enabled:</h2></section>
-<section class="slide line" id="step-2b-1" data-step="2" data-set="step-2b" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <p class="t">Check the customer's rules on AI and software first. If they ban the tool, show no saving and name the page.</p></section>
-<section class="slide line" id="step-2b-2" data-step="2" data-set="step-2b" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <p class="t">Review the Ignite repository and front end for evidence of existing capabilities.</p></section>
-<section class="slide line" id="step-2b-3" data-step="2" data-set="step-2b" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <p class="t">Map verified Ignite capabilities to each deliverable and its tasks.</p></section>
-<section class="slide line" id="step-2b-4" data-step="2" data-set="step-2b" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <p class="t">Classify deliverables as fully eligible, partially eligible, or ineligible.</p></section>
-<section class="slide line" id="step-2b-5" data-step="2" data-set="step-2b" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <p class="t">No tool, no cut: hours only drop where a verified Ignite tool really does that job.</p></section>
-<section class="slide line" id="step-2b-6" data-step="2" data-set="step-2b" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <p class="t">Keep meetings, status reports and project management ineligible. They cost the same both ways.</p></section>
-<section class="slide intro" id="step-2c" data-step="2" data-set="step-2c" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <h2 class="t">Estimate the human labor hours required to complete each Ignite-enabled deliverable:</h2></section>
-<section class="slide line" id="step-2c-1" data-step="2" data-set="step-2c" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <p class="t">Conduct mock simulations of the deliverable creation process using Ignite.</p></section>
-<section class="slide line" id="step-2c-2" data-step="2" data-set="step-2c" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <p class="t">Estimate active human labor hours for prompting, interacting with the interface, monitoring, reviewing, and correcting outputs.</p></section>
-<section class="slide line" id="step-2c-3" data-step="2" data-set="step-2c" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <p class="t">Distinguish total AI execution time from active human labor time.</p></section>
-<section class="slide line" id="step-2c-4" data-step="2" data-set="step-2c" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <p class="t">Account for any remaining manual work.</p></section>
-<section class="slide line" id="step-2c-5" data-step="2" data-set="step-2c" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <p class="t">Keep every role. Only the hours change.</p></section>
-<section class="slide line" id="step-2c-6" data-step="2" data-set="step-2c" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <p class="t">Label these hours as estimates. When a real time is approved, it replaces the estimate, whether the price goes up or down.</p></section>
-<section class="slide cover" id="step-3" data-step="3" data-set="" data-title="STEP 3: Labor Optimization"><h1><span class="s"><span class="e">🩷</span> STEP 3: </span><span class="w">Labor Optimization</span></h1></section>
-<section class="slide intro" id="step-3a" data-step="3" data-set="step-3a" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">🧮</span> STEP A:</p> <h2 class="t">Calculate the labor reduction per deliverable:</h2></section>
-<section class="slide line" id="step-3a-1" data-step="3" data-set="step-3a" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">🧮</span> STEP A:</p> <p class="t">Compare benchmarked manual labor hours against estimated Ignite-enabled human labor hours.</p></section>
-<section class="slide line" id="step-3a-2" data-step="3" data-set="step-3a" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">🧮</span> STEP A:</p> <p class="t">Calculate total human labor hours saved.</p></section>
-<section class="slide line" id="step-3a-3" data-step="3" data-set="step-3a" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">🧮</span> STEP A:</p> <p class="t">Calculate the percentage reduction in human labor hours.</p></section>
-<section class="slide line" id="step-3a-4" data-step="3" data-set="step-3a" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">🧮</span> STEP A:</p> <p class="t">Hold back any saving we can't show an Ignite tool for. It comes back only when a tool is named and a real timing proves it.</p></section>
-<section class="slide intro" id="step-3b" data-step="3" data-set="step-3b" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">💵</span> STEP B:</p> <h2 class="t">Calculate the cost reduction per deliverable:</h2></section>
-<section class="slide line" id="step-3b-1" data-step="3" data-set="step-3b" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">💵</span> STEP B:</p> <p class="t">Calculate Ignite-enabled labor costs using the appropriate worker types and hourly rates.</p></section>
-<section class="slide line" id="step-3b-2" data-step="3" data-set="step-3b" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">💵</span> STEP B:</p> <p class="t">Include applicable Ignite usage costs (what it costs to generate the drafts) and remaining manual labor costs without double-counting.</p></section>
-<section class="slide line" id="step-3b-3" data-step="3" data-set="step-3b" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">💵</span> STEP B:</p> <p class="t">Subtract the total Ignite-enabled cost from the original manual labor cost.</p></section>
-<section class="slide line" id="step-3b-4" data-step="3" data-set="step-3b" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">💵</span> STEP B:</p> <p class="t">Calculate the percentage cost reduction per deliverable and across all deliverables.</p></section>
-<section class="slide cover" id="step-4" data-step="4" data-set="" data-title="STEP 4: Price Savings"><h1><span class="s"><span class="e">🟩</span> STEP 4: </span><span class="w">Price Savings</span></h1></section>
-<section class="slide intro" id="step-4a" data-step="4" data-set="step-4a" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">🧾</span> STEP A:</p> <h2 class="t">Turn both costs into prices:</h2></section>
-<section class="slide line" id="step-4a-1" data-step="4" data-set="step-4a" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">🧾</span> STEP A:</p> <p class="t">Apply the same multiplier and the same fee to the base pay on both sides.</p></section>
-<section class="slide line" id="step-4a-2" data-step="4" data-set="step-4a" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">🧾</span> STEP A:</p> <p class="t">Add infrastructure on top, in three lines: LMS hosting (same both ways), Ignite hosting (its server), and Ignite usage (already counted in Step 3, so don't add it twice).</p></section>
-<section class="slide line" id="step-4a-3" data-step="4" data-set="step-4a" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">🧾</span> STEP A:</p> <p class="t">List any other costs under those lines, so the total adds up.</p></section>
-<section class="slide intro" id="step-4b" data-step="4" data-set="step-4b" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">💰</span> STEP B:</p> <h2 class="t">Use that to show the price savings with Ignite:</h2></section>
-<section class="slide line" id="step-4b-1" data-step="4" data-set="step-4b" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">💰</span> STEP B:</p> <p class="t">Show both totals side by side: by hand and with Ignite.</p></section>
-<section class="slide line" id="step-4b-2" data-step="4" data-set="step-4b" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">💰</span> STEP B:</p> <p class="t">Show the saving three ways: the deliverables Ignite makes, the whole course build, and the whole price.</p></section>
-<section class="slide line" id="step-4b-3" data-step="4" data-set="step-4b" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">💰</span> STEP B:</p> <p class="t">If there's no saving, or the Ignite server uses it up, say so in one sentence.</p></section>
-<section class="slide line" id="step-4b-4" data-step="4" data-set="step-4b" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">💰</span> STEP B:</p> <p class="t">Compare both prices with what the customer actually awarded, when there's a public record.</p></section>
+<section class="slide link on" id="link-start" data-step="1" data-set="" data-parts="" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span><span class="e">🟨</span><span class="e">🩷</span><span class="e">🟩</span> STEPS 1 TO 4</p> <p class="t">An RFP asks for deliverables. These 4 steps price them twice: by hand, then with Ignite. The difference is the saving.</p></section>
+<section class="slide cover" id="step-1" data-step="1" data-set="" data-parts="" data-title="STEP 1: Manual Work"><h1><span class="s"><span class="e">🟦</span> STEP 1: </span><span class="w">Manual Work</span></h1></section>
+<section class="slide intro" id="step-1a" data-step="1" data-set="step-1a" data-parts="step-1a step-1a-1" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <div class="t"><h2>Identify ALL deliverables listed within the RFP, plus any work it needs but doesn't list (meetings, reports, guides, testing), and extract all relevant details about each deliverable to determine:</h2><p>Specific deliverable classification.</p></div></section>
+<section class="slide line" id="step-1a-2" data-step="1" data-set="step-1a" data-parts="step-1a-2 step-1a-3" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <div class="t"><p>Quantity of each deliverable (from the RFP, or our estimate if it gives no number).</p><p>Tasks required to complete said deliverable.</p></div></section>
+<section class="slide line" id="step-1a-4" data-step="1" data-set="step-1a" data-parts="step-1a-4 step-1a-5" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <div class="t"><p>Worker type required to complete each task, with the number of people and their level (senior, mid, junior).</p><p>Cost per hour for said worker type.</p></div></section>
+<section class="slide line" id="step-1a-6" data-step="1" data-set="step-1a" data-parts="step-1a-6 step-1a-7" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <div class="t"><p>Typical amount of time required to complete each task.</p><p>Contract length, plus any travel, materials, extra languages and software the RFP orders.</p></div></section>
+<section class="slide link" id="link-1a" data-step="1" data-set="" data-parts="" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP A → STEP B</p> <p class="t">Step A lists what we need to know. Step B fills in the numbers. A benchmark is the usual hours or pay for a task, from a public source.</p></section>
+<section class="slide intro" id="step-1b" data-step="1" data-set="step-1b" data-parts="step-1b step-1b-1" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <div class="t"><h2>Calculate the full cost of completing each deliverable manually using benchmarks + math:</h2><p>Use the RFP's own hours, people and dates first. Benchmark only what it doesn't state.</p></div></section>
+<section class="slide line" id="step-1b-2" data-step="1" data-set="step-1b" data-parts="step-1b-2 step-1b-3" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <div class="t"><p>Benchmark the labor hours required to complete each deliverable (quantity × hours for its tasks).</p><p>Benchmark the hourly cost of hiring the appropriate worker type.</p></div></section>
+<section class="slide line" id="step-1b-4" data-step="1" data-set="step-1b" data-parts="step-1b-4 step-1b-5" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <div class="t"><p>Calculate the total labor cost per deliverable (labor hours × hourly cost).</p><p>Calculate the total manual labor cost across all deliverables.</p></div></section>
+<section class="slide line" id="step-1b-6" data-step="1" data-set="step-1b" data-parts="step-1b-6" data-title="STEP 1: Manual Work"><p class="k"><span class="e">🟦</span> STEP 1: Manual Work</p> <p class="l"><span class="e">🧮</span> STEP B:</p> <p class="t">Give every request an answer: priced, priced on our guess, inside another line, optional, or not in this price. Show anything we can't price yet in red.</p></section>
+<section class="slide cover" id="step-2" data-step="2" data-set="" data-parts="" data-title="STEP 2: Ignite Eligibility"><h1><span class="s"><span class="e">🟨</span> STEP 2: </span><span class="w">Ignite Eligibility</span></h1></section>
+<section class="slide intro" id="step-2a" data-step="2" data-set="step-2a" data-parts="step-2a step-2a-1 step-2a-2" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">🔍</span> STEP A:</p> <div class="t"><h2>Review the manual work outputs produced in Step 1:</h2><p>Review each deliverable and its classification.</p><p>Review the associated tasks, worker type, labor hours, and cost.</p></div></section>
+<section class="slide intro" id="step-2b" data-step="2" data-set="step-2b" data-parts="step-2b step-2b-1" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <div class="t"><h2>Determine which deliverables can be Ignite enabled:</h2><p>Check the customer's rules on AI and software first. If they ban the tool, show no saving and name the page.</p></div></section>
+<section class="slide line" id="step-2b-2" data-step="2" data-set="step-2b" data-parts="step-2b-2 step-2b-3" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <div class="t"><p>Review the Ignite repository and front end for evidence of existing capabilities.</p><p>Map verified Ignite capabilities to each deliverable and its tasks.</p></div></section>
+<section class="slide line" id="step-2b-4" data-step="2" data-set="step-2b" data-parts="step-2b-4 step-2b-5" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <div class="t"><p>Classify deliverables as fully eligible, partially eligible, or ineligible.</p><p>No tool, no cut: hours only drop where a verified Ignite tool really does that job.</p></div></section>
+<section class="slide line" id="step-2b-6" data-step="2" data-set="step-2b" data-parts="step-2b-6" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⚡</span> STEP B:</p> <p class="t">Keep meetings, status reports and project management ineligible. They cost the same both ways.</p></section>
+<section class="slide link" id="link-2b" data-step="2" data-set="" data-parts="" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP B → STEP C</p> <p class="t">Fully and partially eligible deliverables are now Ignite-enabled, so they get new hours. Ineligible ones keep their hours from Step 1.</p></section>
+<section class="slide intro" id="step-2c" data-step="2" data-set="step-2c" data-parts="step-2c step-2c-1" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <div class="t"><h2>Estimate the human labor hours required to complete each Ignite-enabled deliverable:</h2><p>Conduct mock simulations of the deliverable creation process using Ignite.</p></div></section>
+<section class="slide line" id="step-2c-2" data-step="2" data-set="step-2c" data-parts="step-2c-2 step-2c-3" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <div class="t"><p>Estimate active human labor hours for prompting, interacting with the interface, monitoring, reviewing, and correcting outputs.</p><p>Distinguish total AI execution time from active human labor time.</p></div></section>
+<section class="slide line" id="step-2c-4" data-step="2" data-set="step-2c" data-parts="step-2c-4 step-2c-5" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <div class="t"><p>Account for any remaining manual work.</p><p>Keep every role. Only the hours change.</p></div></section>
+<section class="slide line" id="step-2c-6" data-step="2" data-set="step-2c" data-parts="step-2c-6" data-title="STEP 2: Ignite Eligibility"><p class="k"><span class="e">🟨</span> STEP 2: Ignite Eligibility</p> <p class="l"><span class="e">⏱️</span> STEP C:</p> <p class="t">Label these hours as estimates. When a real time is approved, it replaces the estimate, whether the price goes up or down.</p></section>
+<section class="slide link" id="link-2c" data-step="3" data-set="" data-parts="" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🟨</span> STEP 2 → <span class="e">🩷</span> STEP 3</p> <p class="t">Now we have two sets of hours: by hand from Step 1, with Ignite from Step 2. Step 3 compares them.</p></section>
+<section class="slide cover" id="step-3" data-step="3" data-set="" data-parts="" data-title="STEP 3: Labor Optimization"><h1><span class="s"><span class="e">🩷</span> STEP 3: </span><span class="w">Labor Optimization</span></h1></section>
+<section class="slide intro" id="step-3a" data-step="3" data-set="step-3a" data-parts="step-3a step-3a-1" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">🧮</span> STEP A:</p> <div class="t"><h2>Calculate the labor reduction per deliverable:</h2><p>Compare benchmarked manual labor hours against estimated Ignite-enabled human labor hours.</p></div></section>
+<section class="slide line" id="step-3a-2" data-step="3" data-set="step-3a" data-parts="step-3a-2 step-3a-3" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">🧮</span> STEP A:</p> <div class="t"><p>Calculate total human labor hours saved.</p><p>Calculate the percentage reduction in human labor hours.</p></div></section>
+<section class="slide line" id="step-3a-4" data-step="3" data-set="step-3a" data-parts="step-3a-4" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">🧮</span> STEP A:</p> <p class="t">Hold back any saving we can't show an Ignite tool for. It comes back only when a tool is named and a real timing proves it.</p></section>
+<section class="slide intro" id="step-3b" data-step="3" data-set="step-3b" data-parts="step-3b step-3b-1" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">💵</span> STEP B:</p> <div class="t"><h2>Calculate the cost reduction per deliverable:</h2><p>Calculate Ignite-enabled labor costs using the appropriate worker types and hourly rates.</p></div></section>
+<section class="slide line" id="step-3b-2" data-step="3" data-set="step-3b" data-parts="step-3b-2" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">💵</span> STEP B:</p> <p class="t">Include applicable Ignite usage costs (what it costs to generate the drafts) and remaining manual labor costs without double-counting.</p></section>
+<section class="slide line" id="step-3b-3" data-step="3" data-set="step-3b" data-parts="step-3b-3 step-3b-4" data-title="STEP 3: Labor Optimization"><p class="k"><span class="e">🩷</span> STEP 3: Labor Optimization</p> <p class="l"><span class="e">💵</span> STEP B:</p> <div class="t"><p>Subtract the total Ignite-enabled cost from the original manual labor cost.</p><p>Calculate the percentage cost reduction per deliverable and across all deliverables.</p></div></section>
+<section class="slide link" id="link-3b" data-step="4" data-set="" data-parts="" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🩷</span> STEP 3 → <span class="e">🟩</span> STEP 4</p> <p class="t">Cost is what we pay. Price is what the customer pays. The multiplier adds benefits and overhead to base pay (the wages). The fee is the profit.</p></section>
+<section class="slide cover" id="step-4" data-step="4" data-set="" data-parts="" data-title="STEP 4: Price Savings"><h1><span class="s"><span class="e">🟩</span> STEP 4: </span><span class="w">Price Savings</span></h1></section>
+<section class="slide intro" id="step-4a" data-step="4" data-set="step-4a" data-parts="step-4a step-4a-1" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">🧾</span> STEP A:</p> <div class="t"><h2>Turn both costs into prices:</h2><p>Apply the same multiplier and the same fee to the base pay on both sides.</p></div></section>
+<section class="slide line" id="step-4a-2" data-step="4" data-set="step-4a" data-parts="step-4a-2 step-4a-3" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">🧾</span> STEP A:</p> <div class="t"><p>Add infrastructure on top, in three lines: LMS hosting (same both ways), Ignite hosting (its server), and Ignite usage (already counted in Step 3, so don't add it twice).</p><p>List any other costs under those lines, so the total adds up.</p></div></section>
+<section class="slide intro" id="step-4b" data-step="4" data-set="step-4b" data-parts="step-4b step-4b-1" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">💰</span> STEP B:</p> <div class="t"><h2>Use that to show the price savings with Ignite:</h2><p>Show both totals side by side: by hand and with Ignite.</p></div></section>
+<section class="slide line" id="step-4b-2" data-step="4" data-set="step-4b" data-parts="step-4b-2 step-4b-3" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">💰</span> STEP B:</p> <div class="t"><p>Show the saving three ways: the deliverables Ignite makes, the whole course build, and the whole price.</p><p>If there's no saving, or the Ignite server uses it up, say so in one sentence.</p></div></section>
+<section class="slide line" id="step-4b-4" data-step="4" data-set="step-4b" data-parts="step-4b-4" data-title="STEP 4: Price Savings"><p class="k"><span class="e">🟩</span> STEP 4: Price Savings</p> <p class="l"><span class="e">💰</span> STEP B:</p> <p class="t">Compare both prices with what the customer actually awarded, when there's a public record.</p></section>
 </main>
 <footer>
-<nav aria-label="Steps"><a href="#step-1" data-step="1" style="--g:17.6" aria-label="STEP 1: Manual Work"><i class=big></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></a><a href="#step-2" data-step="2" style="--g:19.6" aria-label="STEP 2: Ignite Eligibility"><i class=big></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></a><a href="#step-3" data-step="3" style="--g:12.6" aria-label="STEP 3: Labor Optimization"><i class=big></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></a><a href="#step-4" data-step="4" style="--g:11.6" aria-label="STEP 4: Price Savings"><i class=big></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></a></nav>
+<nav aria-label="Steps"><a href="#step-1" data-step="1" style="--g:11.9" aria-label="STEP 1: Manual Work"><i class=dot></i><i class=big></i><i></i><i></i><i></i><i></i><i class=dot></i><i></i><i></i><i></i><i></i></a><a href="#step-2" data-step="2" style="--g:11.9" aria-label="STEP 2: Ignite Eligibility"><i class=big></i><i></i><i></i><i></i><i></i><i></i><i class=dot></i><i></i><i></i><i></i><i></i></a><a href="#step-3" data-step="3" style="--g:8.9" aria-label="STEP 3: Labor Optimization"><i class=dot></i><i class=big></i><i></i><i></i><i></i><i></i><i></i><i></i></a><a href="#step-4" data-step="4" style="--g:7.9" aria-label="STEP 4: Price Savings"><i class=dot></i><i class=big></i><i></i><i></i><i></i><i></i><i></i></a></nav>
 <div class="keys">
 <button id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
 <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -31591,9 +31579,9 @@ function keyboard(p,x,z){
 function laptop(parent,x,y,z,angle,ai=false){
  const p=g(parent,x,y,z)
  p.rotation.y=angle
- b(p,silver,0,.032,0,.77,.052,.51,.025)
- b(p,steel,0,.062,-.041,.673,.014,.266,.005)
- b(p,0xcedae2,0,.061,.141,.26,.014,.086,.005)
+ b(p,material(0xa7c0c9,.7,.1),0,.032,0,.77,.052,.51,.025)
+ b(p,material(0x3c5468,.75,0),0,.062,-.041,.673,.014,.266,.005)
+ b(p,material(0xcedae2,.75,0),0,.061,.141,.26,.014,.086,.005)
  const l=g(p,0,.05,-.217)
  l.rotation.x=-.205
  b(l,steel,0,.257,0,.787,.524,.044,.02)
@@ -32067,7 +32055,7 @@ function rules(p,x,y,z,k=1){
  const a=g(p,x,y,z);a.scale.setScalar(k);b(a,ink,0,.06,.02,1.5,.12,.5,.05);const q=g(a,0,.96,-.02);q.rotation.x=-.13
  b(q,ink,0,0,0,1.385,1.734,.102,.05);for(let i=0;i<4;i++)b(q,i===3?snow:0xe6edf1,0,-.023,.062+i*.018,1.259,1.56,.017,.008);b(q,nickel,0,.79,.151,.62,.2,.08,.035);b(q,teal,-.195,.474,.133,.641,.073,.008,.004)
  for(let i=0;i<9;i++){if(i===3||i===4)continue;const w=[.98,1.016,.826,0,0,.717,1.018,.92,.627][i];b(q,mid,-.516+w/2,.325-i*.112,.134,w,.03,.009,.003)}
- b(q,0xffd84d,0,-.07,.137,1.12,.2,.012,.005);b(q,ink,-.1,-.035,.146,.78,.035,.006,.002);b(q,ink,-.2,-.105,.146,.58,.035,.006,.002);b(q,red,.72,-.07,.07,.24,.2,.05,.02);return a
+ const h=g(q,-.56,-.07,0);b(h,0xffd84d,.56,0,.137,1.12,.2,.012,.005);b(h,ink,.46,.035,.146,.78,.035,.006,.002);b(h,ink,.36,-.035,.146,.58,.035,.006,.002);b(h,red,1.28,0,.07,.24,.2,.05,.02);a.mark=h;return a
 }
 function screen(p,x,y,z,k=1){
  const a=g(p,x,y,z);a.scale.setScalar(k);const s=steel;b(a,silver,0,.33,-.069,.342,.62,.163,.043);b(a,s,0,.05,.009,1.0,.06,.6,.025);const m=g(a,0,1.36,0)
@@ -32120,6 +32108,28 @@ function beam(p,path,c=0x39f0c4){
  return (t,k)=>{m.geometry.setDrawRange(0,Math.round(40*Math.min(1,k))*48);const s=(t*.42)%1;dot.position.copy(q.getPoint(Math.min(s,k)));dot.scale.setScalar(k<.05?.001:.6+.4*Math.sin(pi*s))}
 }
 return {violet,lilac,muted,steel,red,green,redTag,building,record,lookup,headset,talk,payCard,rules,screen,workbook,suitcase,stopSign,padlock,percent,minus,status,bars,wedge,saved,beam}})();
+PARTS['moves.js']=(()=>{
+const {live}=PARTS['kit.js'];
+const cl=(x,a=0,z=1)=>Math.max(a,Math.min(z,x)),seg=(u,a,b)=>cl((u-a)/(b-a)),ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,back=x=>x<=0?0:x>=1?1:1+2.5*(x-1)**3+1.5*(x-1)**2
+const play=(sec,f)=>Object.assign(f,{sec})
+const HIDE=.07
+function come(q,from=[0,0,0],{hop=0,spin=0,tilt=0,small=0,fall=0}={}){
+ live(q);const p=q.position.clone(),s=q.scale.clone(),r=q.rotation.clone(),size=k=>q.scale.copy(s).multiplyScalar(Math.max(.001,k))
+ return (k,hide)=>{if(hide!==undefined){q.position.copy(p);q.rotation.copy(r);return size(hide)}const [x,y,z]=typeof from==='function'?from(q,p):from,e=out(k),d=fall?(k<.6?(k/.6)**2:1-.045*Math.sin(Math.PI*(k-.6)/.4)):e;q.position.set(p.x+x*(1-e),p.y+y*(1-d)+hop*4*e*(1-e),p.z+z*(1-e));q.rotation.set(r.x,r.y+spin*(1-e),r.z+tilt*(1-e));size(k<=0?0:small+(1-small)*back(cl(k*(fall?2.4:1.2))))}
+}
+const up=(q,o)=>come(q,[0,0,0],o),drop=(q,y=1.8,o)=>come(q,[0,y,0],{fall:1,...o})
+const from=(root,near,y=1.2,dx=0,dz=.35)=>(q,p)=>{let X=p.x,Y=p.y,Z=p.z;for(let n=q.parent;n&&n!==root;n=n.parent){X+=n.position.x;Y+=n.position.y;Z+=n.position.z}return [near.at.x+dx-X,y-Y,near.at.z+dz-Z]}
+function open(l){const q=live(l.children.find(n=>n.isGroup)),r=q.rotation.x;return (k,hide)=>{q.rotation.x=r+1.7*(1-ease(hide??k))}}
+const land=w=>(k,hide)=>{w.lift=hide!==undefined?0:1.1*(1-out(k));w.q.scale.setScalar(w.size*Math.max(.001,hide??back(cl(k*1.4))))}
+function grow(q,axis){live(q);const s=q.scale.clone();return (k,hide)=>{const e=Math.max(.001,hide??back(k));const w=Math.max(.001,hide??Math.min(1,k*8));axis==='y'?q.scale.set(s.x*w,s.y*Math.max(.001,hide??out(k)),s.z*w):q.scale.copy(s).multiplyScalar(e)}}
+function count(q,each=2){
+ live(q);const s=q.scale.clone();let was=-1
+ return (k,hide)=>{q.scale.copy(s).multiplyScalar(Math.max(.001,hide??(k>0?1:0)));const b=q.userData.bodies,e=q.userData.ends;if(!b)return;const n=hide!==undefined||k>=1?e.length:Math.min(e.length,each*Math.floor(k*Math.floor(e.length/each)+.001));if(n===was)return;was=n;for(const m of b)m.geometry.setDrawRange(0,n?e[n-1]:0)}
+}
+function countSaved(q){live(q);const l=q.children,n=l.length/2;return (k,hide)=>{for(let i=0;i<n;i++){const v=Math.max(.001,hide??back(cl(k*n-i)));l[2*i].scale.setScalar(v);l[2*i+1].scale.setScalar(v)}}}
+const turns=(...list)=>u=>{for(const [f,a,b] of list)u<HIDE?f(1,1-u/HIDE):f(seg(u,a,b))}
+const row=(moves,a,b,long=.34)=>moves.map((f,i)=>{const s=moves.length>1?(b-a-long)/(moves.length-1)*i:0;return [f,a+s,a+s+long]})
+return {cl,seg,ease,out,back,play,HIDE,up,drop,from,land,turns,row,come,open,grow,count,countSaved}})();
 PARTS['bake.js']=(()=>{
 const {T}=PARTS['kit.js'];
 const clock={value:0}
@@ -32133,7 +32143,7 @@ function solid(u){
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vRM;varying float vWY;uniform float cut,edge,dim,lit;uniform vec3 tint;')
    .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vWY>cut)discard;')
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=vRM.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vRM.y;')
-   .replace('#include <opaque_fragment>','outgoingLight=mix(outgoingLight,diffuseColor.rgb*lit,vRM.z)*dim+tint*edge*(1.-smoothstep(0.,.17,cut-vWY))*(1.-.78*pow(abs(dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)),4.));\n#include <opaque_fragment>')
+   .replace('#include <opaque_fragment>','outgoingLight=mix(outgoingLight,diffuseColor.rgb*lit,vRM.z)*dim+tint*edge*(1.-smoothstep(0.,.17,cut-vWY))*(1.-.95*pow(abs(dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)),3.));\n#include <opaque_fragment>')
  }
  return m
 }
@@ -32148,14 +32158,14 @@ const VS='varying vec3 vN,vE;varying float vWY;void main(){vec4 w=modelMatrix*ve
 const holo=u=>new T.ShaderMaterial({uniforms:{...u,time:clock},transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:VS,
  fragmentShader:`varying vec3 vN,vE;varying float vWY;uniform float cut,ghost,time;uniform vec3 tint;void main(){if(vWY<=cut)discard;
   float rim=pow(1.-abs(dot(normalize(vN),normalize(vE))),1.7),line=.5+.5*sin(vWY*74.-time*2.6),near=1.-smoothstep(0.,.3,vWY-cut);
-  near*=1.-.86*pow(abs(dot(normalize(vN),(viewMatrix*vec4(0.,1.,0.,0.)).xyz)),3.);gl_FragColor=vec4(tint*((.055+.62*rim)*(.62+.38*line)*ghost+near*.9*step(.001,cut)),1.);}`})
+  near*=1.-.96*pow(abs(dot(normalize(vN),(viewMatrix*vec4(0.,1.,0.,0.)).xyz)),2.);gl_FragColor=vec4(tint*((.055+.62*rim)*(.62+.38*line)*ghost+near*.9*step(.001,cut)),1.);}`})
 const first=u=>new T.ShaderMaterial({uniforms:u,transparent:true,colorWrite:false,vertexShader:VS,fragmentShader:'varying float vWY;uniform float cut;void main(){if(vWY<=cut)discard;gl_FragColor=vec4(0.);}'})
 
 const P=new T.Vector3(),N=new T.Vector3(),M=new T.Matrix4(),R=new T.Matrix3()
 function merge(parts,home){
  const inv=new T.Matrix4().copy(home.matrixWorld).invert();let v=0,n=0
  for(const m of parts){const g=m.geometry,two=m.material.side===T.DoubleSide?2:1;v+=g.attributes.position.count*two;n+=(g.index?g.index.count:g.attributes.position.count)*two}
- const pos=new Float32Array(v*3),nor=new Int16Array(v*4),col=new Uint16Array(v*4),rm=new Uint8Array(v*4),idx=v>65535?new Uint32Array(n):new Uint16Array(n);let a=0,k=0
+ const pos=new Float32Array(v*3),nor=new Int16Array(v*4),col=new Uint16Array(v*4),rm=new Uint8Array(v*4),idx=v>65535?new Uint32Array(n):new Uint16Array(n);let a=0,k=0;const ends=[]
  for(const m of parts){
   const g=m.geometry,p=g.attributes.position,q=g.attributes.normal,c=m.material.color,count=p.count;M.multiplyMatrices(inv,m.matrixWorld);R.getNormalMatrix(M)
   for(const back of m.material.side===T.DoubleSide?[false,true]:[false]){
@@ -32166,40 +32176,67 @@ function merge(parts,home){
    for(let i=0;i<T3;i+=3){const x=g.index?g.index.getX(i):i,y=g.index?g.index.getX(i+1):i+1,z=g.index?g.index.getX(i+2):i+2;idx[k++]=a+x;idx[k++]=a+(turn?z:y);idx[k++]=a+(turn?y:z)}
    a+=count
   }
+  ends.push(k)
  }
- const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,4,true));g.setAttribute('color',new T.BufferAttribute(col,4,true));g.setAttribute('rm',new T.BufferAttribute(rm,4,true));g.setIndex(new T.BufferAttribute(idx,1));return g
+ const g=new T.BufferGeometry();g.userData.ends=ends;g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,4,true));g.setAttribute('color',new T.BufferAttribute(col,4,true));g.setAttribute('rm',new T.BufferAttribute(rm,4,true));g.setIndex(new T.BufferAttribute(idx,1));return g
 }
-function bake(build,tint){
- const root=new T.Group(),act=build(root)||null,u={cut:{value:0},edge:{value:0},dim:{value:1},ghost:{value:1},lit:{value:.25},tint:{value:new T.Color(tint)}}
- if(act)act(0,1);root.updateMatrixWorld(true)
+function bake(build,tint,near={}){
+ const root=new T.Group(),act=build(root,near)||null,u={cut:{value:0},edge:{value:0},dim:{value:1},ghost:{value:1},lit:{value:.25},tint:{value:new T.Color(tint)}}
+ if(act)act(0,1,1);root.updateMatrixWorld(true)
  const box=new T.Box3().setFromObject(root),solids=[],ghosts=[],extras=[]
  const seen=m=>{for(let q=m;q&&q!==root;q=q.parent)if(!q.visible)return false;return true},mat=solid(u),dep=depth(u),ho=holo(u),fi=first(u)
  const take=home=>{const parts=[],inner=[],walk=n=>{for(const c of n.children){if(c.userData.live){inner.push(c);continue}if(c.isMesh)parts.push(c);walk(c)}};walk(home)
   const body=[];for(const m of parts){if(!plain(m.material)){extras.push(m);continue}if(seen(m))body.push(m)}
   inner.forEach(take)
-  if(body.length){const g=merge(body,home),q=new T.Mesh(g,mat),d=new T.Mesh(g,fi),h=new T.Mesh(g,ho);q.castShadow=q.receiveShadow=true;q.customDepthMaterial=dep;d.renderOrder=10;h.renderOrder=11;home.add(q,d,h);solids.push(q);ghosts.push(d,h)}
+  if(body.length){const g=merge(body,home),q=new T.Mesh(g,mat),d=new T.Mesh(g,fi),h=new T.Mesh(g,ho);q.castShadow=q.receiveShadow=true;q.customDepthMaterial=dep;d.renderOrder=10;h.renderOrder=11;home.add(q,d,h);solids.push(q);ghosts.push(d,h);home.userData.bodies=[q,d,h];home.userData.ends=g.userData.ends}
   for(const m of body)if(!m.children.length)m.removeFromParent();else m.geometry=new T.BufferGeometry()
  }
  take(root);root.traverse(q=>q.layers.enable(1))
  const y=new T.Vector3(),marks=extras.map(m=>({m,y:m.getWorldPosition(y).y,base:m.material.color?m.material.color.clone():null}))
  const high=box.max.y;let was=-1,wasDim=-1
  return {root,act,box,u,high,
-  show(k,lift=0,glow=0){
-   root.position.y=lift
+  show(k,lift=0,base=0){
+   lift+=base;root.position.y=lift
    const s=root.scale.y,cut=k<=0?0:k>=1?1e4:lift+k*(high*s+.02)
-   u.cut.value=cut;u.edge.value=k>0&&k<1?1.6:glow
+   u.cut.value=cut;u.edge.value=k>0&&k<1?1.6:0
    if(was===k&&wasDim===u.dim.value&&k%1===0)return;was=k;wasDim=u.dim.value
    for(const q of solids)q.visible=k>0;for(const q of ghosts)q.visible=k<1
    for(const {m,y,base} of marks){m.visible=k>=1||(k>0&&lift+y*s<cut);if(base)m.material.color.copy(base).multiplyScalar(u.dim.value)}
   }}
 }
 return {clock,bake}})();
-PARTS['sets.js']=(()=>{
-const {T,g,b,o,cyl,ring,rod,curve,panel,material,pi,tau,ink,mint,teal,snow,cream,yellow,salmon,blue,iris,silver,slate,stamp,sign,plaque,page,picture,pictures,calendar,cash,keys,checklist,priceTag,server,courses,pencil,mic,magnifier,meter,dials,bust,receipt,costCard,team,HAND,IGN,station,plinth,folder,laptop,clock,calculator,plant,TOP}=PARTS['props.js'];
-const {live,smooth}=PARTS['kit.js'];
+PARTS['fx.js']=(()=>{
+const {T,V}=PARTS['kit.js'];
+const {clock}=PARTS['bake.js'];
+const ADD={transparent:true,depthWrite:false,blending:T.AdditiveBlending}
+function trail(color,r=.045,k=1.7,sides=6){
+ const u={head:{value:0},tail:{value:0},a:{value:0},even:{value:0},tint:{value:new T.Color(color).multiplyScalar(k)}},m=new T.Mesh(new T.TubeGeometry(new T.LineCurve3(V(),V(0,1,0)),2,r,sides),new T.ShaderMaterial({...ADD,uniforms:u,
+  vertexShader:'varying float s;varying vec3 n,e;void main(){s=uv.x;vec4 q=modelViewMatrix*vec4(position,1.);e=-q.xyz;n=normalMatrix*normal;gl_Position=projectionMatrix*q;}',
+  fragmentShader:'varying float s;varying vec3 n,e;uniform float head,tail,a,even;uniform vec3 tint;void main(){if(s>head||s<tail)discard;float f=(s-tail)/max(head-tail,.0001);gl_FragColor=vec4(tint*a*mix(f*f,1.,even)*(.35+.65*abs(dot(normalize(n),normalize(e)))),1.);}'}))
+ m.visible=false;m.frustumCulled=false
+ return {m,u,path(q,n=80){m.geometry.dispose();m.geometry=new T.TubeGeometry(q,n,r,sides)},show(head,tail,a){m.visible=a>.004&&head>tail;u.head.value=head;u.tail.value=tail;u.a.value=a}}
+}
+const arc=(a,b,h)=>{const m=a.clone().lerp(b,.5);m.y=Math.max(a.y,b.y)+h;return new T.QuadraticBezierCurve3(a.clone(),m,b.clone())}
+function sparks(max=420){
+ const g=new T.BufferGeometry(),A=(n,k)=>{const q=new T.BufferAttribute(new Float32Array(max*k),k);q.setUsage(T.DynamicDrawUsage);g.setAttribute(n,q);return q},from=A('position',3),go=A('go',3),born=A('born',2),hue=A('hue',3);for(let i=0;i<max;i++)born.setXY(i,-99,.01);let at=0,q=11;const rnd=()=>(q=(q*16807)%2147483647)/2147483647
+ const m=new T.Points(g,new T.ShaderMaterial({...ADD,uniforms:{time:clock,size:{value:1}},vertexShader:'attribute vec3 go,hue;attribute vec2 born;uniform float time,size;varying vec3 c;void main(){float t=time-born.x,k=clamp(t/born.y,0.,1.);vec3 p=position+go*(1.-exp(-2.6*t))/2.6-vec3(0.,.55*t*t,0.);vec4 e=viewMatrix*vec4(p,1.);gl_Position=t<0.||k>=1.?vec4(2.,2.,2.,1.):projectionMatrix*e;gl_PointSize=clamp(size*.085*(1.-.5*k)/-e.z,1.5,16.);c=hue*pow(1.-k,1.4);}',fragmentShader:'varying vec3 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c*smoothstep(.5,0.,d)*1.5,1.);}'}));m.frustumCulled=false
+ const tint=new T.Color()
+ return {m,at(p,color,n=26,speed=2.6,up=1.5,flat=1){tint.set(color);for(let i=0;i<n;i++){const a=rnd()*6.283,h=rnd(),s=speed*(.35+.65*rnd());from.setXYZ(at,p.x,p.y,p.z);go.setXYZ(at,Math.cos(a)*s,up*(.25+h),Math.sin(a)*s*flat);born.setXY(at,clock.value,.7+.8*rnd());const w=rnd()*.45;hue.setXYZ(at,tint.r+w,tint.g+w,tint.b+w);at=(at+1)%max}for(const x of [from,go,born,hue])x.needsUpdate=true}}
+}
+function rings(n=3){
+ const l=Array.from({length:n},()=>{const m=new T.Mesh(new T.PlaneGeometry(9,9),new T.ShaderMaterial({...ADD,uniforms:{k:{value:1},tint:{value:new T.Color()}},vertexShader:'varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform float k;uniform vec3 tint;void main(){float d=length(q),r=.2+.78*k;gl_FragColor=vec4(tint*(exp(-pow((d-r)*13.,2.))*.95+exp(-pow((d-r*.72)*20.,2.))*.3)*pow(1.-k,1.6),1.);}'}));m.rotation.x=-Math.PI/2;m.visible=false;return m});let i=0
+ return {l,at(p,color,y=.012){const m=l[i=(i+1)%n];m.visible=true;m.position.set(p.x,y,p.z);m.material.uniforms.k.value=0;m.material.uniforms.tint.value.set(color)},step(dt){let on=false;for(const m of l)if(m.visible){on=true;const u=m.material.uniforms.k;u.value+=dt/.95;if(u.value>=1)m.visible=false}return on}}
+}
+return {arc,trail,sparks,rings}})();
+PARTS['groups.js']=(()=>{
+const GROUPS={"1A":[[0,1],[2,3],[4,5],[6,7]],"1B":[[0,1],[2,3],[4,5],[6]],"2A":[[0,1,2]],"2B":[[0,1],[2,3],[4,5],[6]],"2C":[[0,1],[2,3],[4,5],[6]],"3A":[[0,1],[2,3],[4]],"3B":[[0,1],[2],[3,4]],"4A":[[0,1],[2,3]],"4B":[[0,1],[2,3],[4]]}
+return {GROUPS}})();
+PARTS['pieces.js']=(()=>{
+const {T,g,b,o,cyl,ring,rod,curve,panel,material,pi,tau,ink,mint,teal,snow,cream,yellow,salmon,blue,iris,silver,slate,stamp,sign,plaque,page,picture,pictures,calendar,cash,keys,checklist,pencil,bust,station,plinth,folder,laptop,clock,calculator,team,priceTag,costCard,TOP}=PARTS['props.js'];
+const {live}=PARTS['kit.js'];
 const {GLASS,glow}=PARTS['desk.js'];
 const {books}=PARTS['flow.js'];
-const {building,record,lookup,headset,talk,payCard,rules,screen,workbook,suitcase,redTag,stopSign,padlock,percent,minus,status,bars,wedge,saved,beam,red,green,steel}=PARTS['extra.js'];
+const {minus,green}=PARTS['extra.js'];
 const PINK=0xff9ec9,GREEN=0x7fe0a6,LIGHT=0xdfe8f2
 const Doc=(p,x,z,tag,k=1,c=blue)=>{const f=page(p,x,.83*k,z,tag,k,c);f.rotation.x=-.12;b(p,ink,x,.04,z+.02,1.1*k,.08,.42*k,.035);return f}
 const Pic=(p,x,z,k=1)=>picture(p,x,.81*k,z,k)
@@ -32218,117 +32255,285 @@ const flat=(p,w,d,c)=>{const s=plinth(p,0,0,w,d,c);return g(s,0,TOP,0)}
 const two=(p,w,c,h=.85,d=1.2)=>{const s=plinth(p,0,0,w,2*d+.1,c);for(const m of [b(s,0x1a274a,0,TOP+h/2-.03,-d/2,w-.14,h,d-.06,.05),glow(b(s,c,0,TOP+h-.055,-d/2,w-.05,.05,d+.01,.025)),b(s,GLASS,0,TOP+h-.03,-d/2,w-.07,.06,d-.01,.02)]);
  return {back:g(s,0,TOP+h,-d/2),front:g(s,0,TOP,d/2)}}
 const plate=(p,text,x,z,k=1,c=teal,w=1.3)=>{const a=plaque(p,text,x,0,z,w,c);a.scale.setScalar(k);if(c!==teal)a.children[1].material=material(new T.Color(c).multiplyScalar(.7));return a}
-const hold=(a,k,tip,len,tilt,lean)=>{live(a);a.scale.setScalar(k);a.rotation.set(lean,0,tilt);const v=new T.Vector3(0,-len*k,0).applyEuler(a.rotation);a.position.set(tip[0]-v.x,tip[1]-v.y,tip[2]-v.z);const r=a.position.clone();return (x,y=0)=>a.position.set(r.x+x,r.y+y,r.z)}
+const hold=(a,k,tip,len,tilt,lean)=>{live(a);a.scale.setScalar(k);a.rotation.set(lean,0,tilt);const v=new T.Vector3(0,-len*k,0).applyEuler(a.rotation);a.position.set(tip[0]-v.x,tip[1]-v.y,tip[2]-v.z);const r=a.position.clone(),f=(x,y=0)=>a.position.set(r.x+x,r.y+y+f.lift,r.z);return Object.assign(f,{q:a,size:k,lift:0})}
 const pen=(sheet,x,y,z=.12,k=.78)=>hold(pencil(sheet,0,0,0),k,[x,y,z],.784,-.6,.46)
 const brush=(sheet,x,y,k=.86)=>{const a=g(sheet);cyl(a,salmon,0,.28,0,.05,.95,.085);cyl(a,silver,0,-.27,0,.088,.2,.098);cyl(a,teal,0,-.47,0,.1,.22,.085);cyl(a,teal,0,-.65,0,.085,.16,.006);return hold(a,k,[x,y,.19],.73,-.56,.42)}
 const tray=(p,x,y,z,w,d)=>{const a=g(p,x,y,z),r=.03,edge=new T.Shape([[-d/2+r,r],[d/2-r,r],[d/2-r,.67],[d/2-.16,.67],[-d/2+r,.37]].map(q=>new T.Vector2(...q)));b(a,ink,0,.04,0,w-.08,.08,d-.06,.03);b(a,teal,0,.33,-d/2+.06,w-.06,.66,.09,.04)
  for(const s of [-1,1]){const q=g(a,s*(w/2-.05)-.05+r,0,0),m=new T.Mesh(new T.ExtrudeGeometry(edge,{depth:.04,bevelSize:r,bevelThickness:r,bevelSegments:3}),material(teal));q.rotation.y=pi/2;q.add(m)}plaque(a,'INBOX',0,0,d/2,(w+.03)/1.3).scale.setScalar(1.3)}
 const gear=(p,x,y,z,r)=>{const a=live(g(p,x,y,z)),s=new T.Shape(),n=8;for(let i=0;i<n;i++)[[-.36,.76],[-.2,1],[.2,1],[.36,.76]].forEach(([f,k],j)=>{const q=(i+f)*tau/n;s[i+j?'lineTo':'moveTo'](r*k*Math.sin(q),r*k*Math.cos(q))});s.closePath();a.add(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.05,bevelSize:.008,bevelThickness:.008,bevelSegments:2}),material(slate)));cyl(a,mint,0,0,.05,r*.42,.04).rotation.x=pi/2;cyl(a,snow,0,0,.06,r*.24,.04).rotation.x=pi/2;return a}
-const hands=c=>c.children.filter(q=>q.userData.live),tick=(c,t,k,o=0)=>{const h=hands(c);h[0].rotation.z=-.77-o-tau*(1-k)-t*.05;h[1].rotation.z=1.107-o/12-tau/12*(1-k)-t*.004}
+const hands=c=>c.children.filter(q=>q.userData.live)
+const tick=(c,t,k,o=0)=>{const h=hands(c);h[0].rotation.z=-.77-o-tau*(1-k)-t*.05;h[1].rotation.z=1.107-o/12-tau/12*(1-k)-t*.004}
 const meeting=(p,x,k)=>{ // the same small meeting, drawn twice
  const a=g(p,x,0,0);a.scale.setScalar(k);const lathe=(c,pts,s)=>{const m=new T.Mesh(new T.LatheGeometry(pts.map(q=>new T.Vector2(...q)),40),new T.MeshStandardMaterial({color:c,roughness:.56,side:T.DoubleSide}));m.scale.set(1,1,s);a.add(m)},R=1.12,r=R-.3,H=1.02
  lathe(0xb6c5c7,[[0,0],[r-.03,0],[r,.03],[r-.05,H-.13],[0,H-.13]],.5);lathe(snow,[[0,H-.14],[R-.05,H-.14],[R-.012,H-.115],[R,H-.07],[R-.012,H-.025],[R-.05,H],[0,H]],.5)
  for(const [i,X,Z,yaw,c] of [[0,-1.0,-.5,.6,blue],[1,0,-.72,0,salmon],[2,1.0,-.5,-.6,iris]]){const ch=g(a,X,0,Z);ch.rotation.y=yaw;cyl(ch,ink,0,.03,0,.27,.06);cyl(ch,slate,0,.3,0,.07,.54);b(ch,ink,0,.59,0,.74,.12,.6,.055);b(ch,ink,0,1.01,-.31,.74,.8,.13,.06);const q=bust(a,i,X,.65,Z,.84,yaw);q.children[0].material=material(c)}
  Cal(a,-.42,.86,'','MEETING',0x9e5707,.5);return Clock(a,.56,.9,.36)}
 const badge=(p,x,y,z,k)=>{const s=g(p,x,y,z);s.scale.setScalar(k);cyl(s,snow,0,0,0,.4,.1).rotation.x=pi/2;cyl(s,green,0,0,.045,.34,.05).rotation.x=pi/2;rod(s,snow,[-.16,0,.095],[-.04,-.13,.095],.05);rod(s,snow,[-.04,-.13,.095],[.18,.14,.095],.05);return s}
+const at=(p,x,z,make,y=0)=>{const q=g(p,x,y,z);q.got=make(q);return q}
+const Who=(p,id,x,z,k,task,turn=0)=>at(p,x,z,q=>Seat(q,id,0,0,k,task,turn))
+const Team=(p,x,y,z,k)=>{const h=g(p,x,y,z);h.scale.setScalar(k);const l=team(h),a=l[0].q.parent;return [[0,4],[4,7],[7,11]].map(([i,j])=>{const w=g(a);l.slice(i,j).forEach(o=>w.add(o.q));return w})}
+const Painted=(p,x,z,k)=>{const a=picture(p,x,.81*k,z,k),c=[...a.children];return {a,l:[[1,-.72],[2,.36],[3,-.53],[4,-.53]].map(([i,y])=>{const w=g(a,i===2?.294:0,y,0);w.attach(c[i]);return w})}}
+const Bars=(p,x,z,hand,left,k=1)=>{const a=g(p,x,0,z);a.scale.setScalar(k);const A=live(g(a,-.2,0,0)),B=live(g(a,.2,0,0));b(A,0xf2b233,0,hand/2,0,.32,hand,.32,.05);b(B,teal,0,left/2,0,.32,left,.32,.03)
+ return [(k,hide)=>A.scale.set(1,Math.max(.001,hide??1-(1-k)**3),1),(k,hide)=>{const u=Math.min(1,k/.4),v=Math.max(0,(k-.5)/.5);B.scale.set(1,Math.max(.001,hide??(k>=1?1:hand/left*(1-(1-u)**3)+(1-hand/left)*v*v*(3-2*v))),1)}]}
+const Slice=(p,x,y,z,r,share=.4)=>{const q=g(p,x,y,z),s=new T.Shape();s.moveTo(0,0);for(let i=0;i<=40;i++){const a=pi/2-share*tau*i/40;s.lineTo(r*Math.cos(a),r*Math.sin(a))}s.closePath();const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:r*.1,bevelSize:r*.02,bevelThickness:r*.02,bevelSegments:2,curveSegments:1}),material(0x2fe0b0));q.add(m);glow(m,.55);return q}
+const Flip=(p,x,z,card,tag,side)=>{const q=g(p,x,0,z),C=live(g(q)),E=live(g(q));costCard(C,0,0,0,card,side);priceTag(E,0,0,0,tag,'$',side.c,side.face,side.letter);C.scale.setScalar(.001)
+ return Object.assign((k,hide)=>{if(hide!==undefined){C.scale.setScalar(.001);E.scale.setScalar(Math.max(.001,hide));E.rotation.y=0;return}const a=Math.min(1,k/.35),f=Math.max(0,Math.min(1,(k-.42)/.5)),e=f*f*(3-2*f);C.scale.setScalar(k>0&&e<.5?Math.max(.001,1+2.5*(a-1)**3+1.5*(a-1)**2):.001);E.scale.setScalar(e>=.5?1:.001);C.rotation.y=pi*e;E.rotation.y=-pi*(1-e)},{E})}
 const spin=(a,t,s=.05)=>{a.rotation.y=s*Math.sin(t*.9)}
-
+const GreenClock=(p,x,z,r)=>{const c=Clock(p,x,z,r);c.children[0].material=material(0x0b5a55);c.children[2].material=material(0x22c79c,.3,.35);return c}
+const Arrow=(p,x,y,z,k=1,turn=0)=>{const w=g(p,x,y,z);w.scale.setScalar(k);w.rotation.z=turn*pi/2;b(w,LIGHT,-.06,0,0,.34,.08,.07,.03);for(const s of [-1,1]){const q=g(w,.13,0,0);q.rotation.z=-s*.75;b(q,LIGHT,-.09,0,0,.24,.08,.07,.03)}return w}
+const beamUnder=(p,r,h,c)=>{const m=new T.Mesh(new T.CylinderGeometry(r*.72,r*1.02,h,72,1,true),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{tint:{value:new T.Color(c)}},vertexShader:'varying float s;void main(){s=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float s;uniform vec3 tint;void main(){gl_FragColor=vec4(tint*.2*s*s,1.);}'}));m.position.y=-h/2-.1;p.add(m);return m}
+const Disc=(p,x,z,r,c,rim)=>{const a=g(p,x,0,z),m=new T.Mesh(new T.LatheGeometry([[0,-.2],[r*.6,-.19],[r*.93,-.1],[r,-.02],[r,.02],[r*.975,.05]].map(q=>new T.Vector2(...q)),112),new T.MeshStandardMaterial({color:0x1d2c52,roughness:.42,metalness:.2}));m.castShadow=m.receiveShadow=true;a.add(m)
+ cyl(a,GLASS,0,.045,0,r*.978,.03,r*.978,112);const e=new T.Mesh(new T.TorusGeometry(r*.99,.036,10,128),rim||material(c));e.rotation.x=pi/2;e.position.y=.05;if(!rim)glow(e);a.add(e);const i=new T.Mesh(new T.TorusGeometry(r*.86,.009,6,112),material(0x8fb7ff));i.rotation.x=pi/2;i.position.y=.062;glow(i,.5);a.add(i);const u=beamUnder(a,r,1.15,c);const top=g(a,0,.062,0);top.userData.under=u;return top}
+const Course=(p,x,z,k=1,turn=0)=>{
+ const a=g(p,x,0,z),W=1.04,H=1.36,D=.32,c=0x2d63e2;a.scale.setScalar(k);a.rotation.y=turn;const q=g(a);q.rotation.x=-.07
+ for(const s of [-1,1])b(q,c,0,H/2,s*D/2,W,H,.05,.025);b(q,0x204bb4,-W/2+.025,H/2,0,.07,H,D+.05,.03);b(q,snow,.025,H/2,0,W-.08,H-.07,D-.05,.01);for(let i=0;i<4;i++)b(q,0xc4d2e0,W/2-.012,H/2,(i-1.5)*.055,.01,H-.09,.008,0)
+ const f=g(q,.03,0,D/2+.026);stamp(f,'COURSE',0,1.13,.006,.84,.2,'#ffffff');b(f,0xa5defd,0,.6,.004,.8,.66,.018,.009);o(f,yellow,.2,.74,.014,.1,.1,.014);panel(f,0x2fa894,[[-.39,.28],[-.14,.68],[.2,.28]],.012,.012);panel(f,teal,[[-.18,.28],[.14,.58],[.39,.28]],.026,.012);b(f,cream,0,.16,.004,.56,.045,.012,.005);b(f,salmon,.36,.06,.004,.07,.3,.012,.004)
+ const h=g(a,.02,H+.02,-.04);h.rotation.set(.1,.25,-.09);cyl(h,ink,0,.06,0,.3,.17,.34);b(h,ink,0,.16,0,.86,.05,.86,.02).rotation.y=pi/4;o(h,yellow,0,.19,0,.045,.03,.045);curve(h,yellow,[[0,.195,0],[.22,.195,.16],[.42,.17,.24],[.445,.02,.25]],.018);cyl(h,yellow,.445,-.05,.25,.026,.15,.05);return a}
+const Yes=(p,x,y,z,k)=>badge(p,x,y,z,k)
+return {PINK,GREEN,LIGHT,Doc,Pic,Pics,List,Cal,Calc,Clock,Books,Cash,Lap,Folders,Seat,Sign,flat,two,plate,hold,pen,brush,tray,gear,hands,tick,meeting,badge,at,Who,Team,Painted,Bars,Slice,Flip,spin,GreenClock,Arrow,Disc,Course,Yes}})();
+PARTS['sets.js']=(()=>{
+const {T,g,b,o,cyl,ring,rod,curve,panel,material,pi,tau,ink,mint,teal,snow,cream,yellow,salmon,blue,iris,silver,slate,page,priceTag,server,mic,magnifier,meter,dials,bust,receipt,costCard,HAND,IGN,plinth,TOP}=PARTS['props.js'];
+const {live,smooth}=PARTS['kit.js'];
+const {GLASS,glow}=PARTS['desk.js'];
+const {building,record,lookup,headset,talk,payCard,rules,screen,workbook,suitcase,redTag,stopSign,padlock,percent,status,wedge,saved,beam,green}=PARTS['extra.js'];
+const {PINK,GREEN,LIGHT,Doc,Pic,Pics,List,Cal,Calc,Clock,GreenClock,Books,Cash,Lap,Folders,Sign,Arrow,flat,two,plate,pen,brush,tray,gear,hands,tick,meeting,badge,spin,at,Who,Team,Painted,Bars,Slice,Flip}=PARTS['pieces.js'];
+const {cl,seg,ease,out,back,play,come,up,drop,from,open,land,grow,count,countSaved,turns,row,HIDE}=PARTS['moves.js'];
+const S=(p,s,x,y,z,k)=>at(p,x,z,q=>Sign(q,s,0,0,0,k),y),tag=(p,x,z,k,side)=>at(p,x,z,q=>priceTag(q,0,0,0,k,'$',side.c,side.face,side.letter)),card=(p,x,z,k,side=HAND)=>at(p,x,z,q=>costCard(q,0,0,0,k,side)),bump=(u,a,b,c)=>ease(seg(u,a,b))*(1-ease(seg(u,b,c)))
 const SETS=[
 {id:'1A',step:1,tone:blue,items:[
- p=>{const r=flat(p,3.3,1.9,blue);tray(r,-.32,0,-.12,1.98,.95);const f=live(page(r,-.32,1.28,-.2,'RFP',1.42));f.rotation.x=-.08;const m=live(magnifier(r,.72,1.12,.62,1.02));return(t,k)=>{f.position.y=1.28+.5*(1-k);m.position.x=.72+.1*Math.sin(t*.8);m.position.y=1.12+.05*Math.cos(t*.8)}},
- p=>{const {back:a,front:f}=two(p,3.75,blue);Doc(a,-1.2,0,'Aa',.95);Pic(a,0,.02,.97);List(a,1.2,0,.98,3);Lap(f,-.82,.02,1.5);Cal(f,.85,.02,'','MEETINGS',0x9e5707,.62)},
- p=>{const r=flat(p,3.2,1.75,blue),c=Calc(r,-.7,0,1.06);Folders(r,.78,-.02,7,1.16);return null},
- p=>{const {back:a,front:f}=two(p,3.5,blue),d=Doc(a,-.86,0,'Aa',1.03),w=pen(d,.02,-.455),q=Pic(a,.84,0,1.02),br=brush(q,.33,-.16);mic(f,-.82,0,.05,.86);const l=List(f,.72,-.12,.82,4),m=live(magnifier(f,1.02,.62,.32,.52));return t=>{w(.03*Math.sin(t*5));br(.05*Math.sin(t*2.6),.02*Math.sin(t*2.6));m.position.x=1.0+.05*Math.sin(t)}},
- p=>{const {back:a,front:f}=two(p,3.7,blue,1.0,1.45),s=[Seat(a,0,0,-.1,.82,'plan'),Seat(f,1,-.9,.02,.76,'write'),Seat(f,4,.9,.02,.76,'type')];return t=>s.forEach(q=>q.act(t/7))},
- p=>{const r=flat(p,3.3,1.8,blue);payCard(r,-.6,-.2,-.25,1.12).position.y=0;Cash(r,.75,-.4,12);Cash(r,1.2,.22,7);const c=Clock(r,.42,.5,.4);return(t,k)=>tick(c,t,k)},
- p=>{const r=flat(p,3.4,2.1,blue),s=Seat(r,1,.5,-.35,1,'write',-.06),c=Clock(r,-.92,.6,.7);return(t,k)=>{s.act(t/7);tick(c,t,k)}},
- p=>{const {back:a,front:f}=two(p,3.9,blue);Cal(a,-.92,0,'12','MONTHS',0x116da0,.98);const y=talk(a,1.02,0,0,.86,0x7452a6,'Hola');suitcase(f,-1.2,0,.05,.9);Folders(f,-.02,.05,3,.86);Lap(f,1.12,.02,1.42);return y}]},
+ p=>{const r=flat(p,3.3,1.9,blue);tray(r,-.32,0,-.12,1.98,.95);const f=page(r,-.32,1.28,-.2,'RFP',1.42);f.rotation.x=-.08;const m=magnifier(r,.72,1.12,.62,1.02),go=turns([come(f,[-.9,2.7,.2],{fall:1,spin:-1.1,tilt:.5,small:.5}),.1,.55],[up(m),.55,.8])
+  return play(2,(t,k,u)=>{go(u);m.position.x=.72+.1*Math.sin(t*.8);m.position.y=1.12+.05*Math.cos(t*.8)})},
+ (p,near)=>{const {back:a,front:f}=two(p,3.75,blue),l=[at(a,-1.2,0,q=>Doc(q,0,0,'Aa',.95)),at(a,0,.02,q=>Pic(q,0,0,.97)),at(a,1.2,0,q=>List(q,0,0,.98,3)),at(f,-.82,.02,q=>Lap(q,0,0,1.5)),at(f,.85,.02,q=>Cal(q,0,0,'','MEETINGS',0x9e5707,.62))],go=turns(...row(l.map((q,i)=>come(q,from(p,near,1.35),{hop:.8,spin:i%2?2.2:-2.2,small:.12})),.12,1,.38))
+  return play(2.9,(t,k,u)=>go(u))},
+ p=>{const r=flat(p,3.2,1.75,blue),c=at(r,-.7,0,q=>Calc(q,0,0,1.06)),l=Folders(r,.78,-.02,7,1.16),go=turns([up(c),.05,.25],...row(l.map((q,i)=>drop(q,1.5,{small:.6,spin:i%2?.5:-.5})),.16,1,.26));return play(2.6,(t,k,u)=>go(u))},
+ p=>{const {back:a,front:f}=two(p,3.5,blue),d=Doc(a,-.86,0,'Aa',1.03),w=pen(d,.02,-.455),q=Pic(a,.84,0,1.02),br=brush(q,.33,-.16),M=at(f,-.82,0,q=>mic(q,0,0,.05,.86)),L=at(f,.72,-.12,q=>List(q,0,0,.82,4)),m=magnifier(f,1.02,.62,.32,.52),go=turns([land(w),.12,.34],[land(br),.3,.52],[drop(M,1.6),.46,.7],[drop(L,1.6),.62,.86],[up(m),.82,1])
+  return play(2.8,(t,k,u)=>{go(u);w(.03*Math.sin(t*5));br(.05*Math.sin(t*2.6),.02*Math.sin(t*2.6));m.position.x=1.0+.05*Math.sin(t)})},
+ p=>{const {back:a,front:f}=two(p,3.7,blue,1.0,1.45),s=[Who(f,1,-.9,.02,.76,'write'),Who(f,4,.9,.02,.76,'type'),Who(a,0,0,-.1,.82,'plan')],go=turns(...row(s.map(q=>drop(q,1.2,{small:.5})),.1,1,.42));return play(2.2,(t,k,u)=>{go(u);s.forEach(q=>q.got.act(t/7))})},
+ p=>{const r=flat(p,3.3,1.8,blue),y=at(r,-.6,-.25,q=>payCard(q,0,0,0,1.12)),A=Cash(r,.75,-.4,12),B=Cash(r,1.2,.22,7),C=at(r,.42,.5,q=>Clock(q,0,0,.4)),go=turns([come(y,[0,0,0],{spin:3.4}),.08,.45],[count(A),.35,.8],[count(B),.5,.86],[up(C),.8,1]);return play(2.2,(t,k,u)=>{go(u);tick(C.got,t,k)})},
+ p=>{const r=flat(p,3.4,2.1,blue),s=Who(r,1,.5,-.35,1,'write',-.06),C=at(r,-.92,.6,q=>Clock(q,0,0,.7)),go=turns([up(s),.05,.3],[drop(C,1.6),.22,.45]);return play(2.8,(t,k,u)=>{go(u);s.got.act(t/7);tick(C.got,t,k,-2.2*tau*(1-out(seg(u,.3,1))))})},
+ p=>{const {back:a,front:f}=two(p,3.9,blue),l=[at(a,-.92,0,q=>Cal(q,0,0,'12','MONTHS',0x116da0,.98)),at(f,-1.2,.05,q=>suitcase(q,0,0,0,.9)),at(f,-.02,.08,q=>Books(q,0,0,4,1.12)),at(a,1.02,0,q=>talk(q,0,0,0,.86,0x7452a6,'Hola')),at(f,1.12,.02,q=>Lap(q,0,0,1.42))],go=turns(...row(l.map((q,i)=>drop(q,1.7,{small:.5,spin:i%2?.7:-.7})),.1,1,.32));return play(3,(t,k,u)=>{go(u);l[3].got(t)})}]},
 {id:'1B',step:1,tone:blue,items:[
- p=>{const r=flat(p,3.3,1.8,blue);Calc(r,-.55,-.05,1.16);Cash(r,.72,-.35,15);Cash(r,1.22,.22,9);Cash(r,.55,.5,4)},
- p=>{const {back:a,front:f}=two(p,3.7,blue);building(a,.55,0,0,.88);const d=live(Doc(f,-.86,.08,'RFP',1.4));return t=>{d.position.y=.83*1.4+.02*Math.sin(t*1.4)}},
- p=>{const r=flat(p,3.9,1.6,blue);Pics(r,-1.16,0,1.05);Sign(r,'×',.17,.86,.3,1.1);const c=Clock(r,1.2,0,.76);return(t,k)=>tick(c,t,k)},
- p=>{const {back:a,front:f}=two(p,3.5,blue);building(a,0,0,0,.95);payCard(f,-.72,0,.02,.74);Cash(f,.48,.02,7,.95);Cash(f,1.12,.12,4,.95)},
- p=>{const {back:a,front:f}=two(p,3.5,blue),c=Clock(a,-.9,0,.7);Sign(a,'×',.08,.75,.2);Cash(a,.78,-.12,12);Cash(a,1.24,.24,7);Sign(f,'=',-.98,.72,.1);costCard(f,.12,0,0,.95);return(t,k)=>tick(c,t,k)},
- p=>{const {back:a,front:f}=two(p,3.7,blue,1.12);for(const x of [-1.24,0,1.24])costCard(a,x,0,0,.74);for(const x of [-.62,.62])Sign(a,'+',x,.6,.12,.7);Sign(f,'=',-1.0,.55,.1);costCard(f,.1,0,-.12,.94);plate(f,'TOTAL',.1,.38,.84,0xd99a12,1.4)},
- p=>{const r=flat(p,3.7,1.7,blue),q=List(r,-.72,-.1,1.42,5,0);[green,0x8fe3b0,blue,0xc9b8f5,0x9aa9b8].forEach((c,i)=>b(q.children[3+i],c,-.31,0,.02,.24,.15,.03,.03));const w=live(g(r,1.08,0,.25));redTag(w,0,0,0,1.12);return(t,k)=>{w.rotation.y=.14*Math.sin(t*1.3)+1.2*(1-k)}}]},
+ p=>{const r=flat(p,3.3,1.8,blue),c=at(r,-.55,-.05,q=>Calc(q,0,0,1.16)),s=[Cash(r,.72,-.35,15),Cash(r,1.22,.22,9),Cash(r,.55,.5,4)],go=turns([drop(c,1.4),.05,.35],[count(s[0]),.3,.85],[count(s[1]),.42,.92],[count(s[2]),.6,1]);return play(2.2,(t,k,u)=>go(u))},
+ p=>{const {back:a,front:f}=two(p,3.7,blue);building(a,.55,0,0,.88);const D=at(f,-.86,.08,q=>live(Doc(q,0,0,'RFP',1.4))),go=turns([come(D,[1.5,.75,-1.7],{hop:.55,small:.35,spin:-1.4}),.3,.85]);return play(2.2,(t,k,u)=>{go(u);D.got.position.y=.83*1.4+.02*Math.sin(t*1.4)})},
+ p=>{const r=flat(p,3.9,1.6,blue),P=at(r,-1.16,0,q=>Pics(q,0,0,1.05)),X=S(r,'×',.17,.86,.3,1.1),C=at(r,1.2,0,q=>Clock(q,0,0,.76)),go=turns([drop(P,1.5),.1,.42],[up(X,{spin:3}),.4,.62],[drop(C,1.5),.55,.86]);return play(2.1,(t,k,u)=>{go(u);tick(C.got,t,k,-tau*(1-out(seg(u,.55,1))))})},
+ p=>{const {back:a,front:f}=two(p,3.5,blue);building(a,0,0,0,.95);const y=at(f,-.72,.02,q=>payCard(q,0,0,0,.74)),A=Cash(f,.48,.02,7,.95),B=Cash(f,1.12,.12,4,.95),go=turns([come(y,[.72,.75,-1.5],{hop:.25,small:.2}),.28,.68],[count(A),.6,.95],[count(B),.7,1]);return play(2.3,(t,k,u)=>go(u))},
+ p=>{const {back:a,front:f}=two(p,3.5,blue),C=at(a,-.9,0,q=>Clock(q,0,0,.7)),M=at(a,1.0,0,q=>{Cash(q,-.22,-.12,12);Cash(q,.24,.24,7)}),X=S(a,'×',.08,.75,.2),E=S(f,'=',-.98,.72,.1),K=card(f,.12,0,.95),go=turns([drop(C,1.4),.06,.24],[drop(M,1.4),.14,.32],[up(X,{spin:3}),.26,.38],[come(K,[-.02,.7,-1.05],{hop:.35,small:.15,spin:-2.6}),.54,.86],[up(E),.82,.98])
+  return play(3.1,(t,k,u)=>{go(u);const z=bump(u,.38,.54,.74);C.position.x=-.9+.5*z;M.position.x=1.0-.5*z;X.scale.setScalar(Math.max(.001,X.scale.x*(1-.98*z)));tick(C.got,t,k)})},
+ p=>{const {back:a,front:f}=two(p,3.7,blue,1.12),x=[-1.24,0,1.24],l=x.map(X=>card(a,X,0,.74)),w=[-.62,.62].map(X=>S(a,'+',X,.6,.12,.7)),E=S(f,'=',-1.0,.55,.1),K=live(card(f,.1,-.12,.94)),L=at(f,.1,.38,q=>plate(q,'TOTAL',0,0,.84,0xd99a12,1.4)),fly=x.map(X=>{const q=live(card(a,X,0,.74));q.scale.setScalar(.001);return q})
+  const go=turns(...row(l.map(q=>drop(q,1.3)),.05,.36,.18),[up(w[0]),.26,.36],[up(w[1]),.3,.4],[up(E),.4,.52],[come(L,[0,0,.5]),.84,1]);return play(3.2,(t,k,u)=>{go(u);let n=u<HIDE?1-u/HIDE:0;fly.forEach((q,i)=>{const e=seg(u,.42+i*.12,.6+i*.12),z=ease(e);q.scale.setScalar(e>0&&e<1?1-.35*z:.001);q.position.set(x[i]+(.1-x[i])*z,(-1.12)*z+.75*4*z*(1-z),(1.2-.12)*z);if(u>=HIDE)n+=[.62,.2,.18][i]*back(seg(u,.58+i*.12,.68+i*.12))});K.scale.setScalar(Math.max(.001,n))})},
+ p=>{const r=flat(p,3.7,1.7,blue),q=List(r,-.72,-.1,1.42,5,0),l=[green,0x8fe3b0,blue,0xc9b8f5,0x9aa9b8].map((c,i)=>{const w=g(q.children[3+i],-.31,0,.02);b(w,c,0,0,0,.24,.15,.03,.03);return w}),w=at(r,1.08,.25,q=>redTag(q,0,0,0,1.12)),go=turns(...row(l.map(q=>up(q)),.14,.72,.16),[drop(w,1.8,{spin:3.6}),.7,.98]);return play(3.1,(t,k,u)=>{go(u);if(u>=1||u<HIDE)w.rotation.y=.14*Math.sin(t*1.3)})}]},
 {id:'2A',step:2,tone:yellow,items:[
- p=>{const r=flat(p,3.5,1.75,yellow);workbook(r,0,0,-.05,1.12)},
- p=>{const r=flat(p,3.7,1.8,yellow);Books(r,-.88,.05,5,1.62);const {s}=lookup(r,.82,0,-.05,.98,[teal,salmon,blue]),m=live(magnifier(s,.02,-.33,.32,1));m.rotation.z=-.09;return t=>{m.position.set(.02+.07*Math.sin(t*.9),-.33+.05*Math.cos(t*.9),.32)}},
- p=>{const {back:a,front:f}=two(p,3.9,yellow),l=List(a,-1.22,-.02,1.08,4,0),w=pen(l,.2,-.2,.1,.8),h=g(a,.62,-TOP*.92,.08);h.scale.setScalar(.92);team(h);const c=Clock(f,-.62,.05,.5);Cash(f,.32,-.08,8);Cash(f,.98,.1,4);return(t,k)=>{w(.04*Math.sin(t*4));tick(c,t,k)}}]},
+ p=>{const r=flat(p,3.5,1.75,yellow),w=workbook(r,0,0,-.05,1.12),l=w.children[1].children.filter(q=>q.isGroup).map(live);return play(2,(t,k,u)=>{const e=u<HIDE?1:ease(seg(u,.2,.75));l.forEach((q,i)=>q.rotation.y=(i?-1:1)*(.095+1.25*(1-e)))})},
+ p=>{const r=flat(p,3.7,1.8,yellow),k0=Books(r,-.88,.05,5,1.62),{s}=lookup(r,.82,0,-.05,.98,[teal,salmon,blue]),m=magnifier(s,.02,-.33,.32,1);m.rotation.z=-.09;const go=turns(...row(k0.children.map(q=>drop(q,.9)),.12,.75,.3),[up(m),.6,.9]);return play(2.2,(t,k,u)=>{go(u);m.position.set(.02+.07*Math.sin(t*.9),-.33+.05*Math.cos(t*.9),.32)})},
+ p=>{const {back:a,front:f}=two(p,3.9,yellow),l=List(a,-1.22,-.02,1.08,4,0),w=pen(l,.2,-.2,.1,.8),R=Team(a,.62,-TOP*.92,.08,.92),C=at(f,-.62,.05,q=>Clock(q,0,0,.5)),A=Cash(f,.32,-.08,8),B=Cash(f,.98,.1,4),go=turns(...row(R.map(q=>up(q)),.1,.6,.26),[land(w),.4,.6],[up(C),.5,.7],[count(A),.6,.92],[count(B),.7,1]);return play(2.6,(t,k,u)=>{go(u);w(.04*Math.sin(t*4));tick(C.got,t,k)})}]},
 {id:'2B',step:2,tone:yellow,items:[
- p=>{const {back:a,front:f}=two(p,3.6,yellow);Pic(a,-.86,0,1.02);Doc(a,.84,0,'Aa',1.02);Lap(f,0,-.08,2.0,true);plate(f,'IGNITE',0,.48,1.02)},
- p=>{const r=flat(p,3.5,1.65,yellow);rules(r,-.72,0,-.08,1.24);const s=live(g(r,.98,0,.18));stopSign(s,0,0,0,1);return(t,k)=>{s.rotation.y=.1*Math.sin(t*1.1)+2.4*(1-k)}},
- p=>{const r=flat(p,3.5,1.8,yellow);screen(r,-.12,0,-.2,1.06);plate(r,'IGNITE',-.5,.5,1.05);const m=live(magnifier(r,.62,1.15,.55,1.02));return t=>{m.position.set(.5+.3*Math.sin(t*.7),1.2+.12*Math.cos(t*.9),.55)}},
- p=>{const {back:a,front:f}=two(p,4.1,yellow);Doc(a,-1.42,0,'Aa',.84);Pic(a,-.44,0,.78);mic(a,.46,0,0,.84);List(a,1.42,0,.86,3);Lap(f,0,.02,1.75,true);plate(f,'IGNITE',0,.52,.95);const s=[-1.42,-.44,.46,1.42].map((x,i)=>beam(p,[[x*.2,TOP+1.02,.5],[x*.62,TOP+2.05,1.0],[x*.98,TOP+1.42,-.38]]));return(t,k)=>s.forEach((q,i)=>q(t+i*.6,Math.max(0,Math.min(1,k*1.5-i*.12))))},
- p=>{const r=flat(p,4.1,1.6,yellow);Pic(r,-1.36,.12,.8);plate(r,'IGNITE',-1.36,.52,.68);const d=Doc(r,0,.12,'Aa',.8),w=pen(d,.02,-.455,.12,.7);Cal(r,1.36,.12,'','MEETINGS',0x9e5707,.7);['yes','part','no'].forEach((k,i)=>status(r,(i-1)*1.36,0,-.45,k,1,1.62));return t=>w(.03*Math.sin(t*5))},
- p=>{const {back:a,front:f}=two(p,3.9,yellow,.62,1.35),L=Seat(a,4,-.96,-.05,.86,'write'),R=Seat(a,4,.96,-.05,.86,'type'),A=Clock(f,-.96,.0,.58),B=Clock(f,1.36,.02,.38);plate(f,'IGNITE',.5,.05,.82);return(t,k)=>{L.act(t/7);R.act(t/7+.3);tick(A,t,k);tick(B,t,k)}},
- p=>{const r=flat(p,4.5,1.75,yellow),c=[meeting(r,-1.32,.76),meeting(r,1.32,.76)];Sign(r,'=',0,1.98,0,1.7);return(t,k)=>c.forEach(q=>tick(q,t,k))}]},
+ p=>{const {back:a,front:f}=two(p,3.6,yellow),P=at(a,-.86,0,q=>Pic(q,0,0,1.02)),D=at(a,.84,0,q=>Doc(q,0,0,'Aa',1.02)),L=Lap(f,0,-.08,2.0,true);plate(f,'IGNITE',0,.48,1.02);const go=turns([open(L),.2,.6],[drop(P,1.5),.35,.7],[drop(D,1.5),.5,.85]);return play(2.2,(t,k,u)=>go(u))},
+ p=>{const r=flat(p,3.5,1.65,yellow),q=rules(r,-.72,0,-.08,1.24),h=live(q.mark),s=at(r,.98,.18,q=>stopSign(q,0,0,0,1)),go=turns([up(s,{spin:4.4}),.5,.98]);return play(2.4,(t,k,u)=>{go(u);h.scale.x=Math.max(.001,u<HIDE?1-u/HIDE:ease(seg(u,.28,.6)));if(u>=1||u<HIDE)s.rotation.y=.1*Math.sin(t*1.1)})},
+ p=>{const r=flat(p,3.5,1.8,yellow);screen(r,-.12,0,-.2,1.06);plate(r,'IGNITE',-.5,.5,1.05);const m=magnifier(r,.62,1.15,.55,1.02),go=turns([up(m),.2,.42]);return play(2.6,(t,k,u)=>{go(u);const z=u<HIDE?0:1-ease(seg(u,.3,1)),a=5.2*(1-seg(u,.3,1));m.position.set(.5+.3*Math.sin(t*.7)-1.15*z*Math.cos(a),1.2+.12*Math.cos(t*.9)+.38*z*Math.sin(a),.55)})},
+ p=>{const {back:a,front:f}=two(p,4.1,yellow),x=[-1.42,-.44,.46,1.42],l=[at(a,x[0],0,q=>Doc(q,0,0,'Aa',.84)),at(a,x[1],0,q=>Pic(q,0,0,.78)),at(a,x[2],0,q=>mic(q,0,0,0,.84)),at(a,x[3],0,q=>List(q,0,0,.86,3))];Lap(f,0,.02,1.75,true);plate(f,'IGNITE',0,.52,.95);const s=x.map(x=>beam(p,[[x*.2,TOP+1.02,.5],[x*.62,TOP+2.05,1.0],[x*.98,TOP+1.42,-.38]])),go=turns(...l.map((q,i)=>[up(q,{small:.3}),.28+i*.16,.46+i*.16]));return play(2.9,(t,k,u)=>{go(u);s.forEach((q,i)=>q(t+i*.6,u<HIDE?0:ease(seg(u,.14+i*.16,.34+i*.16))))})},
+ p=>{const r=flat(p,4.1,1.6,yellow);Pic(r,-1.36,.12,.8);plate(r,'IGNITE',-1.36,.52,.68);const d=Doc(r,0,.12,'Aa',.8),w=pen(d,.02,-.455,.12,.7);Cal(r,1.36,.12,'','MEETINGS',0x9e5707,.7);const l=['yes','part','no'].map((k,i)=>at(r,(i-1)*1.36,-.45,q=>status(q,0,0,0,k,1,1.62))),go=turns(...row(l.map(q=>drop(q,1.5,{small:.7})),.22,1,.3));return play(2.7,(t,k,u)=>{go(u);w(.03*Math.sin(t*5))})},
+ p=>{const {back:a,front:f}=two(p,3.9,yellow,.62,1.35),L=Who(a,4,-.96,-.05,.86,'write'),R=Who(a,4,.96,-.05,.86,'type'),A=at(f,-.96,0,q=>Clock(q,0,0,.58)),B=live(at(f,1.36,.02,q=>GreenClock(q,0,0,.38)));plate(f,'IGNITE',.5,.05,.82);const go=turns([up(A),.12,.32]);return play(3,(t,k,u)=>{go(u);L.got.act(t/7);R.got.act(t/7+.3);tick(A.got,t,k);tick(B.got,t,k);B.scale.setScalar(Math.max(.001,u<HIDE?1-u/HIDE:back(seg(u,.12,.32))*(1.5-.5*ease(seg(u,.52,.86)))))})},
+ p=>{const r=flat(p,4.5,1.75,yellow),A=at(r,-1.32,0,q=>meeting(q,0,.76)),B=at(r,1.32,0,q=>meeting(q,0,.76)),E=S(r,'=',0,1.98,0,1.7),go=turns([up(A),.06,.3],[come(B,[-2.64,0,.05],{hop:.55,small:1}),.34,.74],[drop(E,1.2),.74,1]);return play(2.5,(t,k,u)=>{go(u);if(u>=HIDE&&u<.34)B.scale.setScalar(.001);for(const q of [A,B])tick(q.got,t,k)})}]},
 {id:'2C',step:2,tone:yellow,items:[
- p=>{const r=flat(p,3.5,1.8,yellow);Lap(r,.42,-.18,2.45,true,-.08);plate(r,'IGNITE',.5,.62,.95);const c=Clock(r,-1.05,.42,.52);return(t,k)=>tick(c,t,k)},
- p=>{const r=flat(p,3.7,1.75,yellow),l=Lap(r,-.72,-.12,2.15,true,.06),lid=l.children.find(q=>q.isGroup),q=gear(lid,.39,.54,.06,.16),c=Pic(r,1.02,-.05,1.08),w=brush(c,.3,-.12,.9);plate(r,'IGNITE',-.72,.64,.86);return(t,k)=>{q.rotation.z=t*.7;w(.09*Math.sin(t*2.4),.05*Math.sin(t*1.3))}},
- p=>{const r=flat(p,3.8,2.0,yellow),s=Seat(r,4,-.55,-.28,1.02,'type');headset(s.st);plate(r,'IGNITE',-.55,.76,.86);const y=talk(r,1.18,0,-.3,.92,teal,'',-1),d=Doc(r,1.1,.58,'',.62),m=live(magnifier(r,1.18,.5,.86,.42));return t=>{s.act(t/7);y(t);m.position.x=1.16+.09*Math.sin(t)}},
- p=>{const s=[[-1.02,teal],[1.02,salmon]].map(([x,c])=>g(plinth(p,x,0,1.94,1.95,c),0,TOP,0)),v=server(s[0],0,0,-.3,.98,''),q=Seat(s[1],1,0,-.3,.84,'write');plate(s[0],'IGNITE',-.36,.62,.72);const A=Clock(s[0],.52,.62,.3),B=Clock(s[1],.56,.72,.3);return(t,k)=>{q.act(t/7);const h=hands(A);h[0].rotation.z=-t*2.2;h[1].rotation.z=-t*.4;tick(B,t,k)}},
- p=>{const r=flat(p,3.3,2.0,yellow),s=Seat(r,2,.42,-.3,1.02,'write');Folders(r,-1.1,.15,5,.98);return t=>s.act(t/7)},
- p=>{const {back:a,front:f}=two(p,3.3,yellow,.5,1.3),h=g(a,0,-TOP*1.22,.1);h.scale.setScalar(1.22);const l=team(h),A=Clock(f,-.76,.05,.6),B=Clock(f,1.0,.05,.42),w=g(f,.22,.62,.1);b(w,LIGHT,-.06,0,0,.34,.08,.07,.03);for(const s of [-1,1]){const q=g(w,.13,0,0);q.rotation.z=-s*.75;b(q,LIGHT,-.09,0,0,.24,.08,.07,.03)}return(t,k)=>{tick(A,t,k);tick(B,t,k)}},
- p=>{const r=flat(p,3.5,1.7,yellow),c=Clock(r,-.86,-.14,.7),l=live(g(r,-.86,0,.5));plate(l,'ESTIMATE',0,0,.98,0xb06a00,1.62);const d=Clock(r,.86,-.14,.7),s=live(badge(r,1.36,1.4,.06,.8));return(t,k)=>{tick(c,t,k);tick(d,t,k,2.6);s.scale.setScalar(.8*(.02+.98*k)*(1+.04*Math.sin(t*2)))}}]},
+ p=>{const r=flat(p,3.5,1.8,yellow),L=Lap(r,.42,-.18,2.45,true,-.08);plate(r,'IGNITE',.5,.62,.95);const C=at(r,-1.05,.42,q=>GreenClock(q,0,0,.52)),go=turns([open(L),.18,.6],[drop(C,1.6),.45,.75]);return play(2.2,(t,k,u)=>{go(u);tick(C.got,t,k,-tau*(1-out(seg(u,.5,1))))})},
+ p=>{const r=flat(p,3.7,1.75,yellow),l=Lap(r,-.72,-.12,2.15,true,.06),lid=l.children.find(q=>q.isGroup),q=gear(lid,.39,.54,.06,.16),{a:c,l:parts}=Painted(r,1.02,-.05,1.08),w=brush(c,.3,-.12,.9);plate(r,'IGNITE',-.72,.64,.86);const go=turns([land(w),.12,.28],[grow(parts[0],'y'),.24,.5],[up(parts[1]),.44,.6],[grow(parts[2],'y'),.56,.76],[grow(parts[3],'y'),.72,.94])
+  return play(3.2,(t,k,u)=>{go(u);const z=u<HIDE?0:seg(u,.24,.34)*(1-seg(u,.9,1));q.rotation.z=t*.7+9*ease(u);w(.09*Math.sin(t*2.4)*(1-z)+.34*z*Math.sin(u*46),.05*Math.sin(t*1.3)*(1-z)+z*(.3-.5*u))})},
+ p=>{const r=flat(p,3.8,2.0,yellow),s=Who(r,4,-.55,-.28,1.02,'type');headset(s.got.st);plate(r,'IGNITE',-.55,.76,.86);const y=at(r,1.18,-.3,q=>talk(q,0,0,0,.92,teal,'',-1)),d=at(r,1.1,.58,q=>Doc(q,0,0,'',.62)),m=magnifier(r,1.18,.5,.86,.42),go=turns([come(y,[-1,.2,.2],{small:.1}),.25,.55],[drop(d,1.3),.48,.75],[up(m),.7,.9]);return play(2.4,(t,k,u)=>{go(u);s.got.act(t/7);y.got(t);m.position.x=1.16+(.09+.16*(1-seg(u,.75,1)))*Math.sin(t*(u<1?3:1))})},
+ p=>{const s=[[-1.02,teal],[1.02,salmon]].map(([x,c])=>g(plinth(p,x,0,1.94,1.95,c),0,TOP,0));server(s[0],0,0,-.3,.98,'');const q=Who(s[1],1,0,-.3,.84,'write');plate(s[0],'IGNITE',-.36,.62,.72);const A=at(s[0],.52,.62,q=>{const c=Clock(q,0,0,.36);c.children[2].material=material(0x9db4cc,.3,.4);return c}),B=at(s[1],.56,.72,q=>GreenClock(q,0,0,.36)),go=turns([drop(A,1.5),.2,.5],[drop(B,1.5),.4,.7]);return play(2,(t,k,u)=>{go(u);q.got.act(t/7);const h=hands(A.got);h[0].rotation.z=-t*3.4;h[1].rotation.z=-t*.6;tick(B.got,t*.5,1)})},
+ p=>{const r=flat(p,3.3,2.0,yellow),s=Who(r,2,.42,-.3,1.02,'write'),l=Folders(r,-1.1,.15,5,.98),go=turns(...row(l.map((q,i)=>come(q,[-1.1,1.1,.5],{hop:.4,small:.4,spin:i%2?1:-1})),.14,1,.32));return play(2.4,(t,k,u)=>{go(u);s.got.act(t/7)})},
+ p=>{const {back:a,front:f}=two(p,3.3,yellow,.5,1.3),R=Team(a,0,-TOP*1.22,.1,1.22),A=at(f,-.76,.05,q=>Clock(q,0,0,.6)),B=at(f,1.0,.05,q=>GreenClock(q,0,0,.42)),w=at(f,.22,.1,q=>Arrow(q,0,0,0),.62),go=turns(...row(R.map(q=>up(q)),.06,.42,.18),[drop(A,1.3),.36,.54],[up(w),.52,.64],[come(B,[-1.76,0,.12],{hop:.25,small:1.43}),.58,.92]);return play(3,(t,k,u)=>{go(u);tick(A.got,t,k);tick(B.got,t,k)})},
+ p=>{const r=flat(p,3.5,1.7,yellow),C=at(r,-.86,-.14,q=>GreenClock(q,0,0,.7)),l=at(r,-.86,.5,q=>plate(q,'ESTIMATE',0,0,.98,0xb06a00,1.62)),D=at(r,.86,-.14,q=>GreenClock(q,0,0,.7)),s=live(g(r,1.36,1.4,.06));badge(s,0,0,0,.8);const go=turns([up(C),.06,.28],[drop(l,1.2),.22,.44],[come(D,[-1.72,0,.1],{hop:.6,small:.9}),.44,.76],[come(s,[0,.25,.9]),.74,.98]);return play(2.8,(t,k,u)=>{go(u);if(u>=HIDE&&u<.44)D.scale.setScalar(.001);tick(C.got,t,k);tick(D.got,t,k,2.6);if(u>=1)s.scale.setScalar(1+.04*Math.sin(t*2))})}]},
 {id:'3A',step:3,tone:PINK,items:[
- p=>{const r=flat(p,3.9,1.6,PINK);receipt(r,-1.24,0,-.05,2.3,1,HAND.c);Calc(r,0,.02,.98);receipt(r,1.24,0,-.05,1.55,1,IGN.c)},
- p=>{const s=[[-1.0,HAND.stand],[1.0,IGN.stand]].map(([x,c])=>g(plinth(p,x,0,1.92,1.6,c),0,TOP,0)),A=Clock(s[0],0,-.1,.86),B=Clock(s[1],-.3,-.02,.58);plate(s[1],'IGNITE',.12,.6,.8);Lap(s[1],.5,-.3,.95,true,-.1);return(t,k)=>{tick(A,t,k);tick(B,t,k)}},
- p=>{const r=flat(p,3.0,1.6,PINK),c=Clock(r,0,0,1.02),h=hands(c),w=wedge(c,.4);return(t,k)=>{w(k);h[0].rotation.z=0;h[1].rotation.z=-.4*tau*k}},
- p=>{const r=flat(p,3.4,1.6,PINK);percent(r,-.72,0,0,1.05);bars(r,.92,0,.05,2.0,1.2,1)},
- p=>{const r=flat(p,3.3,1.75,PINK);[[-.98,-.3,9,5],[-.2,-.42,9,5],[-.6,.36,4,0]].forEach(([x,z,n,s])=>{Cash(r,x,z,n);if(s)saved(r,x,z,.104*n,s)});const s=padlock(r,.92,0,.3,1.12);return(t,k)=>{s.position.y=.34*(1-k)}}]},
+ p=>{const r=flat(p,3.9,1.6,PINK),A=at(r,-1.24,-.05,q=>receipt(q,0,0,0,2.3,1,HAND.c)),B=at(r,1.24,-.05,q=>receipt(q,0,0,0,1.55,1,IGN.c)),C=at(r,0,.02,q=>Calc(q,0,0,.98)),go=turns([drop(C,1.4),.06,.34],[grow(A,'y'),.24,.75],[grow(B,'y'),.5,.95]);return play(2.4,(t,k,u)=>go(u))},
+ p=>{const s=[[-1.0,HAND.stand],[1.0,IGN.stand]].map(([x,c])=>g(plinth(p,x,0,1.92,1.6,c),0,TOP,0)),A=at(s[0],0,-.1,q=>Clock(q,0,0,.86)),B=at(s[1],-.3,-.02,q=>GreenClock(q,0,0,.58));plate(s[1],'IGNITE',.12,.6,.8);const L=Lap(s[1],.5,-.3,.95,true,-.1),go=turns([drop(A,1.4),.08,.36],[open(L),.2,.5],[come(B,[-1.7,0,.15],{hop:.45,small:1.45}),.4,.86]);return play(2.6,(t,k,u)=>{go(u);if(u>=HIDE&&u<.4)B.scale.setScalar(.001);tick(A.got,t,k);tick(B.got,t,k)})},
+ p=>{const r=flat(p,3.1,1.6,PINK),C=at(r,-.36,0,q=>Clock(q,0,0,.98)),c=C.got,h=hands(c),w=wedge(c,.4),s=live(Slice(c,0,0,.12,.345)),go=turns([up(C),.05,.26]);return play(2.8,(t,k,u)=>{go(u);const f=u<HIDE?1:ease(seg(u,.26,.56)),e=u<HIDE?1:out(seg(u,.6,.86));w(f);h[0].rotation.z=0;h[1].rotation.z=-.4*tau*f;s.position.set(.125*e,.045*e,.12+.05*e);s.scale.setScalar(u<HIDE||e>0?1:.001);s.rotation.z=.02*Math.sin(t*1.4)*e})},
+ (p,near)=>{const r=flat(p,3.4,1.6,PINK),P=at(r,.12,0,q=>percent(q,0,0,0,1.08)),[A,B]=Bars(r,1.28,.05,2.0,1.2),s=live(g(p)),d=from(p,near,1.75,.45,.55);Slice(s,0,0,0,.86);s.scale.setScalar(.001);const go=turns([come(P,[0,.4,0],{spin:-4.4,small:.1}),.4,.68],[A,.52,.76],[B,.6,1]);return play(3,(t,k,u)=>{go(u);const e=seg(u,.06,.46),z=ease(e);if(e>0&&e<1){const v=d(s,{x:0,y:0,z:0});s.position.set(v[0]+(.12-v[0])*z,v[1]+(1.2-v[1])*z+.7*4*z*(1-z),v[2]+(.3-v[2])*z);s.rotation.z=-5*z;s.scale.setScalar(1-.75*z)}else s.scale.setScalar(.001)})},
+ p=>{const r=flat(p,3.3,1.75,PINK),l=[[-.98,-.3,9],[-.2,-.42,9],[-.6,.36,4]].map(([x,z,n])=>Cash(r,x,z,n)),v=[[-.98,-.3],[-.2,-.42]].map(([x,z])=>saved(r,x,z,.936,5)),K=at(r,.92,.3,q=>padlock(q,0,0,0,1.12)),go=turns(...l.map((q,i)=>[count(q),.08+i*.06,.4+i*.06]),[countSaved(v[0]),.36,.62],[countSaved(v[1]),.44,.7],[drop(K,1.7),.58,.8]);return play(2.8,(t,k,u)=>{go(u);K.got.position.y=u<HIDE?0:.3*(1-ease(seg(u,.82,.94)))})}]},
 {id:'3B',step:3,tone:PINK,items:[
- p=>{const r=flat(p,3.4,1.65,PINK);costCard(r,-.68,0,-.12,1.3);const c=live(g(r,.98,0,.2));costCard(c,0,0,0,.78,IGN);const w=g(r,.98,1.75,.05);b(w,LIGHT,0,.1,0,.1,.42,.09,.03);for(const s of [-1,1]){const q=g(w,0,-.12,0);q.rotation.z=s*.75;b(q,LIGHT,0,.12,0,.1,.3,.09,.03)}return t=>spin(c,t,.12)},
- p=>{const {back:a,front:f}=two(p,3.5,PINK);Lap(a,-1.04,-.14,1.5,true,.05);plate(a,'IGNITE',-1.2,.44,.62);const c=Clock(a,-.42,.34,.3);Sign(a,'×',.12,.72,.2);Cash(a,.8,-.12,12);Cash(a,1.26,.24,7);Sign(f,'=',-.86,.6,.1);costCard(f,.14,0,0,.78,IGN);return(t,k)=>tick(c,t,k)},
- p=>{const r=flat(p,3.8,1.7,PINK),m=meter(r,-1.02,0,-.05,1.2),n=live(m.needle);Sign(r,'+',.12,.95,.3);const q=bust(r,1,1.12,0,-.3,1.02);Cash(r,.78,.48,4,.9);Cash(r,1.42,.42,2,.9);return(t,k)=>{n.rotation.z=1.1-.75*k+.04*Math.sin(t*3);q.rotation.y=.1*Math.sin(t*.8)}},
- p=>{const {back:a,front:f}=two(p,3.5,PINK);costCard(a,-.86,0,0,1.05);Sign(a,'-',.14,.85,.2,1);costCard(a,.98,0,.02,.74,IGN);Sign(f,'=',-.98,.6,.1);saved(f,-.14,0,0,8);saved(f,.62,.08,0,5)},
- p=>{const r=flat(p,4.0,1.6,PINK);Pic(r,-1.4,-.1,.82);bars(r,-.5,0,.1,1.55,.85,.92);Books(r,.72,-.02,5,1.05);bars(r,1.62,0,.1,2.05,1.36,.92)}]},
+ p=>{const r=flat(p,3.4,1.65,PINK),A=card(r,-.68,-.12,1.3),B=card(r,.98,.2,.78,IGN),w=at(r,.98,.05,q=>Arrow(q,0,0,0,1.15,-1),1.78),go=turns([drop(A,1.5),.06,.36],[come(B,[-1.66,0,.1],{hop:.3,small:1.6}),.4,.8],[drop(w,.7),.74,.98]);return play(2.4,(t,k,u)=>{go(u);if(u>=HIDE&&u<.4)B.scale.setScalar(.001);if(u>=1)spin(B,t,.12)})},
+ p=>{const {back:a,front:f}=two(p,3.5,PINK),L=Lap(a,-1.04,-.14,1.5,true,.05);plate(a,'IGNITE',-1.2,.44,.62);const C=at(a,-.42,.34,q=>GreenClock(q,0,0,.34)),X=S(a,'×',.12,.72,.2),A=Cash(a,.8,-.12,12),B=Cash(a,1.26,.24,7),E=S(f,'=',-.86,.6,.1),K=card(f,.14,0,.78,IGN),go=turns([open(L),.06,.3],[drop(C,1.3),.2,.4],[up(X,{spin:3}),.36,.5],[count(A),.4,.68],[count(B),.48,.72],[up(E),.68,.8],[come(K,[0,.8,-1.05],{hop:.35,small:.15,spin:-2.6}),.72,1]);return play(3,(t,k,u)=>{go(u);tick(C.got,t,k)})},
+ p=>{const r=flat(p,3.8,1.7,PINK),m=meter(r,-1.02,0,-.05,1.2),n=live(m.needle),X=S(r,'+',.12,.95,.3),q=at(r,1.12,-.3,q=>bust(q,1,0,0,0,1.02)),A=Cash(r,.78,.48,4,.9),B=Cash(r,1.42,.42,2,.9),go=turns([up(X,{spin:3}),.42,.6],[drop(q,1.4),.5,.78],[count(A),.72,.94],[count(B),.8,1]);return play(2.5,(t,k,u)=>{go(u);const e=u<HIDE?1:back(seg(u,.16,.5));n.rotation.z=1.1-.75*e+.04*Math.sin(t*3);if(u>=1)q.rotation.y=.1*Math.sin(t*.8)})},
+ p=>{const {back:a,front:f}=two(p,3.5,PINK),A=card(a,-.86,0,1.05),M=S(a,'-',.14,.85,.2,1),B=card(a,.98,.02,.74,IGN),E=S(f,'=',-.98,.6,.1),v=[saved(f,-.14,0,0,8),saved(f,.62,.08,0,5)],go=turns([drop(A,1.3),.05,.22],[up(M),.18,.3],[drop(B,1.3),.22,.4],[up(E),.62,.74],[countSaved(v[0]),.6,.92],[countSaved(v[1]),.7,1]);return play(3.2,(t,k,u)=>{go(u);const z=bump(u,.42,.6,.8);B.position.x=.98-1.84*z;B.position.z=.02+.3*Math.sin(pi*z)+.26*z;M.scale.multiplyScalar(1-.98*z)})},
+ p=>{const r=flat(p,4.0,1.6,PINK),P=at(r,-1.4,-.1,q=>Pic(q,0,0,.82)),[A,B]=Bars(r,-.5,.1,1.55,.85,.92),k0=Books(r,.72,-.02,5,1.05),[C,D]=Bars(r,1.62,.1,2.05,1.36,.92),go=turns([drop(P,1.3),.05,.24],[A,.16,.38],[B,.22,.56],...row(k0.children.map(q=>drop(q,.8)),.4,.7,.16),[C,.58,.8],[D,.64,1]);return play(3.4,(t,k,u)=>go(u))}]},
 {id:'4A',step:4,tone:GREEN,items:[
- p=>{const r=flat(p,3.4,1.65,GREEN),A=live(g(r,-.64,0,-.18)),B=live(g(r,.86,0,.25));priceTag(A,0,0,0,1.3,'$',HAND.c,HAND.face,HAND.letter);priceTag(B,0,0,0,.95);return(t,k)=>{A.rotation.y=.1*Math.sin(t)+1.3*(1-k);B.rotation.y=.1*Math.sin(t+1)+1.6*(1-k)}},
- p=>{const {back:a,front:f}=two(p,3.9,GREEN);costCard(a,-1.38,0,-.1,.78);costCard(a,-.62,0,.18,.58,IGN);Sign(a,'×',.02,.72,.2,.7);const d=dials(a,1.02,0,0,.88);d.knobs.forEach(live);Sign(f,'=',-1.3,.6,.1);priceTag(f,-.36,0,0,.76,'$',HAND.c,HAND.face,HAND.letter);priceTag(f,.72,0,.05,.56);return(t,k)=>d.knobs.forEach((q,i)=>q.rotation.z=[-.5,.5][i]+(i?-1:1)*(1.6*(1-k)+.05*Math.sin(t)))},
- p=>{const s=[[-1.5,blue],[0,iris],[1.5,mint]].map(([x,c])=>g(plinth(p,x,0,1.42,1.9,c),0,TOP,0)),q=bust(s[0],1,0,0,-.42,.94);q.children[6].visible=false;const h=g(q,0,1.6,-.06);h.rotation.x=.13;cyl(h,ink,0,-.03,0,.35,.2,.4);b(h,ink,0,.09,0,.84,.055,.84,.02).rotation.y=pi/4;curve(h,yellow,[[0,.13,0],[.24,.128,.16],[.4,.1,.2],[.425,-.08,.21]],.017);cyl(h,yellow,.425,-.16,.21,.025,.17,.045);Lap(s[0],0,.4,1.36);server(s[1],0,0,-.36,.9,'');plate(s[1],'IGNITE',0,.76,.86);Cal(g(s[1],0,.2,0),0,.36,'','MONTHLY',teal,.46);b(s[2],ink,0,.28,-.34,1.16,.56,.5,.06);const m=meter(s[2],0,.56,-.34,.84),n=live(m.needle);Pics(s[2],.02,.5,.42);return(t,k)=>{n.rotation.z=1.1-.8*k+.04*Math.sin(t*3)}},
- p=>{const r=flat(p,3.1,1.65,GREEN);receipt(r,-.55,0,-.1,2.5,1.05,HAND.c);suitcase(r,.78,0,-.3,.86);Folders(r,.72,.45,2,.8)}]},
+ p=>{const r=flat(p,3.4,1.65,GREEN),A=Flip(r,-.64,-.18,1.2,1.3,HAND),B=Flip(r,.86,.25,.88,.95,IGN),go=turns([A,.08,.72],[B,.3,.94]);return play(2.6,(t,k,u)=>{go(u);if(u>=1){A.E.rotation.y=.1*Math.sin(t);B.E.rotation.y=.1*Math.sin(t+1)}})},
+ p=>{const {back:a,front:f}=two(p,3.9,GREEN),A=card(a,-1.38,-.1,.78),B=card(a,-.62,.18,.58,IGN),X=S(a,'×',.02,.72,.2,.7),d=dials(a,1.02,0,0,.88),E=S(f,'=',-1.3,.6,.1),P=tag(f,-.36,0,.76,HAND),Q=tag(f,.72,.05,.56,IGN);d.knobs.forEach(live);const w=[-.36,.72].map(x=>beam(p,[[1.02,TOP+1.6,-.4],[x*.6+.5,TOP+2.1,.5],[x,TOP+.75,.75]],0xb79bff)),go=turns([drop(A,1.2),.05,.2],[drop(B,1.2),.11,.26],[up(X),.24,.36],[up(E),.56,.68],[come(P,[0,.35,0],{spin:3.6}),.66,.94],[come(Q,[0,.35,0],{spin:3.6}),.66,.94])
+  return play(3.2,(t,k,u)=>{go(u);const e=u<HIDE?1:ease(seg(u,.34,.62));d.knobs.forEach((q,i)=>q.rotation.z=[-.5,.5][i]+(i?-1:1)*(1.9*(1-e)+(u>=1?.05*Math.sin(t):0)));w.forEach(q=>q(t,u<HIDE?0:ease(seg(u,.52,.7))*(1-ease(seg(u,.86,1)))))})},
+ p=>{const l=[[-1.5,blue],[0,iris],[1.5,mint]].map(([x,c])=>plinth(p,x,0,1.42,1.9,c)),s=l.map(q=>g(q,0,TOP,0)),q=bust(s[0],1,0,0,-.42,.94);q.children[6].visible=false;const h=g(q,0,1.6,-.06);h.rotation.x=.13;cyl(h,ink,0,-.03,0,.35,.2,.4);b(h,ink,0,.09,0,.84,.055,.84,.02).rotation.y=pi/4;curve(h,yellow,[[0,.13,0],[.24,.128,.16],[.4,.1,.2],[.425,-.08,.21]],.017);cyl(h,yellow,.425,-.16,.21,.025,.17,.045);Lap(s[0],0,.4,1.36);server(s[1],0,0,-.36,.9,'');plate(s[1],'IGNITE',0,.76,.86);Cal(g(s[1],0,.2,0),0,.36,'','MONTHLY',teal,.46);b(s[2],ink,0,.28,-.34,1.16,.56,.5,.06);const m=meter(s[2],0,.56,-.34,.84),n=live(m.needle);Pics(s[2],.02,.5,.42)
+  const go=turns(...row(l.map(q=>drop(q,2.6,{small:.8})),.08,.86,.34));return play(3.1,(t,k,u)=>{go(u);n.rotation.z=1.1-.8*(u<HIDE?1:back(seg(u,.78,1)))+.04*Math.sin(t*3)})},
+ p=>{const r=flat(p,3.1,1.65,GREEN),R=at(r,-.55,-.1,q=>receipt(q,0,0,0,2.5,1.05,HAND.c)),f=R.got.children[0],T0=g(f),A=at(r,.78,-.3,q=>suitcase(q,0,0,0,.86)),B=at(r,.72,.45,q=>Folders(q,0,0,2,.8));for(const m of f.children.slice(-4,-1))T0.add(m);const go=turns([grow(R,'y'),.08,.46],[come(A,[2.2,.2,0],{hop:.4,spin:-1.4,small:.5}),.36,.66],[come(B,[2.2,.2,.2],{hop:.4,spin:1.2,small:.5}),.5,.8],[come(T0,[0,0,.9],{small:.2}),.78,1]);return play(2.8,(t,k,u)=>go(u))}]},
 {id:'4B',step:4,tone:GREEN,items:[
- p=>{const {back:a,front:f}=two(p,3.8,GREEN);Books(a,0,-.02,5,1.75);const A=live(g(f,-.8,0,0)),B=live(g(f,.86,0,.1));priceTag(A,0,0,0,.98,'$',HAND.c,HAND.face,HAND.letter);priceTag(B,0,0,0,.72);return(t,k)=>{A.rotation.y=.1*Math.sin(t)+1.3*(1-k);B.rotation.y=.1*Math.sin(t+1)+1.6*(1-k)}},
- p=>{const s=[[-1.22,HAND.stand],[1.22,IGN.stand]].map(([x,c])=>g(plinth(p,x,0,2.36,1.75,c),0,TOP,0));priceTag(s[0],0,0,-.42,1.02,'$',HAND.c,HAND.face,HAND.letter);priceTag(s[1],0,0,-.42,.75);for(const x of [-.76,.76]){Cash(s[0],x,-.2,15);Cash(s[1],x,-.2,9);saved(s[1],x,-.2,.936,6)}for(const q of s)for(const x of [-.4,.4])Cash(q,x,.45,4)},
- p=>{const s=[-1.44,0,1.44].map(x=>g(plinth(p,x,0,1.36,1.75,GREEN),0,TOP,0));Pics(s[0],-.05,-.38,.68);Books(s[1],0,-.38,5,1.02);priceTag(s[2],0,0,-.4,.78,'$',IGN.c,IGN.face,IGN.letter);[[5,5],[6,4],[7,3]].forEach(([n,m],i)=>{Cash(s[i],0,.42,n,.88);saved(s[i],0,.42,.0915*n,m,.88)})},
- p=>{const r=flat(p,3.5,1.7,GREEN),v=server(r,.82,0,-.12,1.12,'');plate(r,'IGNITE',.82,.55,.95);const y=talk(r,-.72,0,-.25,1.12,salmon,'line',1);Cash(r,-.95,.42,2);Cash(r,-.2,.5,1);return y},
- p=>{const {back:a,front:f}=two(p,4.0,GREEN);building(a,-.95,0,0,.78);record(a,1.0,0,0,.78);priceTag(f,-.52,0,0,.8,'$',HAND.c,HAND.face,HAND.letter);priceTag(f,.56,0,.08,.6)}]}]
+ p=>{const {back:a,front:f}=two(p,3.8,GREEN),k0=Books(a,0,-.02,5,1.75),A=tag(f,-.8,0,.98,HAND),B=tag(f,.86,.1,.72,IGN),go=turns(...row(k0.children.map(q=>drop(q,.9)),.06,.6,.26),[drop(A,1.4,{spin:3.4}),.5,.8],[drop(B,1.4,{spin:3.4}),.66,.96]);return play(2.8,(t,k,u)=>{go(u);if(u>=1){A.rotation.y=.1*Math.sin(t);B.rotation.y=.1*Math.sin(t+1)}})},
+ p=>{const s=[[-1.22,HAND.stand],[1.22,IGN.stand]].map(([x,c])=>g(plinth(p,x,0,2.36,1.75,c),0,TOP,0)),A=tag(s[0],0,-.42,1.02,HAND),B=tag(s[1],0,-.42,.75,IGN),l=[],v=[];for(const x of [-.76,.76]){l.push(Cash(s[0],x,-.2,15),Cash(s[1],x,-.2,9));v.push(saved(s[1],x,-.2,.936,6))}for(const q of s)for(const x of [-.4,.4])l.push(Cash(q,x,.45,4));const go=turns(...l.map((q,i)=>[count(q),i<4?.06:.3,i<4?.06+.5*(i%2?.6:1):.5]),...v.map(q=>[countSaved(q),.5,.8]),[drop(A,1.3,{spin:3.4}),.6,.86],[drop(B,1.3,{spin:3.4}),.72,.98]);return play(3.2,(t,k,u)=>go(u))},
+ p=>{const s=[-1.44,0,1.44].map(x=>g(plinth(p,x,0,1.36,1.75,GREEN),0,TOP,0)),l=[at(s[0],-.05,-.38,q=>Pics(q,0,0,.68)),at(s[1],0,-.38,q=>Books(q,0,0,5,1.02)),tag(s[2],0,-.4,.78,IGN)],c=[],v=[];[3,6,9].forEach((n,i)=>{c.push(Cash(s[i],0,.42,n,.88));v.push(saved(s[i],0,.42,.0915*n,4,.88))});const go=turns(...l.flatMap((q,i)=>[[drop(q,1.4),.05+i*.26,.24+i*.26],[count(c[i]),.14+i*.26,.34+i*.26],[countSaved(v[i]),.3+i*.26,.46+i*.26]]));return play(3.4,(t,k,u)=>go(u))},
+ p=>{const r=flat(p,3.5,1.7,GREEN);server(r,.82,0,-.12,1.12,'');plate(r,'IGNITE',.82,.55,.95);const y=at(r,-.72,-.25,q=>talk(q,0,0,0,1.12,salmon,'line',1)),A=Cash(r,-.95,.42,2),B=Cash(r,-.2,.5,1),go=turns([come(y,[1.3,.2,.2],{small:.1}),.3,.68],[count(A),.6,.85],[count(B),.7,.9]);return play(2.2,(t,k,u)=>{go(u);y.got(t)})},
+ p=>{const {back:a,front:f}=two(p,4.0,GREEN);building(a,-.95,0,0,.78);const R=record(a,1.0,0,0,.78),h=R.children[1].children.filter(q=>q.isGroup)[2],A=tag(f,-.52,0,.8,HAND),B=tag(f,.56,.08,.6,IGN),go=turns([come(h,[-.3,0,.7],{small:.4}),.22,.5],[come(A,[-1.6,.5,.3],{hop:.4,spin:-3.4,small:.3}),.42,.76],[come(B,[1.6,.5,.3],{hop:.4,spin:3.4,small:.3}),.58,.94]);return play(2.8,(t,k,u)=>{go(u);if(u>=1){A.rotation.y=.07*Math.sin(t);B.rotation.y=.07*Math.sin(t+1)}})}]}]
 return {SETS}})();
+PARTS['ride.js']=(()=>{
+const {T,V,g,b,o,cyl,ring,rod,panel,material,pi,tau,ink,mint,teal,snow,cream,yellow,salmon,blue,iris,grape,silver,stamp,page,picture,calendar,checklist,laptop,mic,priceTag,costCard,cash,HAND,IGN}=PARTS['props.js'];
+const {live}=PARTS['kit.js'];
+const {GLASS,glow}=PARTS['desk.js'];
+const {building,status,beam}=PARTS['extra.js'];
+const {bake,clock}=PARTS['bake.js'];
+const {Doc,Cal,Clock,GreenClock,Cash,Disc,Course,badge,plate,tick,hands,PINK,GREEN}=PARTS['pieces.js'];
+const {cl,seg,ease,out,back,play,come,grow,turns,HIDE}=PARTS['moves.js'];
+const {trail,arc}=PARTS['fx.js'];
+const S5=x=>x*x*x*(x*(x*6-15)+10)
+
+const rfp=p=>{
+ const d=Disc(p,0,0,1.5,blue),h=live(g(d)),a=g(h,0,.04,0);a.scale.setScalar(1.75);a.rotation.x=-.1
+ b(a,ink,0,.86,-.03,1.28,1.68,.07,.035);b(a,ink,0,.02,.02,1.1,.08,.42,.035);const light=new T.Mesh(new T.PlaneGeometry(1.12,1.5),new T.MeshBasicMaterial({color:0xffffff}));light.position.set(0,.86,.012);a.add(light)
+ const door=live(g(a,-.63,.86,.045));page(door,.63,0,0,'RFP',1);const home=h.position.clone()
+ return play(4.4,(t,k,u)=>{const f=u<HIDE?0:seg(u,HIDE,.27),e=out(f),open=ease(seg(u,.29,.38))*(1-ease(seg(u,.76,.92)))
+  h.position.set(home.x-4.2*(1-e),home.y+5.5*(1-e)+.9*Math.sin(pi*e)*(1-e),home.z+2.4*(1-e));h.rotation.set(-.5*(1-e),1.5*(1-e),.35*(1-e));h.scale.setScalar(u<HIDE?Math.max(.001,1-u/HIDE):.3+.7*e)
+  door.rotation.y=-1.95*open;const w=.03+1.15*open;light.material.color.setRGB(w*.5,w*.8,w*1.2)})}
+const FLOCK=[[s=>page(s,0,0,0,'Aa',1),[1.45,3.85,1.15],.7],[s=>picture(s,0,0,0,1),[3.08,4.9,1.83],.82],[s=>checklist(s,0,0,0,1,3,3),[5.14,5.3,2.46],.86],[s=>calendar(s,0,0,0,'','MEETINGS',0x9e5707,1),[7.74,5.15,2.99],.88],[s=>laptop(s,0,-.42,0,0,false).scale.setScalar(1.75),[10.93,4.4,3.32],.95],[s=>mic(s,0,-.8,0,1.1),[14.15,3.1,3.16],1.0]]
+const flock=p=>{
+ const l=FLOCK.map(([make,at,k],i)=>{const s=live(g(p));s.scale.setScalar(k);make(s);const a=V(.35,1.75,.1),z=V(...at),q=new T.CubicBezierCurve3(a,V(at[0]*.12+.3,4.1+.2*i,at[2]*.1+.8),V(at[0]*.62,at[1]+1.5,at[2]*.6),z),w=arc(z,V(at[0]+7+i*1.6,.3,-2.6-(i%3)*1.4),1.4),r=trail([0x7cc4ff,0x7ff0d2,0xffd36b][i%3],.03,1.5);r.path(q,64);p.add(r.m);return {s,q,w,r,k,turn:-.62+.1*(i%3),lean:-.16+.08*(i%4)}})
+ return Object.assign(play(4.4,(t,k,u,x=0)=>l.forEach(({s,q,w,r,k:size,turn,lean},i)=>{
+  const h=u<HIDE?1:seg(u,.33+i*.055,.58+i*.055),e=out(h),gone=ease(x),p=x>0?w.getPoint(gone):q.getPoint(e);s.position.copy(p);s.position.y+=.09*Math.sin(t*1.1+i*1.9)*e*(1-gone)
+  s.rotation.set(-.1+.05*Math.sin(t*.8+i),turn+2.6*(1-e)+gone*1.5,lean*e+.05*Math.sin(t*.9+i*2));s.scale.setScalar(Math.max(.001,size*(u<HIDE?1-u/HIDE:h<=0?0:.2+.8*e)*(1-gone*gone)))
+  r.show(e,Math.max(0,e-.55-.45*seg(u,.62,.9)),(h>0&&u>=HIDE?1:0)*(.95-.7*seg(u,.7,1))*(1-gone))})),{leave:1.25})}
+
+const small=(p,x,z,r,c)=>Disc(p,x,z,r,c)
+const asks=p=>{const d=small(p,0,0,1.12,blue);Doc(d,0,0,'RFP',1.22);return null}
+const records=p=>{const d=small(p,0,0,1.5,0xa58cff);building(d,0,0,-.12,.9);plate(d,'PUBLIC',0,1.02,.86,0x735697,1.42);return null}
+const ROWS=[1.52,1.14,.76,.38]
+const fills=p=>{ // light runs from each source to its two rows
+ const A=V(-2.5,1.8,-.55),B=V(3.05,1.95,-.65),l=ROWS.map((y,i)=>beam(p,[(i<2?A:B).toArray(),[i<2?-.8:1.9,3.15-.25*i,.7],[i<2?.72:1.46,y*1.1+.26,1.3]],i<2?0x7cc4ff:0xb79bff))
+ return play(3.6,(t,k,u)=>l.forEach((q,i)=>q(t+i*.6,u<HIDE?0:ease(seg(u,.3+i*.13,.48+i*.13)))))}
+const needs=p=>{ // the list itself, carried by the book's disc. Returns its four answers.
+ const q=g(p);q.rotation.x=-.1;b(q,ink,0,1.02,0,1.52,2.0,.1,.05);b(q,snow,0,1.0,.06,1.42,1.88,.03,.02);b(q,silver,0,1.96,.05,.66,.2,.12,.05);b(p,ink,0,.05,.02,1.3,.1,.5,.045)
+ const rows=ROWS.map((y,i)=>{const r=g(q,0,y,.08);b(r,ink,-.33,0,0,[.5,.42,.54,.36][i],.07,.016,.008);b(r,0xc7d5df,.38,0,0,.36,.33,.012,.05);b(r,snow,.38,0,.004,.3,.27,.014,.04);return r})
+ return rows.map((r,i)=>{const a=live(g(r,.38,0,.03));if(i===0)for(let j=0;j<3;j++)b(a,[0x8fc9ee,0x5aa9dd,blue][j],-.05+.05*j,.05-.05*j,.02*j,.17,.13,.02,.012);if(i===1){b(a,blue,0,0,0,.24,.22,.03,.02);b(a,snow,0,-.03,.012,.2,.13,.02,.01);b(a,0x116da0,0,.075,.012,.2,.05,.02,.008)}
+  if(i===2){const c=Clock(a,0,.02,.135);c.position.y=0}if(i===3){const c=cash(a,0,0,2,.36,0);c.rotation.x=1.35;c.position.set(0,0,-.02)}return a})}
+
+const gate=p=>{
+ const R=1.78,a=g(p,0,R+.12,0);for(const s of [-1,1]){Disc(p,s*1.1,0,.42,mint)}
+ const body=new T.Mesh(new T.TorusGeometry(R,.13,14,120),new T.MeshStandardMaterial({color:0x173a4a,roughness:.4,metalness:.3}));body.castShadow=true;a.add(body)
+ for(const [r,t,z] of [[R-.13,.028,.03],[R+.02,.03,.13]]){const m=new T.Mesh(new T.TorusGeometry(r,t,10,140),material(mint));m.position.z=z;glow(m,1);a.add(m)}
+ const u={time:clock,hit:{value:0}},veil=new T.Mesh(new T.CircleGeometry(R-.12,80),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:u,vertexShader:'varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform float time,hit;void main(){float r=length(q),a=atan(q.y,q.x),w=.5+.5*sin(r*17.-time*2.2+1.6*sin(a*3.+time*.5));gl_FragColor=vec4(vec3(.16,.95,.72)*(.035+.12*w*r*r+.34*pow(r,9.)+hit*(.5-.35*r)*(.6+.4*w)),1.);}'}));a.add(veil)
+ const s=plate(p,'IGNITE',0,.16,1.5,teal,1.45);s.position.y=2*R-.02
+ return play(3.8,(t,k,q)=>{u.hit.value=q<HIDE?0:Math.max(...[.2,.665].map(x=>Math.exp(-(((q-x)/.055)**2))))})}
+const PASS=[[0,1.3,-7.5],[0,.7,-3.4],[0,.12,-1.2],[.5,0,.6]] // the way through, seen from the slide's own middle
+const partly=p=>{ // a guide that Ignite makes in part
+ const h=live(g(p)),d=Disc(h,0,0,1.05,0xffbd24),q=g(d,-.2,0,-.05);Doc(q,0,0,'Aa',1.0);const s=status(d,.62,0,-.34,'part',.86,1.3),A=live(g(d,.5,0,.5)),B=live(g(d,.5,0,.5));Clock(A,0,0,.42);GreenClock(B,0,0,.33);const w=new T.CatmullRomCurve3([...PASS.map(v=>V(...v)),V(1.5,0,2.35)])
+ const r=trail(0xffcf6b,.05,1.5);r.path(w,90);p.add(r.m);return play(3.8,(t,k,u)=>{const e=u<HIDE?1:ease(seg(u,.36,.86));h.position.copy(w.getPoint(e));h.position.y+=.04*Math.sin(t*1.2);h.scale.setScalar(u<HIDE?Math.max(.001,1-u/HIDE):cl(u*9-.6,.001));const n=u<HIDE?1:seg(u,.62,.7);A.scale.setScalar(Math.max(.001,1-n));B.scale.setScalar(Math.max(.001,back(n)));tick(A.children[0]||A,t,1);r.show(e,Math.max(0,e-.4),u<HIDE?0:.9*(1-seg(u,.86,1)))})}
+const stays=p=>{ // meetings do not go through and keep their hours
+ const d=Disc(p,0,0,1.12,salmon);Cal(d,-.24,-.12,'','MEETINGS',0x9e5707,.86);const s=status(d,.74,0,-.4,'no',.86,1.3),c=Clock(d,.6,.5,.42);return(t,k)=>tick(c,t,k)}
+
+const tower=(side,h,tag)=>p=>{
+ const d=Disc(p,0,0,1.12,side===HAND?0xffc247:0x3fe0b0),W=1.34,D=.86,at=[0];h.forEach((x,i)=>at.push(at[i]+x+.02))
+ const A=g(d,0,at[0],0);b(A,side.c,0,h[0]/2,0,W,h[0],D,.06);b(A,side.face,0,h[0]/2,D/2,W-.16,h[0]-.14,.03,.05);stamp(A,'$',0,h[0]/2,D/2+.02,.7,h[0]*.74,side.letter)
+ const B=live(g(d,0,at[1],0));b(B,grape,0,h[1]/2,0,W,h[1],D,.05);stamp(B,'MULTIPLIER',0,h[1]/2,D/2+.006,1.16,.2,'#ffffff')
+ const C=live(g(d,0,at[2],0));b(C,iris,0,h[2]/2,0,W,h[2],D,.05);stamp(C,'FEE',0,h[2]/2,D/2+.006,.6,.19,'#3a2a63')
+ const E=live(g(d,0,at[3],0));priceTag(E,0,0,0,tag,'$',side.c,side.face,side.letter);const drop=x=>come(x,[0,2.2,0]),f=turns([drop(B),.2,.4],[drop(C),.38,.56],[come(E,[0,-.5,0],{spin:4.2}),.6,.88])
+ return play(3.4,(t,k,u)=>{f(u);if(u>=1)E.rotation.y=.07*Math.sin(t*.9)})}
+
+const SCENES={
+ start:{step:1,items:[{make:rfp,at:[0,0],yaw:-.86,wait:0,keep:1},{make:flock,at:[0,0],yaw:0,wait:0,lift:0}],look:{yaw:-1.0,pitch:.13,f:36},frame:[[-1.5,-.3,-.9],[-1,3.1,1],[4.6,-.4,4.2],[5.14,6.0,2.46],[14.65,3.4,3.96]],
+  ride:{at:[2.55,3.15],yaw:-.9,k:.86,wait:1.75,from:[.2,1.7,.2],lift:1.7,cargo:{book:[0,0,1.12]}}},
+ '1A':{step:1,items:[{make:asks,at:[-2.8,-.7],yaw:.06,wait:.1},{make:records,at:[3.45,-1.05],yaw:-.56,wait:.55},{make:fills,at:[0,0],yaw:0,wait:.4,lift:0}],look:{yaw:-.3,pitch:.17,f:30},frame:[[-3.85,-.2,-.6],[-3.7,2.2,-.7],[0,-.35,2.7],[4.85,-.2,-.85],[4.75,2.6,-1.25]],
+  ride:{at:[-.1,1.0],yaw:-.14,k:1.18,cargo:{book:[-.8,-.22,.86],list:[.62,.12,1]}}},
+ '2B':{step:2,items:[{make:gate,at:[0,-1.2],yaw:-.1,wait:0},{make:partly,at:[0,0],yaw:0,wait:.15,lift:0},{make:stays,at:[4.15,.2],yaw:-.5,wait:.35}],look:{yaw:-.34,pitch:.19,f:30},frame:[[-2.6,-.3,2.2],[-1.8,3.9,-1.2],[5.2,-.3,.3],[5.2,1.9,0],[1.8,3.9,-1.2]],
+  ride:{at:[-1.2,2.0],yaw:-.3,k:.8,wait:.95,through:PASS,cargo:{book:[-.28,-.2,1.16],yes:[.72,-.3,1],green:[.62,.62,.6,.05]}}},
+ '2C':{step:3,items:[],look:{yaw:-.36,pitch:.2,f:30},frame:[[-1.9,-.3,1],[-1.9,2.3,0],[2.0,-.3,1],[2.0,2.3,0]],
+  ride:{at:[0,0],yaw:-.34,k:1.2,cargo:{book:[.1,-.62,1.12],gold:[-.92,.42,.82,.25,[-7,3.4,-1.5]],green:[.94,.46,.64,.85,[1.5,3.6,-8]],s1:[-.9,1.14,.66,.75],s2:[.92,1.14,.66,1.35]}}},
+ '3B':{step:4,items:[{make:tower(HAND,[.92,.42,.27],.7),at:[-1.35,.35],yaw:-.16,wait:.1},{make:tower(IGN,[.7,.33,.21],.58),at:[1.45,.45],yaw:-.3,wait:.3}],look:{yaw:-.34,pitch:.17,f:30},frame:[[-2.6,-.3,.6],[-2.6,2.9,.2],[2.95,-.3,.6],[2.9,2.7,0],[0,2.6,-2]],
+  ride:{at:[.3,-2.1],yaw:-.3,k:1.0,cargo:{book:[0,0,1.16],yes:[.86,.2,1]}}}}
+const RIDES={1:{at:[4.4,7.0],yaw:-.95,k:1.28,cargo:{book:[0,0,1.2]}},2:{at:[4.4,7.0],yaw:-.95,k:1.28,cargo:{book:[.04,-.42,1.08],gold:[-.86,.52,.62],card:[.92,.5,.66]}},3:{at:[4.4,7.0],yaw:-.95,k:1.28,cargo:{book:[.04,-.42,1.08],yes:[.74,-.5,.98],gold:[-.86,.52,.66],green:[.86,.56,.52]}},4:{at:[4.4,7.0],yaw:-.95,k:1.28,cargo:{book:[.04,-.46,1.04],yes:[.72,-.52,.94],tag1:[-.84,.46,.86],tag2:[.86,.52,.7]}},
+ end:{at:[4.5,3.5],yaw:.86,k:2.5,cargo:{book:[0,-.55,1.0],tag1:[-.86,.4,.98,3.5],tag2:[.88,.46,.8,3.8]}}}
+
+function makeRider({scene,sparks,rings,ripple}){
+ const parts={},rim=new T.MeshBasicMaterial({color:0xffffff}),answers=[]
+ const body=bake(p=>{const d=Disc(p,0,0,1.62,0xa9ccff,rim),add=(n,f)=>{const q=live(g(d));f(q);parts[n]={q,x:0,y:0,z:0,k:0,a:null}}
+  add('book',q=>Course(q,0,0));add('yes',q=>{cyl(q,ink,0,.04,0,.24,.08);cyl(q,silver,0,.72,0,.03,1.4);badge(q,0,1.62,.02,.92)});add('gold',q=>Clock(q,0,0,.92));add('green',q=>GreenClock(q,0,0,.92));add('card',q=>costCard(q,0,0,0,1));add('tag1',q=>priceTag(q,0,0,0,1,'$',HAND.c,HAND.face,HAND.letter));add('tag2',q=>priceTag(q,0,0,0,1));add('s1',q=>plate(q,'STEP 1',0,0,1,0xd99a12,1.4));add('s2',q=>plate(q,'STEP 2',0,0,1,teal,1.4));add('list',q=>answers.push(...needs(q)));return null},0xa9ccff)
+ const root=body.root,line=trail(0x9fd0ff,.075,1.5),wings=[trail(0xffc65a,.05,1.6),trail(0x54f0c0,.05,1.6)],hue=new T.Color(0x9fd0ff),now={p:V(),yaw:0,k:1,show:0},trails=[line,...wings];root.visible=false;scene.add(root,...trails.map(q=>q.m));for(const q of trails)q.m.layers.enable(1)
+ let trip=null,want=0,rest=0,stop=null
+ const reach=(n,c)=>{const a=c[n];return a?{x:a[0],y:0,z:a[1],k:a[2]}:{x:parts[n].x,y:0,z:parts[n].z,k:0}}
+ return {root,body,now,get stop(){return stop},get on(){return want>0},
+  go(s,o={}){
+   stop=s;rest=0;if(!s){want=0;if(o.jump){now.show=0;root.visible=false}trip=null;return}
+   const away=now.show<.4||o.fresh,to=s.p.clone();hue.set(s.color);want=1
+   if(o.jump){now.p.copy(to);now.yaw=s.yaw;now.k=s.k;now.show=1;trip=null;for(const n in parts){Object.assign(parts[n],reach(n,s.cargo));parts[n].a=null}answers.forEach(q=>q.scale.setScalar(1));for(const q of trails)q.show(0,0,0);return}
+   const from=away?(s.from||o.from).clone():now.p.clone(),far=from.distanceTo(to),path=s.through?new T.CatmullRomCurve3([...(away?[]:[from]),...s.through,to]):arc(from,to,s.lift??cl(far*.16,.4,5));if(away){now.show=0;now.yaw=s.yaw+(s.through?0:.9);now.k=s.k*.55;for(const n in parts){const q=parts[n];q.k=0;q.a=null}}
+   line.path(path,110);line.u.tint.value.set(s.color).multiplyScalar(1.5);trip={path,t:-(o.wait||0),T:o.T||1.6,yaw:now.yaw,k:now.k,hit:0};answers.forEach(q=>q.scale.setScalar(.001))
+   for(const n in parts){const q=parts[n],c=s.cargo[n],e=reach(n,s.cargo);if(away&&c&&c[3]===undefined){Object.assign(q,e);continue}if(q.k===e.k&&q.x===e.x&&q.z===e.z)continue;q.a={...e,x0:q.x,y0:0,z0:q.z,k0:q.k,late:c?.[3]??0,t:c&&c[3]!==undefined?null:-.15*Object.keys(parts).indexOf(n)*.3,src:c?.[4]}}
+  },
+  step(dt,time,still){
+   let alive=!!trip;const s=stop
+   if(trip){trip.t+=dt;const u=cl(trip.t/trip.T),e=s.through?ease(u):S5(u)*.35+out(u)*.65;if(trip.t>=0){now.show=Math.min(1,now.show+dt/.55);now.p.copy(trip.path.getPoint(e));now.yaw=trip.yaw+(s.yaw-trip.yaw)*e;now.k=trip.k+(s.k-trip.k)*e;line.show(e,Math.max(0,e-.5),.95*cl(trip.t*4))
+     root.rotation.z=-.16*Math.sin(pi*e)*Math.sign(s.p.x-trip.path.getPoint(0).x||1);root.rotation.x=.1*Math.sin(pi*e)}
+     if(u>=.8&&!trip.hit){trip.hit=1;ripple(s.p,1);if(!still)sparks.at(V(s.p.x,s.p.y-.3,s.p.z),s.color,18,2.4*s.k,.6)}
+     if(u>=1){trip=null;line.end=1;root.rotation.x=root.rotation.z=0}}
+   else if(want&&s){rest+=dt;if(line.end>0){line.end-=dt*1.6;line.show(1,Math.max(0,1-.5*line.end),.95*line.end)}else line.show(0,0,0)}
+   if(!want){now.show=Math.max(0,now.show-dt/.4);if(line.m.visible)line.show(0,0,0)}
+   if(now.show>0&&now.show<1)alive=true
+   let w=0;for(const n in parts){const q=parts[n],a=q.a;if(a){if(a.t===null&&!trip)a.t=-a.late;if(a.t!==null){alive=true;a.t+=dt;const T0=a.src?.95:.6,u=cl(a.t/T0);if(a.t>=0){const e=a.src?S5(u)*.4+out(u)*.6:out(u),fresh=a.k0<.01,sx=fresh&&a.src?a.x+a.src[0]:fresh?a.x:a.x0,sy=fresh&&a.src?a.src[1]:0,sz=fresh&&a.src?a.z+a.src[2]:fresh?a.z:a.z0;q.x=sx+(a.x-sx)*e;q.z=sz+(a.z-sz)*e;q.y=sy*(1-e)+(a.src?1.2:.5)*4*e*(1-e)*(a.k>0?1:0)*(a.src?.6:1);q.k=a.k0+(a.k-a.k0)*(a.k?back(cl(u*1.15)):out(u))
+     if(a.src){const l=wings[n==='green'?1:0];if(!a.path){a.path=new T.CatmullRomCurve3(Array.from({length:9},(_,i)=>{const f=i/8;return root.localToWorld(V(sx+(a.x-sx)*f,sy*(1-f)+2.9*f*(1-f)+.5,sz+(a.z-sz)*f))}));l.path(a.path,70)}l.show(e,Math.max(0,e-.7),.9*(1-ease(seg(u,.75,1))));if(u>=.82&&!a.hit){a.hit=1;const v=root.localToWorld(V(a.x,.25,a.z));if(!still)sparks.at(v,n==='green'?0x54f0c0:0xffc65a,16,2.2,.8)}}}
+     if(u>=1){Object.assign(q,{x:a.x,y:0,z:a.z,k:a.k});q.a=null;if(a.src)wings[n==='green'?1:0].show(0,0,0)}}}
+    q.q.visible=q.k>.002;q.q.position.set(q.x,q.y,q.z);q.q.scale.setScalar(Math.max(.001,q.k))}
+   const f=s&&s.cargo.list&&!trip&&want?rest:0;if(s?.cargo.list&&want&&!still)answers.forEach((q,i)=>{const v=trip?0:back(seg(f,.55+i*.47,.9+i*.47));q.scale.setScalar(Math.max(.001,v));if(f>0&&f<3)alive=true})
+   if(now.show<=0){root.visible=false;return alive}
+   root.visible=true;const bob=still?0:.07*Math.sin(time*1.25)*now.k;root.scale.setScalar(now.k);root.position.set(now.p.x,now.p.y+bob,now.p.z);root.rotation.y=now.yaw+(still?0:.04*Math.sin(time*.6));body.high=2.4
+   body.u.ghost.value=Math.min(1,now.show*1.4);body.u.lit.value=1.15;body.show(now.show,now.p.y+bob);root.position.set(now.p.x,now.p.y+bob,now.p.z);rim.color.copy(hue).multiplyScalar(1.45)
+   if(!still){tick(parts.gold.q.children[0],time,1);tick(parts.green.q.children[0],time,1);for(const n of ['tag1','tag2'])parts[n].q.rotation.y=.09*Math.sin(time*.9+(n==='tag2'?1:0));parts.book.q.rotation.y=.05*Math.sin(time*.7)}
+   return alive}}
+}
+return {ROWS,SCENES,RIDES,makeRider}})();
 PARTS['world.js']=(()=>{
 const {T,pi,tau,smooth,V}=PARTS['kit.js'];
 const {RoomEnvironment}=PARTS['room'];
+const {GROUPS}=PARTS['groups.js'];
 const {SETS}=PARTS['sets.js'];
 const {bake,clock}=PARTS['bake.js'];
+const {trail,arc,sparks:makeSparks,rings:makeRings}=PARTS['fx.js'];
+const {ease,out,HIDE}=PARTS['moves.js'];
+const {SCENES,RIDES,makeRider}=PARTS['ride.js'];
 const COLOR=[0x3d92ff,0xffbd24,0xff66b6,0x35d97f]
-const NIGHT=0x070b18,PITCH=3.5,WIDE=3.2,HIGH=2.62,clamp=(x,a=0,z=1)=>Math.max(a,Math.min(z,x)),hot=(c,k)=>new T.Color(c).multiplyScalar(k)
+const NIGHT=0x070b18,PITCH=3.5,WIDE=3.2,HIGH=2.62,SEA=-1.3,DEEP=2.4,GAP=1.5,clamp=(x,a=0,z=1)=>Math.max(a,Math.min(z,x)),hot=(c,k)=>new T.Color(c).multiplyScalar(k)
 
-const place=(s,j)=>{const a=-(j-(s.n-1)/2)*PITCH/s.R;return {a,yaw:-a*.92,x:s.x+s.R*Math.sin(a),z:s.z+s.zc-s.R*Math.cos(a)}}
+const pair=(s,j)=>GROUPS[s.id].find(g=>g.includes(j)&&g.length>1)
+const place=(s,j)=>{if(s.scene){const q=s.scene.items[j];return {yaw:q.yaw,x:s.x+q.at[0],z:s.z+q.at[1]}}const g=pair(s,j);if(g)j=g[0]+g.at(-1)-j;const a=-(j-(s.n-1)/2)*PITCH/s.R;return {yaw:-a*.92-(g?.42:0),x:s.x+s.R*Math.sin(a),z:s.z+s.zc-s.R*Math.cos(a)}}
 const stages=SETS.map(s=>{const n=s.items.length,R=Math.max(5.8,n*PITCH/2.1),most=(n-1)/2*PITCH/R;return {...s,n,R,most,zc:R*(1+Math.cos(most))/2,rx:R*Math.sin(most)+2.75,rz:R*(1-Math.cos(most))/2+2.7,color:COLOR[s.step-1]}})
 {let x=0,last=null;for(const s of stages){if(last)x+=last.rx+s.rx+(last.step===s.step?.7:9.5);s.x=x;s.z=[0,-9,1,-8][s.step-1]+(last&&last.step===s.step?(last.z<[0,-9,1,-8][s.step-1]?1.5:-1.5):0);last=s}}
 const islands=[1,2,3,4].map(k=>{const l=stages.filter(s=>s.step===k);return {k,l,color:COLOR[k-1],x0:l[0].x-l[0].rx,x1:l.at(-1).x+l.at(-1).rx,z:l[0].z,rz:l[0].rz}})
 const END=islands[3].x1
-const PLACES=[];for(const i of islands){PLACES.push({cover:i});for(const s of i.l)for(let j=0;j<s.n;j++)PLACES.push({s,j})}
+const front=(a,b,z)=>{const p=stages.find(s=>s.id===a),q=stages.find(s=>s.id===b);return [(p.x+p.rx+q.x-q.rx)/2,Math.max(p.z+p.rz,q.z+q.rz)+z]},mid=k=>[(islands[k].x1+islands[k+1].x0)/2,(islands[k].l.at(-1).z+islands[k+1].l[0].z)/2+2.4]
+const WHERE={start:[islands[0].x0-10,islands[0].z+2.5],'1A':front('1A','1B',5.2),'2B':front('2B','2C',6),'2C':mid(1),'3B':mid(2)}
+const STOPS=Object.fromEntries(Object.entries(SCENES).map(([id,scene])=>[id,{id,scene,step:scene.step,x:WHERE[id][0],z:WHERE[id][1],color:COLOR[scene.step-1],items:scene.items.map(q=>q.make)}]))
+const link=s=>({s,js:s.items.map((_,j)=>j),link:1})
+const PLACES=[link(STOPS.start)];for(const i of islands){i.title=PLACES.length;PLACES.push({cover:i});for(const s of i.l){for(const js of GROUPS[s.id])PLACES.push({s,js});if(STOPS[s.id])PLACES.push(link(STOPS[s.id]))}}
+const LAST=PLACES.length
+const spot3=(x,z,v)=>V(x+v[0],v[1],z+v[2]),RIDE=PLACES.map(p=>{if(p.link){const r=p.s.scene.ride,{x,z}=p.s;return {...r,p:V(x+r.at[0],0,z+r.at[1]),from:r.from&&spot3(x,z,r.from),through:r.through?.map(v=>spot3(x,z,v)),color:p.s.color}}if(p.cover){const r=RIDES[p.cover.k];return {...r,p:V(p.cover.x0+r.at[0],-.3,p.cover.z+r.at[1]),color:p.cover.color}}return null})
+RIDE.push({...RIDES.end,p:V(END+RIDES.end.at[0],.2,islands[3].l.at(-1).z+RIDES.end.at[1]),color:COLOR[3]})
 
 const VQ='varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}'
 const GRAIN='float grain(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}'
+const AURORA=`float h1(float n){return fract(sin(n)*43758.5453);}float n1(float x){float i=floor(x),f=fract(x);return mix(h1(i),h1(i+1.),f*f*(3.-2.*f));}
+ vec3 aurora(vec3 d,vec3 mood,float t){float y=d.y;if(y<.004)return vec3(0.);float a=atan(d.x,-d.z)*2.6;vec3 c=vec3(0.);for(int i=0;i<3;i++){float k=float(i),x=a*(1.+k*.3)+k*7.3+t*.018*(1.+k*.5),b=.075+.055*k+.13*(n1(x*1.15+n1(x*.7+t*.03)*1.6)-.5),h=y-b,ray=.45+.55*n1(x*10.+t*.22+k*3.)*(.6+.4*n1(x*31.-t*.3)),v=smoothstep(-.012,.02,h)*exp(-max(h,0.)*(10.-2.4*k))*ray*smoothstep(.22,.72,n1(x*.85+k*2.3+4.));c+=mix(mood,vec3(.22,.4,1.),clamp(.12+.2*k+h*1.7,0.,1.))*v*(.6-.13*k);}return c;}`
 
 function makeWorld(canvas,{calm=false,tier=3}={}){
  const r=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',alpha:false});r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;r.info.autoReset=false
  const scene=new T.Scene();scene.background=new T.Color(NIGHT)
  {const pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.42;pm.dispose()}
- const key=new T.DirectionalLight(0xfff0d8,1.5),back=new T.DirectionalLight(0xbfe0ff,2.1),fill=new T.HemisphereLight(0xc9dcff,0x1b2440,.55),lamp=new T.SpotLight(0xfff1da,36,17,.4,.85,1.7)
+ const key=new T.DirectionalLight(0xfff0d8,1.5),back=new T.DirectionalLight(0xbfe0ff,2.1),fill=new T.HemisphereLight(0xc9dcff,0x1b2440,.55),lamp=new T.SpotLight(0xfff1da,36,19,.4,.85,1.7)
  key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:46});key.shadow.normalBias=.022;key.shadow.bias=-.0003;key.shadow.radius=3
  scene.add(key,key.target,back,back.target,fill,lamp,lamp.target);for(const l of [key,back,fill,lamp])l.layers.enable(1)
 
- const mood={value:new T.Color(COLOR[0])},sky=new T.Mesh(new T.SphereGeometry(230,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{mood},vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position.z=gl_Position.w*.99999;}',
-  fragmentShader:'varying vec3 d;uniform vec3 mood;float h(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.5);}void main(){float y=normalize(d).y,up=pow(max(y,0.),.5);vec3 c=mix(vec3(.0052,.0082,.022),vec3(.0014,.0021,.007),up);c+=mood*vec3(.7,.6,1.)*.017*exp(-abs(y)*7.)+vec3(.005,.008,.021)*exp(-abs(y)*15.);vec3 q=normalize(d)*95.,i=floor(q),f=fract(q)-.5;float s=h(i);if(s>.993&&y>.02)c+=vec3(.75,.85,1.)*smoothstep(.22,.0,length(f))*(s-.993)*85.*smoothstep(.02,.22,y);gl_FragColor=vec4(c,1.);}'}));sky.frustumCulled=false;scene.add(sky)
- const halo=stages.map(s=>new T.Vector4(s.x,s.z,s.rx+.9,s.rz+.9)),hue=stages.map(s=>new T.Color(s.color)),power={value:new Float32Array(9).fill(.5)}
- const haze={value:.0125},sea=new T.Mesh(new T.PlaneGeometry(900,900),new T.ShaderMaterial({uniforms:{halo:{value:halo},hue:{value:hue},power,mood,haze},vertexShader:'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
-  fragmentShader:`varying vec3 w;uniform vec4 halo[9];uniform vec3 hue[9];uniform float power[9],haze;uniform vec3 mood;void main(){vec3 g=vec3(0.);for(int i=0;i<9;i++){vec2 q=(w.xz-halo[i].xy)/halo[i].zw;float e=max(0.,length(q)-1.)*min(halo[i].z,halo[i].w);g+=hue[i]*power[i]*(.34*exp(-e*.55)+.1*exp(-e*.17));}
-   float far=length(w-cameraPosition);vec2 c=(fract(w.xz/1.7)-.5)*1.7;float px=fwidth(w.x)+fwidth(w.z),dot1=1.-smoothstep(.035,.035+px,length(c));dot1*=exp(-far*.035);
-   vec3 col=vec3(.0026,.0042,.0115)+g*.62+dot1*(vec3(.03,.045,.085)+g*1.1);vec3 hz=vec3(.0102,.0162,.043)+mood*vec3(.7,.6,1.)*.017;gl_FragColor=vec4(mix(hz,col,exp(-far*haze)),1.);}`}));sea.rotation.x=-pi/2;sea.position.y=-1.3;scene.add(sea)
- const mirrorT={value:null},mirrorM={value:new T.Matrix4()},shine={value:1},spot={value:new T.Vector3()},spotOn={value:0}
+ const mood={value:new T.Color(COLOR[0])},veil={value:1},sky=new T.Mesh(new T.SphereGeometry(230,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{mood,veil,time:clock},vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position.z=gl_Position.w*.99999;}',
+  fragmentShader:'varying vec3 d;uniform vec3 mood;uniform float veil,time;'+AURORA+'float h(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.5);}void main(){vec3 e=normalize(d);float y=e.y,up=pow(max(y,0.),.5);vec3 c=mix(vec3(.0052,.0082,.022),vec3(.0014,.0021,.007),up);c+=mood*vec3(.7,.6,1.)*.024*exp(-abs(y)*7.)+vec3(.005,.008,.021)*exp(-abs(y)*15.);c+=aurora(e,mood,time)*.24*veil;vec3 q=e*95.,i=floor(q),f=fract(q)-.5;float s=h(i);if(s>.993&&y>.02)c+=vec3(.75,.85,1.)*smoothstep(.22,.0,length(f))*(s-.993)*85.*smoothstep(.02,.22,y);gl_FragColor=vec4(c,1.);}'}));sky.frustumCulled=false;scene.add(sky)
+ const halo=stages.map(s=>new T.Vector4(s.x,s.z,s.rx+.9,s.rz+.9)),hue=stages.map(s=>new T.Color(s.color)),power={value:new Float32Array(11).fill(.3)},swell={value:new Float32Array(9).fill(9)},rip={value:Array.from({length:6},()=>new T.Vector4(0,0,9,0))};let ripAt=0
+ halo.push(new T.Vector4(0,0,1,1),new T.Vector4(STOPS.start.x,STOPS.start.z,1.1,1.1));hue.push(new T.Color(),new T.Color(COLOR[0]))
+ const ripple=(p,k=1)=>{rip.value[ripAt=(ripAt+1)%6].set(p.x,p.z,0,k)}
+ const mirrorT={value:null},mirrorM={value:new T.Matrix4()},shine={value:1},wet={value:0},spot={value:new T.Vector3()}
+ const haze={value:.0125},sea=new T.Mesh(new T.PlaneGeometry(900,900),new T.ShaderMaterial({uniforms:{halo:{value:halo},hue:{value:hue},power,swell,rip,mood,haze,veil,time:clock,mirrorT,mirrorM,wet},vertexShader:'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
+  fragmentShader:`varying vec3 w;uniform vec4 halo[11],rip[6];uniform vec3 hue[11];uniform float power[11],swell[9],haze,veil,time,wet;uniform vec3 mood;uniform sampler2D mirrorT;uniform mat4 mirrorM;`+AURORA+`void main(){vec3 g=vec3(0.);for(int i=0;i<11;i++){vec2 q=(w.xz-halo[i].xy)/halo[i].zw;float e=max(0.,length(q)-1.)*min(halo[i].z,halo[i].w);g+=hue[i]*power[i]*(.34*exp(-e*.55)+.1*exp(-e*.17));if(i<9&&swell[i]<5.){float a=swell[i];g+=hue[i]*(exp(-pow((e-a*4.6)*.75,2.))+.6*exp(-pow((e-a*3.)*1.1,2.)))*exp(-a*.95)*.55;}}
+   vec2 bend=vec2(0.);for(int i=0;i<6;i++){if(rip[i].w<=0.)continue;vec2 v=w.xz-rip[i].xy;float l=length(v),a=rip[i].z,f=exp(-a*1.15)*rip[i].w,d=l-1.2-a*3.4,k=exp(-pow(d*1.5,2.))+.55*exp(-pow((d+1.3)*2.1,2.));g+=mood*k*f*.42;bend+=v/max(l,.01)*k*f*sin(d*5.);}
+   vec3 view=w-cameraPosition;float far=length(view);view/=far;vec2 c=(fract(w.xz/1.7)-.5)*1.7;float px=fwidth(w.x)+fwidth(w.z),dot1=1.-smoothstep(.035,.035+px,length(c));dot1*=exp(-far*.035);
+   vec3 col=vec3(.0026,.0042,.0115)+g*.62+dot1*(vec3(.03,.045,.085)+g*1.1);vec3 hz=vec3(.0102,.0162,.043)+mood*vec3(.7,.6,1.)*.024;col=mix(hz,col,exp(-far*haze));
+   vec2 wob=vec2(sin(w.x*1.9+time*.9)+sin(w.z*3.1-time*1.2),sin(w.z*2.3+time*.8)+sin(w.x*3.7+time*1.3))*.5;float low=1.-abs(view.y);col+=aurora(normalize(vec3(view.x+wob.x*.035,-view.y+.01*wob.y,view.z)),mood,time)*.24*veil*pow(low,3.5)*.85;
+   if(wet>.01&&far<70.){vec4 m=mirrorM*vec4(w,1.);vec2 uv=m.xy/m.w+wob*.0032+bend*.03;vec3 q=textureLod(mirrorT,uv,1.2).rgb*.55+textureLod(mirrorT,uv+wob*.004,2.7).rgb*.45;col+=min(q,vec3(1.2))*(.1+.75*pow(low,3.))*wet;}gl_FragColor=vec4(col,1.);}`}));sea.rotation.x=-pi/2;sea.position.y=SEA;scene.add(sea)
  function top(s){
   const m=new T.MeshStandardMaterial({color:0x0f1836,roughness:1,metalness:0,envMapIntensity:0}),tint={value:new T.Color(s.color)};s.pool={value:0}
   m.onBeforeCompile=q=>{Object.assign(q.uniforms,{mirrorT,mirrorM,shine,spot,tint,pool:s.pool,size:{value:new T.Vector2(s.rx,s.rz)},home:{value:new T.Vector2(s.x,s.z)}})
@@ -32343,83 +32548,120 @@ function makeWorld(canvas,{calm=false,tier=3}={}){
  const hull=pts=>{pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),half=l=>{const h=[];for(const p of l){while(h.length>1&&x(h.at(-2),h.at(-1),p)<=0)h.pop();h.push(p)}h.pop();return h};return [...half(pts),...half([...pts].reverse())]}
  const slab=new T.MeshStandardMaterial({color:0x0b1230,roughness:1,metalness:0,envMapIntensity:.06}),rims=[]
  for(const i of islands){
+  Object.assign(i,{g:new T.Group(),up:i.k===1?1:0,want:i.k===1?1:0,wait:0,y:0,show:i.k===1?1:0,ink:0,glow:0,surge:0});scene.add(i.g)
   const pts=[];for(const s of i.l)for(let j=0;j<72;j++)pts.push([s.x+(s.rx+.85)*Math.cos(j/72*tau),s.z+(s.rz+.85)*Math.sin(j/72*tau)]);const h=hull(pts)
-  const m=new T.Mesh(new T.ExtrudeGeometry(new T.Shape(h.map(([x,z])=>new T.Vector2(x,-z))),{depth:.9,bevelSize:.12,bevelThickness:.1,bevelSegments:3,curveSegments:1}),slab);m.rotation.x=-pi/2;m.position.y=-1.12;m.receiveShadow=true;scene.add(m)
-  const line=new T.CatmullRomCurve3(h.map(([x,z])=>V(x*1,0,z*1)),true),rim=new T.Mesh(new T.TubeGeometry(line,420,.062,8,true),bold(new T.MeshBasicMaterial({color:hot(i.color,i.k===2?1.12:1.35)})));rim.position.y=-.07;scene.add(rim);rims.push(rim)
+  const m=new T.Mesh(new T.ExtrudeGeometry(new T.Shape(h.map(([x,z])=>new T.Vector2(x,-z))),{depth:.9,bevelSize:.12,bevelThickness:.1,bevelSegments:3,curveSegments:1}),slab);m.rotation.x=-pi/2;m.position.y=-1.12;m.receiveShadow=true;i.g.add(m)
+  const line=new T.CatmullRomCurve3(h.map(([x,z])=>V(x*1,0,z*1)),true),rim=new T.Mesh(new T.TubeGeometry(line,420,.062,8,true),bold(new T.MeshBasicMaterial({color:hot(i.color,i.k===2?1.12:1.35)})));rim.position.y=-.07;i.g.add(rim);rims.push(rim)
   {const c=h.reduce((a,p)=>[a[0]+p[0]/h.length,a[1]+p[1]/h.length],[0,0]),pos=[],a=[],ix=[],n=h.length;h.forEach((p,j)=>{const u=h[(j+n-1)%n],v=h[(j+1)%n],d=Math.hypot(v[0]-u[0],v[1]-u[1]),q=[(v[1]-u[1])/d,-(v[0]-u[0])/d],s=(q[0]*(c[0]-p[0])+q[1]*(c[1]-p[1]))>0?2.1:-2.1;pos.push(p[0],0,p[1],p[0]+q[0]*s,0,p[1]+q[1]*s);a.push(1,0);const k=j*2,z=((j+1)%n)*2;ix.push(k,z,k+1,z,z+1,k+1)});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('a',new T.Float32BufferAttribute(a,1));g.setIndex(ix)
-   const q=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{tint:{value:new T.Color(i.color)}},vertexShader:'attribute float a;varying float k;void main(){k=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float k;uniform vec3 tint;void main(){gl_FragColor=vec4(tint*pow(clamp(k,0.,1.),2.4)*.3,1.);}'}));q.position.y=-.012;scene.add(q)}
-  for(const s of i.l){const d=new T.Mesh(new T.CylinderGeometry(1,1.004,.1,120),top(s));d.scale.set(s.rx,1,s.rz);d.position.set(s.x,-.05,s.z);d.receiveShadow=true;scene.add(d)}
-  const s=i.l[0],n=new T.Group(),mat=bold(new T.MeshBasicMaterial({color:hot(i.color,2.1)})),arc=(x,y,q,a,z)=>Array.from({length:21},(_,j)=>{const w=(a+(z-a)*j/20)*pi/180;return V(x+q*Math.cos(w),y+q*Math.sin(w),0)}),tube=p=>{n.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),Math.max(8,p.length*3),.13,12),mat));for(const e of [p[0],p.at(-1)]){const o=new T.Mesh(new T.SphereGeometry(.13,16,12),mat);o.position.copy(e);n.add(o)}},go=(...p)=>{for(let j=1;j<p.length;j++)tube([V(...p[j-1],0),V((p[j-1][0]+p[j][0])/2,(p[j-1][1]+p[j][1])/2,0),V(...p[j],0)])}
-  if(i.k===1)go([-.6,2.45],[.05,3.1],[.05,.1]);if(i.k===2){const a=arc(0,2.28,.82,165,-38);tube(a);go([a.at(-1).x,a.at(-1).y],[-.9,.12],[.95,.12])}if(i.k===3){tube(arc(0,2.36,.74,155,-88));tube(arc(0,.86,.76,88,-155))}if(i.k===4){go([.2,3.1],[-1,1.05],[1,1.05]);go([.42,2],[.42,.1])}
-  n.position.set(s.x-s.rx*.66,.02,s.z-s.rz*.56);n.rotation.y=-.62;n.scale.setScalar(1.35);n.traverse(q=>q.layers.enable(1));scene.add(n);i.sign=mat;i.neon=n;i.glow=1
+   const q=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{tint:{value:new T.Color(i.color)}},vertexShader:'attribute float a;varying float k;void main(){k=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float k;uniform vec3 tint;void main(){gl_FragColor=vec4(tint*pow(clamp(k,0.,1.),2.4)*.3,1.);}'}));q.position.y=-.012;i.g.add(q)}
+  for(const s of i.l){const d=new T.Mesh(new T.CylinderGeometry(1,1.004,.1,120),top(s));d.scale.set(s.rx,1,s.rz);d.position.set(s.x,-.05,s.z);d.receiveShadow=true;i.g.add(d)}
+  const s=i.l[0],n=new T.Group(),mat=bold(new T.MeshBasicMaterial({color:hot(i.color,2.1)})),tubes=i.tubes=[],ball=new T.SphereGeometry(.13,16,12),dot=e=>{const o=new T.Mesh(ball,mat);o.position.copy(e);n.add(o);return o},turn=(x,y,q,a,z)=>Array.from({length:21},(_,j)=>{const w=(a+(z-a)*j/20)*pi/180;return V(x+q*Math.cos(w),y+q*Math.sin(w),0)}),tube=p=>{const line=new T.CatmullRomCurve3(p),k=Math.max(8,p.length*3),m=new T.Mesh(new T.TubeGeometry(line,k,.13,12),mat);n.add(m);tubes.push({m,k,line,ends:[dot(p[0]),dot(p.at(-1))]})},go=(...p)=>{for(let j=1;j<p.length;j++)tube([V(...p[j-1],0),V((p[j-1][0]+p[j][0])/2,(p[j-1][1]+p[j][1])/2,0),V(...p[j],0)])}
+  if(i.k===1)go([-.6,2.45],[.05,3.1],[.05,.1]);if(i.k===2){const a=turn(0,2.28,.82,165,-38);tube(a);go([a.at(-1).x,a.at(-1).y],[-.9,.12],[.95,.12])}if(i.k===3){tube(turn(0,2.36,.74,155,-88));tube(turn(0,.86,.76,88,-155))}if(i.k===4){go([.2,3.1],[-1,1.05],[1,1.05]);go([.42,2],[.42,.1])}
+  i.tip=dot(V());n.position.set(s.x-s.rx*.66,.02,s.z-s.rz*.56);n.rotation.y=-.62;n.scale.setScalar(1.35);n.traverse(q=>q.layers.enable(1));i.g.add(n);i.sign=mat;i.neon=n
  }
- const stones=[];for(let k=0;k<3;k++){const A=islands[k].l.at(-1),B=islands[k+1].l[0],a=V(A.x+A.rx+1.2,0,A.z),b=V(B.x-B.rx-1.2,0,B.z),n=8;for(let j=0;j<n;j++){const f=(j+.5)/n,c=new T.Color(COLOR[k]).lerp(new T.Color(COLOR[k+1]),f),m=new T.Mesh(new T.CylinderGeometry(.4,.44,.14,36),new T.MeshBasicMaterial());m.position.lerpVectors(a,b,f);m.position.y=-.5;scene.add(m);stones.push({m,c,on:0,at:PLACES.findIndex(p=>p.cover===islands[k+1]),f})}}
+ function write(i,k){if(i.wrote===k)return;i.wrote=k;const n=i.tubes.length;i.tip.visible=k>0&&k<1;i.tubes.forEach(({m,k:seg,line,ends},j)=>{const f=clamp(k*n-j);m.visible=f>0;m.geometry.setDrawRange(0,Math.ceil(seg*f)*72);ends[0].visible=f>0;ends[1].visible=f>=1;if(f>0&&f<1)i.tip.position.copy(line.getPoint(Math.ceil(seg*f)/seg))})}
+ const stones=[];for(let k=0;k<3;k++){const A=islands[k].l.at(-1),B=islands[k+1].l[0],a=V(A.x+A.rx+1.2,0,A.z),b=V(B.x-B.rx-1.2,0,B.z),n=8;for(let j=0;j<n;j++){const f=(j+.5)/n,c=new T.Color(COLOR[k]).lerp(new T.Color(COLOR[k+1]),f),m=new T.Mesh(new T.CylinderGeometry(.4,.44,.14,36),new T.MeshBasicMaterial());m.position.lerpVectors(a,b,f);m.position.y=-1.6;scene.add(m);stones.push({m,c,on:0,at:islands[k+1].title,f})}}
  const dust=(()=>{const n=520,p=new Float32Array(n*3),z=new Float32Array(n);let q=7;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){p[i*3]=-30+rnd()*(END+60);p[i*3+1]=.4+rnd()*rnd()*17;p[i*3+2]=-26+rnd()*44;z[i]=rnd()}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('seed',new T.BufferAttribute(z,1))
   const m=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{time:clock,mood,size:{value:1}},vertexShader:'attribute float seed;uniform float time,size;varying float a;void main(){vec3 p=position;p.y+=.5*sin(time*.22+seed*40.);p.x+=.6*sin(time*.13+seed*70.);vec4 e=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*e;gl_PointSize=clamp(size*(.035+.05*seed)/-e.z,1.,9.);a=(.35+.65*sin(time*.7+seed*90.)*sin(time*.7+seed*90.))*smoothstep(1.5,5.,-e.z)*smoothstep(70.,20.,-e.z);}',fragmentShader:'varying float a;uniform vec3 mood;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4((vec3(.5,.62,.85)+mood*.4)*a*smoothstep(.5,.0,d)*.55,1.);}'}));m.frustumCulled=false;scene.add(m);return m})()
- const wave=new T.Mesh(new T.PlaneGeometry(9,9),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{k:{value:1},tint:{value:new T.Color()}},vertexShader:'varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform float k;uniform vec3 tint;void main(){float d=length(q),r=.2+.78*k;gl_FragColor=vec4(tint*(exp(-pow((d-r)*13.,2.))*.95+exp(-pow((d-r*.72)*20.,2.))*.3)*pow(1.-k,1.6),1.);}'}));wave.rotation.x=-pi/2;wave.position.y=.012;wave.visible=false;scene.add(wave)
+ const rings=makeRings(),spark=makeSparks();scene.add(spark.m,...rings.l);spark.m.layers.enable(1)
+ const hops=[0,1].map(()=>{const q=trail(0x9fd0ff,.05,2.2);scene.add(q.m);q.m.layers.enable(1);return {q,t:9,T:.55}})
+ const thread=trail(0xbfe0ff,.16,1.25),head=new T.Mesh(new T.SphereGeometry(.34,20,14),new T.MeshBasicMaterial({color:hot(0xffffff,3)})),finale={t:-1,on:0,a:0};head.visible=false;scene.add(thread.m,head)
+ {const p=[V(STOPS.start.x,1.6,STOPS.start.z),V(STOPS.start.x+5,2.6,STOPS.start.z-1)];for(const i of islands){for(const s of i.l)for(const f of [-.72,0,.72])p.push(V(s.x+s.rx*f,.55,s.z+s.rz*(.56-.3*Math.abs(f))));if(i.k<4){const n=islands[i.k];p.push(V((i.x1+n.x0)/2,1.9,(i.l.at(-1).z+n.l[0].z)/2))}}const e=RIDE[LAST].p;p.push(V(e.x-3.4,1.2,e.z+.6),V(e.x,.55,e.z));finale.path=new T.CatmullRomCurve3(p,false,'centripetal');thread.path(finale.path,520);thread.u.even.value=.82;finale.pass=islands.map(i=>{const x=(i.x0+i.x1)/2;let f=0;while(f<1&&finale.path.getPoint(f).x<x)f+=.01;return f})}
 
- const items=[];let built=0
- for(const s of stages)s.items.forEach((make,j)=>items.push({s,j,make,slide:PLACES.findIndex(p=>p.s===s&&p.j===j),k:0,lift:.5,dim:1,ghost:.0,born:0}))
+ const items=[];let built=0,rider=null,light=null
+ PLACES.forEach((p,n)=>p.s&&p.js.forEach((j,order)=>{const q=p.s.scene?.items[j];items.push({s:p.s,j,order,slide:n,make:p.s.items[j],late:q?q.wait:order*GAP,only:!!q&&!q.keep,isle:q?null:islands[p.s.step-1],high:q?q.lift??.35:.5,k:0,lift:q?q.lift??.35:.5,dim:1,ghost:0,born:0,u:-1,x:0,done:-1})}))
  function build(n=1){ // a few at a time, so the page never freezes
-  for(;n&&built<items.length;n--){const it=items[built++],{s,j}=it,q=place(s,j),b=bake(it.make,s.color),size=b.box.getSize(V()),k=Math.min(WIDE/size.x,HIGH/size.y);it.b=b;it.yaw=q.yaw;it.size=k
-   b.root.scale.setScalar(k);b.root.position.set(q.x,0,q.z);b.root.rotation.y=it.yaw;it.at=b.root.position.clone();it.h=size.y*k;it.w=size.x*k;it.born=clock.value;b.root.traverse(q=>{if(q.isMesh)q.frustumCulled=true})
-   scene.add(b.root);b.act&&b.act(0,it.k);b.show(it.k,it.k?0:it.lift)}
+  for(;n&&built<items.length;n--){
+   if(built===2&&!rider){rider=makeRider({scene,sparks:spark,rings,ripple});rider.go(RIDE[slide],{jump:true});rider.step(0,0,true)}
+   const it=items[built++],{s,j}=it,q=place(s,j),near={at:V(),k:1},b=bake(it.make,s.color,near),size=b.box.getSize(V()),k=s.scene?1:Math.min(WIDE/size.x,HIGH/size.y);it.b=b;it.yaw=q.yaw;it.size=k
+   if(it.order&&!s.scene){const a=place(s,j-1),x=a.x-q.x,z=a.z-q.z,c=Math.cos(q.yaw),w=Math.sin(q.yaw);near.at.set((x*c-z*w)/k,0,(x*w+z*c)/k);near.k=k}
+   b.root.scale.setScalar(k);b.root.position.set(q.x,0,q.z);b.root.rotation.y=it.yaw;it.at=b.root.position.clone();it.h=size.y*k;it.w=size.x*k;it.born=clock.value;b.root.traverse(q=>{if(q.isMesh)q.frustumCulled=!s.scene})
+   scene.add(b.root);b.act&&b.act(0,it.k,it.k);b.show(it.k,it.k?0:it.lift,it.isle?it.isle.y:0);b.root.visible=it.k>0}
   return built/items.length}
 
- const cam=new T.PerspectiveCamera(30,16/9,.3,520);let W=1600,Hh=900,upright=false
+ const cam=new T.PerspectiveCamera(30,16/9,.3,520);let W=1600,Hh=900,upright=false,low=.515
  const dir=(yaw,pitch)=>V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
- const FAR=()=>upright?-1.3:-1.02
+ const FACE=.95 // the numbers turn this way for the ending
+ const tall=w=>({w,h:low-.085,x:.5,y:(low-.085)/2+.05})
  function pose(n){
-  const A=W/Hh,p=PLACES[Math.min(n,PLACES.length-1)]
-  if(n>=PLACES.length){const P=[];for(const i of islands)for(const x of [i.x0,i.x1])for(const z of [-i.rz,i.rz])for(const y of [-.5,2.6])P.push(V(x,y,i.z+z));return frameOn(P,V((islands[0].x0+END)/2,0,-4),FAR(),upright?.6:.3,upright?30:38,upright?{w:.88,h:.84,x:.5,y:.46}:{w:.94,h:.8,x:.5,y:.47})}
+  const A=W/Hh,p=PLACES[n]
+  if(!p){const e=RIDE[LAST].p,k=upright?1:Math.max(1,1.5/A);return upright?{p:V(e.x+26,22,e.z+6),t:V(e.x-30,0,e.z+2),f:52,x:-.075,y:-.025}:{p:V(e.x+24*k,15*k,e.z+16*k),t:V(e.x-26,-1.5,e.z+2),f:38,x:-.02,y:0}}
   if(p.cover){const i=p.cover,k=upright?1.5:Math.max(1,1.55/A),t=V(i.x0+16,-1,i.z-2);return {p:t.clone().add(V(-32,13.5,16).multiplyScalar(k)),t,f:36,x:upright?.1:.235,y:upright?-.16:.05}}
-  return fit(n,p)
+  if(p.link){const {look:l,frame:f}=p.s.scene,P=f.map(v=>spot3(p.s.x,p.s.z,v)),c=V();for(const q of P)c.addScaledVector(q,1/P.length);return frameOn(P,c,l.yaw,l.pitch,l.f,upright?tall(.89):{w:.535,h:.72,x:.7,y:.485})}
+  return p.js.length>1?many(p):fit(n,p)
  }
  const probe=new T.PerspectiveCamera(),BOX=new T.Box3(V(-1.65,0,-.9),V(1.65,2.3,.9))
- function fit(n,{s,j}){
-  const it=items.find(q=>q.slide===n),q=place(s,j),lead=j===0,f=30,B=it.b?it.b.box:BOX,k=it.size||.92,room=upright?{w:lead?.8:.88,h:lead?.33:.36,x:.5,y:.285}:{w:lead?.47:.525,h:lead?.66:.72,x:.7,y:.5}
-  const t=V(q.x,B.max.y*k/2,q.z),c=Math.cos(q.yaw),w=Math.sin(q.yaw),P=[];for(let i=0;i<8;i++){const x=(i&1?B.max.x:B.min.x)*k,y=(i&2?B.max.y:B.min.y)*k,z=(i&4?B.max.z:B.min.z)*k;P.push(V(q.x+x*c+z*w,y,q.z-x*w+z*c))}
-  return frameOn(P,t,q.yaw+(lead?-.42:-.23),lead?.27:.2,f,room)
+ const corners=(it,q)=>{const B=it.b?it.b.box:BOX,k=it.size||.92,c=Math.cos(q.yaw),w=Math.sin(q.yaw);return Array.from({length:8},(_,i)=>{const x=(i&1?B.max.x:B.min.x)*k,y=(i&2?B.max.y:B.min.y)*k,z=(i&4?B.max.z:B.min.z)*k;return V(q.x+x*c+z*w,y,q.z-x*w+z*c)})}
+ function fit(n,{s,js}){
+  const j=js[0],it=items.find(q=>q.slide===n),q=place(s,j),B=it.b?it.b.box:BOX
+  return frameOn(corners(it,q),V(q.x,B.max.y*(it.size||.92)/2,q.z),q.yaw-.23,.2,30,upright?tall(.88):{w:.525,h:.72,x:.7,y:.5})
  }
+ function many({s,js}){
+  const P=[],c=V();let yaw=0;for(const it of items.filter(q=>q.s===s&&js.includes(q.j))){const q=place(s,it.j);yaw+=q.yaw/js.length;P.push(...corners(it,q))}for(const p of P)c.addScaledVector(p,1/P.length)
+  return frameOn(P,c,yaw-(upright?.66:.46),upright?.42:.31,30,upright?tall(.93):{w:.565,h:.7,x:.698,y:.49})
+ }
+ function close({s,js}){const it=items.find(q=>q.s===s&&q.j===js[0]),q=place(s,js[0]),B=it.b?it.b.box:BOX;return frameOn(corners(it,q),V(q.x,B.max.y*.45,q.z),q.yaw-.5,.24,30,upright?tall(.8):{w:.46,h:.66,x:.66,y:.5})}
  function frameOn(P,t,yaw,pitch,f,room){
-  const look=dir(yaw,pitch);let d=t.y?12:160,m;probe.fov=f;probe.aspect=W/Hh;probe.updateProjectionMatrix();for(let i=0;i<7;i++){probe.position.copy(t).addScaledVector(look,d);probe.lookAt(t);probe.updateMatrixWorld();m=[9,9,-9,-9];for(const o of P){const v=o.clone().project(probe),x=v.x*.5+.5,y=.5-v.y*.5;m=[Math.min(m[0],x),Math.min(m[1],y),Math.max(m[2],x),Math.max(m[3],y)]}d*=Math.max((m[2]-m[0])/room.w,(m[3]-m[1])/room.h)}
+  const look=dir(yaw,pitch);let d=12,m;probe.fov=f;probe.aspect=W/Hh;probe.updateProjectionMatrix();for(let i=0;i<7;i++){probe.position.copy(t).addScaledVector(look,d);probe.lookAt(t);probe.updateMatrixWorld();m=[9,9,-9,-9];for(const o of P){const v=o.clone().project(probe),x=v.x*.5+.5,y=.5-v.y*.5;m=[Math.min(m[0],x),Math.min(m[1],y),Math.max(m[2],x),Math.max(m[3],y)]}d*=Math.max((m[2]-m[0])/room.w,(m[3]-m[1])/room.h)}
   return {p:t.clone().addScaledVector(look,d),t,f,x:room.x-(m[0]+m[2])/2,y:room.y-(m[1]+m[3])/2}
  }
- let now=pose(0),fly=null,slide=0,quiet=calm,speed={p:V(),t:V()},orbit={x:0,y:0,X:0,Y:0},look={x:0,y:0,X:0,Y:0},time=0,busy=0
- const S5=x=>x*x*x*(x*(x*6-15)+10)
+ let slide=0,now=pose(0),fly=null,quiet=calm,speed={p:V(),t:V()},orbit={x:0,y:0,X:0,Y:0},look={x:0,y:0,X:0,Y:0},time=0,busy=0,mirror=0,S={isle:1,sea:0}
+ const S5=x=>x*x*x*(x*(x*6-15)+10),rise=x=>{x=x<.5?2*x*x:1-2*(1-x)**2;return x+.045*Math.sin(pi*clamp((x-.55)/.45))},settle=(it,on)=>{it.move=null;it.k=on?1:0;it.lift=on?0:it.high;it.done=on?9:-1;it.x=0}
  function go(n,quick=false){
-  const to=pose(n),far=now.t.distanceTo(to.t);slide=n;orbit.X=orbit.Y=0
-  const jump=quick||calm;fly=jump?null:{from:{p:now.p.clone(),t:now.t.clone(),f:now.f,x:now.x,y:now.y},to,v:speed.p.clone(),w:speed.t.clone(),s:0,T:far<6?1.15:clamp(1.25+far*.022,1.5,n>=PLACES.length?3.4:2.7),up:far<6?.1:clamp(far*.13,.8,15),bank:far>12?Math.sign(to.t.x-now.t.x)*.05:0,far}
+  const was=slide,to=pose(n),far=now.t.distanceTo(to.t),end=n>=LAST;slide=n;orbit.X=orbit.Y=0
+  const jump=quick||calm;fly=jump?null:{from:{p:now.p.clone(),t:now.t.clone(),f:now.f,x:now.x,y:now.y},to,v:speed.p.clone(),w:speed.t.clone(),s:0,T:far<6?1.15:clamp(1.25+far*.022,1.5,end?3.2:2.7),up:far<6?.1:end?9:clamp(far*.13,.8,15),bank:far>12?Math.sign(to.t.x-now.t.x)*.05:0,far}
   if(jump){now=to;speed.p.set(0,0,0);speed.t.set(0,0,0)}
+  if(!jump&&n>was&&PLACES[n]?.js?.length===3&&!PLACES[n].link){fly.next=to;fly.to=close(PLACES[n])}
   const wait=jump?0:fly.T*(far<6?.3:.64)
-  for(const it of items){const on=it.slide<=n;if(on===!!it.on){if(jump&&it.move){it.move=null;it.k=on?1:0;it.lift=on?0:.5;it.done=on?9:-1}continue}it.on=on;it.move=jump||(on&&it.slide!==n)?null:{t:-(on?wait:0),on,k:it.k,lift:it.lift};if(!it.move){it.k=on?1:0;it.lift=on?0:.5;it.done=on?9:-1}else if(on)it.done=-9}
+  for(const i of islands){const w=n>=i.title||i.k===1?1:0;if(w!==i.want){i.want=w;i.wait=w&&!jump?fly.T*.42:0}if(jump){i.up=i.want;i.ink=n>=i.title?1:0;i.glow=PLACES[n]?.cover||end?1:0}}
+  for(const it of items){
+   const on=it.only?it.slide===n:it.slide<=n
+   if(on===!!it.on){if(it.move&&jump)settle(it,on);else if(it.move&&on&&it.slide!==n&&it.move.t<0)it.move.t=0;continue}
+   it.on=on;if(jump||(on&&it.slide!==n)){settle(it,on);continue}
+   it.move={t:-(on?wait+it.late:0),on,k:it.k,lift:it.lift,leave:!on&&n>was&&it.b?.act?.leave||0};if(on){it.done=-9;it.u=-1;it.x=0}
+  }
+  for(const h of hops)h.t=9
+  const p=PLACES[n];if(p?.s&&!p.link&&!jump&&n>was)for(let j=1;j<p.js.length;j++){const a=place(p.s,p.js[j-1]),b=place(p.s,p.js[j]),h=hops[(j-1)%2];h.q.u.tint.value.set(p.s.color).lerp(new T.Color(0xffffff),.35).multiplyScalar(2.2);h.q.path(arc(V(a.x,1.9,a.z),V(b.x,.4,b.z),.75),48);h.t=-(wait+j*GAP-.5)}
+  finale.on=end?1:0;if(end){finale.t=jump?99:-fly.T*.5;finale.next=0}
+  const s=RIDE[n];if(s&&!jump){const f=now.t.clone().lerp(to.t,.18);rider?.go(s,{wait:s.wait??fly.T*(far<6?.1:.16),T:s.wait?1.8:clamp(fly.T*1.02,1.5,2.9),from:V(f.x-5,2.2,f.z+7)})}else rider?.go(s,{jump})
   busy=1
  }
+ function open(){if(calm||slide)return;for(const it of items)if(it.slide===0&&it.on){it.done=HIDE*(it.b?.act?.sec||3.6)+.01;it.u=-1}rider?.go(RIDE[0],{wait:RIDE[0].wait,T:1.8,fresh:true});busy=1}
  function step(dt){
-  if(!quiet)time+=dt;clock.value=time;const still=calm
+  if(!quiet)time+=dt;clock.value=time;const still=calm;let alive=!!fly
   if(fly){fly.s=Math.min(1,fly.s+dt/fly.T);const s=fly.s,e=S5(s),rest=s*(1-s)**3*fly.T,b=16*s*s*(1-s)*(1-s),p=fly.from.p.clone().lerp(fly.to.p,e).addScaledVector(fly.v,rest),t=fly.from.t.clone().lerp(fly.to.t,e).addScaledVector(fly.w,rest);p.y+=fly.up*b;p.z+=fly.up*.45*b
    if(dt>0){speed.p.copy(p).sub(now.p).divideScalar(dt);speed.t.copy(t).sub(now.t).divideScalar(dt)}
-   now={p,t,f:fly.from.f+(fly.to.f-fly.from.f)*e+(fly.far>12?5*b:0),x:fly.from.x+(fly.to.x-fly.from.x)*e,y:fly.from.y+(fly.to.y-fly.from.y)*e,roll:fly.bank*Math.sin(s*tau)*-1*b};if(s>=1){fly=null;speed.p.set(0,0,0);speed.t.set(0,0,0);now.roll=0}}
-  const ease=1-Math.exp(-dt*7),slow=1-Math.exp(-dt*2.6);orbit.x+=(orbit.X-orbit.x)*ease;orbit.y+=(orbit.Y-orbit.y)*ease;look.x+=(look.X-look.x)*slow;look.y+=(look.Y-look.y)*slow
+   now={p,t,f:fly.from.f+(fly.to.f-fly.from.f)*e+(fly.far>12?5*b:0),x:fly.from.x+(fly.to.x-fly.from.x)*e,y:fly.from.y+(fly.to.y-fly.from.y)*e,roll:fly.bank*Math.sin(s*tau)*-1*b};if(s>=1){const to=fly.next;speed.p.set(0,0,0);speed.t.set(0,0,0);now.roll=0;fly=to?{from:{p:now.p.clone(),t:now.t.clone(),f:now.f,x:now.x,y:now.y},to,v:V(),w:V(),s:0,T:4.6,up:0,bank:0,far:0}:null}}
+  const quickly=1-Math.exp(-dt*7),slow=1-Math.exp(-dt*2.6);orbit.x+=(orbit.X-orbit.x)*quickly;orbit.y+=(orbit.Y-orbit.y)*quickly;look.x+=(look.X-look.x)*slow;look.y+=(look.Y-look.y)*slow
   const off=now.p.clone().sub(now.t),R=off.length();let yaw=Math.atan2(off.x,off.z)+orbit.x+(still?0:look.x*.05+.012*Math.sin(time*.45)),pit=clamp(Math.asin(off.y/R)+orbit.y+(still?0:look.y*.025+.005*Math.sin(time*.6)),.03,1.35)
   cam.position.copy(now.t).add(dir(yaw,pit).multiplyScalar(R));cam.up.set(Math.sin(now.roll||0),Math.cos(now.roll||0),0);cam.lookAt(now.t);cam.fov=now.f;cam.aspect=W/Hh;cam.setViewOffset(W,Hh,-now.x*W,-now.y*Hh,W,Hh);cam.updateMatrixWorld()
-  const end=slide>=PLACES.length,here=end?{cover:islands[3]}:PLACES[slide],cur=here.s;let alive=!!fly
-  for(const it of items){if(!it.b)continue;const m=it.move
-   if(m){alive=true;m.t+=dt;const e=m.t/(m.on?1.15:.42);if(m.on){const q=clamp(e);it.k=m.k+(1-m.k)*clamp(q/.62);const f=clamp((q-.22)/.44);it.lift=m.lift*(1-f*f)+(q>.66&&q<.86?.055*Math.sin(pi*(q-.66)/.2):0);if(q>=.66&&!m.hit){m.hit=1;wave.visible=true;wave.material.uniforms.k.value=0;wave.material.uniforms.tint.value.set(it.s.color);wave.position.set(it.at.x,.012,it.at.z)}if(q>=.45&&it.done<0)it.done=0;if(e>=1){it.move=null;it.k=1;it.lift=0}}
-     else{it.k=m.k*(1-clamp(e/.8));it.lift=m.lift+(.5-m.lift)*smooth(e);if(e>=1){it.move=null;it.k=0;it.done=-1}}}
-   if(it.on&&it.done>=0)it.done+=dt;const mine=it.s===cur,focus=!cur||it.slide===slide,sweep=fly&&fly.far>9?.8*Math.sin(pi*fly.s):0;it.dim+=(Math.max(focus?1:mine?.45:.1,sweep)-it.dim)*(still?1:slow*1.6);it.b.u.dim.value=Math.round(it.dim*200)/200
-   it.b.u.lit.value+=((it.on?(focus?1.15:mine?.7:.5):.22)-it.b.u.lit.value)*(still?1:slow*1.5);const g=clamp((time-it.born)/1.1)*Math.max(it.slide===slide?1.15:mine?.085:cur?.16:here.cover&&it.s.step===here.cover.k?1.5:.7,fly&&fly.far>3?3.6*fly.s*(1-fly.s):0);it.ghost+=(g-it.ghost)*(still?1:slow*2);it.b.u.ghost.value=it.ghost
-   const hover=it.k<1&&!still?.035*Math.sin(time*1.3+it.slide*1.7):0;it.b.show(it.k,it.lift+(it.k<=0?hover:hover*(it.lift/.5)))
-   if(it.b.act&&(mine||end)&&it.on)it.b.act(still?0:time+it.slide,smooth(clamp(Math.max(0,it.done)/1.25)));else if(it.b.act&&!it.on&&!it.move&&it.was!==0)it.b.act(0,0);it.was=it.on||it.move?1:0}
-  if(wave.visible){const u=wave.material.uniforms.k;u.value+=dt/.95;alive=true;if(u.value>=1)wave.visible=false}
-  const c=here.cover?COLOR[here.cover.k-1]:cur.color;mood.value.lerp(new T.Color(end?0x6f8cff:c),still?1:slow*.8)
-  const seat=cur&&place(cur,here.j),target=cur?V(seat.x,0,seat.z):V(here.cover.x0+13,0,here.cover.z);spot.value.lerp(target,still?1:ease*.8)
-  for(const [i,s] of stages.entries()){const on=s===cur?1:0,w=end||here.cover?(end||s.step===here.cover.k?.8:.5):on?.62:.4;s.pool.value+=(on-s.pool.value)*(still?1:slow*1.4);power.value[i]+=(w-power.value[i])*(still?1:slow)}
-  fat.value+=((end?.09:0)-fat.value)*(still?1:slow);haze.value+=((end?.0032:.0125)-haze.value)*(still?1:slow);
-  for(const i of islands){const on=end||(here.cover?here.cover===i:cur.step===i.k)?1:.45;const w=here.cover||end||fly&&fly.far>14?1:0;i.glow+=(w-i.glow)*(still?1:slow*1.6);i.sign.color.copy(hot(i.color,(.3+1.2*on)*i.glow));i.neon.visible=i.glow>.02;i.neon.rotation.y+=((end?FAR():-.62)-i.neon.rotation.y)*(still?1:slow);i.neon.scale.setScalar(1.35*(.6+.4*smooth(i.glow)))}
-  for(const s of stones){const on=slide>=s.at?clamp(fly&&slide===s.at?(fly.s-.12-s.f*.5)*6:1):.12;s.on+=(on-s.on)*(still?1:ease*1.4);s.m.material.color.copy(s.c).multiplyScalar(.16+1.5*s.on);s.m.position.y=-.5-.12*(1-s.on)}
-  lamp.position.set(spot.value.x+.6,7.4,spot.value.z+3.6);lamp.target.position.set(spot.value.x,.9,spot.value.z);{const w=cur&&!(fly&&fly.far>9&&fly.s<.55)?36:0;lamp.intensity+=(w-lamp.intensity)*(still?1:w?slow:ease)};lamp.target.updateMatrixWorld()
-  const T0=cur&&!fly?spot.value:now.t,g=.02,cx=Math.round(T0.x/g)*g,cz=Math.round(T0.z/g)*g;key.target.position.set(cx,0,cz);key.position.set(cx-6.5,17,cz+9.5);key.target.updateMatrixWorld();back.target.position.set(cx,0,cz);back.position.set(cx+7,8,cz-11);back.target.updateMatrixWorld()
+  const end=slide>=LAST,here=end?{cover:islands[3]}:PLACES[slide],cur=here.s,home=here.cover
+  for(const i of islands){if(i.up!==i.want){alive=true;if(i.wait>0)i.wait-=dt;else{const a=i.up;i.up=clamp(i.up+(i.want?dt/2.1:-dt/1.2));if(a<.26&&i.up>=.26&&!still)for(const s of i.l)swell.value[stages.indexOf(s)]=0}}const y=-DEEP*(1-(i.want?rise(i.up):smooth(i.up)));i.y=y;i.g.position.y=y;i.g.visible=i.up>.05;i.show=clamp((i.up-.5)/.35)
+   const w=slide>=i.title?1:0;if(i.ink!==w){alive=true;i.ink=w?(i.up>.62&&!(fly&&fly.s<.55)?Math.min(1,i.ink+dt/1.25):i.ink):Math.max(0,i.ink-dt/.4)}write(i,ease(i.ink))}
+  const landed=[];for(const it of items){if(!it.b)continue;const m=it.move,A=it.b.act
+   if(m){alive=true;m.t+=dt;if(m.on){const q=clamp(m.t/1.15);if(m.t>=0){if(!m.lit){m.lit=1;if(it.slide===slide)light?.(it.order)}it.k=m.k+(1-m.k)*clamp(q/.62);const f=clamp((q-.22)/.44);it.lift=m.lift*(1-f*f)+(q>.66&&q<.86?.055*Math.sin(pi*(q-.66)/.2):0);if(q>=.66&&!m.hit){m.hit=1;if(it.isle){rings.at(it.at,it.s.color);if(!still&&it.slide===slide)spark.at(V(it.at.x,.1,it.at.z),it.s.color,16,3,.9)}else if(it.high)ripple(it.at,.8)}if(q>=(A?.sec?0:.45)&&it.done<0)it.done=0;if(q>=1){it.move=null;it.k=1;it.lift=0}}}
+     else if(m.leave){it.x=clamp(m.t/m.leave);if(it.x>=1)settle(it,false)}
+     else{const e=m.t/.42;it.k=m.k*(1-clamp(e/.8));it.lift=m.lift+(it.high-m.lift)*smooth(e);if(e>=1)settle(it,false)}}
+   if(it.on&&it.done>=0)it.done+=dt;const mine=it.s===cur,focus=cur?it.slide===slide:end||it.s.step===home.k,sweep=fly&&fly.far>9?.8*Math.sin(pi*fly.s):0;it.dim+=(Math.max(focus?1:mine?.1:here.link?.26:cur?.1:.05,sweep)-it.dim)*(still?1:slow*1.6);it.b.u.dim.value=Math.round(it.dim*200)/200
+   it.b.u.lit.value+=((it.on?(focus?1.15:mine?.5:.5):.22)-it.b.u.lit.value)*(still?1:slow*1.5);const g=it.only?(it.on||m?1.15:0):clamp((time-it.born)/1.1)*Math.max(it.slide===slide?1.15:mine?.07:cur?.13:home&&it.s.step===home.k?1.5:.7,fly&&fly.far>3?3.2*fly.s*(1-fly.s):0)*(it.isle?it.isle.show:1);it.ghost+=(g-it.ghost)*(still||it.only?1:slow*2);it.b.u.ghost.value=it.ghost
+   const hover=it.k<1&&!still&&it.high?.035*Math.sin(time*1.3+it.slide*1.7):0;it.b.show(it.k,it.lift+(it.k<=0?hover:hover*(it.lift/(it.high||1))),it.isle?it.isle.y:0);it.b.root.visible=it.k>0||it.ghost>.012
+   if(A){if((it.on&&it.done>=0)||it.x>0){const u=clamp(it.done/(A.sec||1.25));if(mine||end||it.u!==1||it.x>0||it.s.scene){A(still?0:time+it.slide,smooth(clamp(it.done/1.25)),u,it.x);it.u=u}if(u<1)alive=true}else if(!it.on&&!m&&it.u!==0){A(0,0,0);it.u=0}}
+   if(it.slide===slide&&it.isle&&it.on&&(!m||m.t>-.25))landed.push(it)}
+  for(const h of hops){if(h.t>1.2)continue;alive=true;h.t+=dt;const u=clamp(h.t/h.T),e=ease(u);h.q.show(e,Math.max(0,e-.45),h.t<0?0:h.t<h.T?1:Math.max(0,1-(h.t-h.T)/.35))}
+  if(rider&&rider.step(dt,time,still))alive=true;if(rings.step(dt))alive=true
+  {const f=finale;f.a+=((f.on?1:0)-f.a)*(still?1:slow*1.6);if(f.on&&f.t<9){f.t+=dt;alive=true}const u=clamp(f.t/3.7),e=u<.5?2*u*u:1-2*(1-u)**2;thread.show(f.t<0?0:e,0,f.a>.02?f.a*.95:0);head.visible=!!f.on&&f.t>0&&u<1&&!still;if(head.visible)head.position.copy(f.path.getPoint(e));while(f.on&&f.next<4&&e>f.pass[f.next]){if(!still)islands[f.next].surge=1;f.next++}}
+  const c=home?home.color:cur.color;mood.value.lerp(new T.Color(end?0x6fb4e8:c),still?1:slow*.8);veil.value+=((home?1.15:here.link?1:.8)-veil.value)*(still?1:slow)
+  const target=V();let wide=.4;if(cur&&here.link)target.copy(RIDE[slide].p).lerp(V(cur.x,0,cur.z),.4),wide=.62;else if(cur){const l=landed.length?landed:[{at:(q=>V(q.x,0,q.z))(place(cur,here.js[0]))}];for(const q of l.length===here.js.length&&l.length>1?l:[l.at(-1)])target.addScaledVector(q.at,1/(l.length===here.js.length&&l.length>1?l.length:1));if(l.length>1)wide=.5}else target.copy(rider&&rider.on?rider.now.p:V(home.x0+13,0,home.z))
+  target.y=0;spot.value.lerp(target,still?1:quickly*.6);lamp.angle+=(wide-lamp.angle)*(still?1:slow)
+  for(const [i,s] of stages.entries()){const on=s===cur?1:0,l=islands[s.step-1],w=(l.want?end||home?(end||l===home?.8:.45):on?.62:.36:.2)+l.surge*.9;s.pool.value+=(on-s.pool.value)*(still?1:slow*1.4);power.value[i]+=(w-power.value[i])*(still?1:slow);swell.value[i]+=dt}
+  for(const q of rip.value)if(q.w>0){q.z+=dt;if(q.z>4.5)q.w=0}
+  if(rider){const q=rider.now;halo[9].set(q.p.x,q.p.z,1.1*q.k,1.1*q.k);hue[9].lerp(new T.Color(rider.stop?rider.stop.color:c),still?1:slow);power.value[9]=.55*q.show}power.value[10]+=((slide===0?.55:end?.3:0)-power.value[10])*(still?1:slow)
+  fat.value+=((end?.05:0)-fat.value)*(still?1:slow);haze.value+=((end?.0036:.0125)-haze.value)*(still?1:slow)
+  for(const i of islands){const on=end||(home?home===i:cur.step===i.k)?1:.45,w=(home||end||fly&&fly.far>14)?1:0;i.surge*=Math.exp(-dt*1.5);i.glow+=(w-i.glow)*(still?1:slow*1.6);i.sign.color.copy(hot(i.color,(.3+1.2*on+i.surge*.8)*i.glow));i.neon.visible=i.glow>.02&&i.ink>0;i.neon.rotation.y+=((end?FACE:-.62)-i.neon.rotation.y)*(still?1:slow);const far=end?1+.42*(4-i.k):1;i.big=(i.big??1)+(far-(i.big??1))*(still?1:slow);i.neon.scale.setScalar(1.35*i.big*(.6+.4*smooth(i.glow)))}
+  for(const s of stones){const on=slide<s.at||home&&slide===s.at&&!fly&&!upright?0:clamp(fly&&slide===s.at?(fly.s-.1-s.f*.45)*5:1);s.on+=(on-s.on)*(still?1:quickly*.8);s.m.visible=s.on>.01;s.m.material.color.copy(s.c).multiplyScalar((.12+1.5*s.on)*(home||end||fly&&fly.far>14?1:.3));s.m.position.y=-.5-1.15*(1-s.on)}
+  {const q=dir(yaw,0);lamp.position.set(spot.value.x+q.x*3.7,7.6,spot.value.z+q.z*3.7);lamp.target.position.set(spot.value.x,.9,spot.value.z);const w=!(fly&&fly.far>9&&fly.s<.55)&&(cur||rider?.on)?(here.link?46:upright?22:33):0;lamp.intensity+=(w-lamp.intensity)*(still?1:w?slow:quickly);lamp.target.updateMatrixWorld()}
+  const T0=(cur||home&&rider?.on)&&!fly?spot.value:now.t,g=.02,cx=Math.round(T0.x/g)*g,cz=Math.round(T0.z/g)*g;key.target.position.set(cx,0,cz);key.position.set(cx-6.5,17,cz+9.5);key.target.updateMatrixWorld();back.target.position.set(cx,0,cz);back.position.set(cx+7,8,cz-11);back.target.updateMatrixWorld()
+  {const w=here.link?1:0,f=dt*5;if(w!==mirror){S.isle=Math.max(0,S.isle-f);S.sea=Math.max(0,S.sea-f);if(still||S.isle+S.sea<=0){mirror=w;for(const q of rims)q.layers[w?'enable':'disable'](1)}}else{S[w?'sea':'isle']=still?1:Math.min(1,S[w?'sea':'isle']+dt*2);S[w?'isle':'sea']=0}}
   busy=alive||Math.abs(orbit.X-orbit.x)+Math.abs(orbit.Y-orbit.y)>.002?1:Math.max(0,busy-dt*1.2);return busy>0
  }
 
@@ -32435,26 +32677,27 @@ function makeWorld(canvas,{calm=false,tier=3}={}){
  const mir=new T.PerspectiveCamera();mir.layers.set(1);const BIAS=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1)
  function draw(screen=null){
   r.info.reset();r.shadowMap.needsUpdate=true;lens.value=cam.projectionMatrix.elements[5]
-  if(tier>1){const q=cam.quaternion,up=V(0,1,0).applyQuaternion(q),f=V(0,0,-1).applyQuaternion(q);mir.position.set(cam.position.x,-cam.position.y,cam.position.z);mir.up.set(up.x,-up.y,up.z);mir.lookAt(mir.position.x+f.x,mir.position.y-f.y,mir.position.z+f.z);mir.projectionMatrix.copy(cam.projectionMatrix);mir.projectionMatrix.elements[8]*=-1;mir.projectionMatrixInverse.copy(mir.projectionMatrix).invert();mir.updateMatrixWorld();mirrorM.value.copy(BIAS).multiply(mir.projectionMatrix).multiply(mir.matrixWorldInverse)
-   const bg=scene.background,far=items.filter(q=>q.b&&q.at.distanceToSquared(now.t)>1600);for(const q of far)q.b.root.visible=false;scene.background=null;r.setClearColor(0,1);r.setRenderTarget(refl);r.clear();r.render(scene,mir);scene.background=bg;for(const q of far)q.b.root.visible=true}
-  shine.value=tier>1?1:0;r.setRenderTarget(main);r.render(scene,cam)
+  if(tier>1){const q=cam.quaternion,up=V(0,1,0).applyQuaternion(q),f=V(0,0,-1).applyQuaternion(q);const h=mirror?SEA:0;mir.position.set(cam.position.x,2*h-cam.position.y,cam.position.z);mir.up.set(up.x,-up.y,up.z);mir.lookAt(mir.position.x+f.x,mir.position.y-f.y,mir.position.z+f.z);mir.projectionMatrix.copy(cam.projectionMatrix);mir.projectionMatrix.elements[8]*=-1;mir.projectionMatrixInverse.copy(mir.projectionMatrix).invert();mir.updateMatrixWorld();mirrorM.value.copy(BIAS).multiply(mir.projectionMatrix).multiply(mir.matrixWorldInverse)
+   const bg=scene.background,far=items.filter(q=>q.b&&q.b.root.visible&&q.at.distanceToSquared(now.t)>1600);for(const q of far)q.b.root.visible=false;scene.background=null;r.setClearColor(0,1);r.setRenderTarget(refl);r.clear();r.render(scene,mir);scene.background=bg;for(const q of far)q.b.root.visible=true}
+  shine.value=tier>1?S.isle:0;wet.value=tier>1?S.sea:0;r.setRenderTarget(main);r.render(scene,cam)
   if(tier>2){run(AO,ao);run(SOFT,ao2)}OUT.uniforms.shade.value=tier>2?1:0;OUT.uniforms.glow.value=1
   let src=main;for(const [i,t] of gl.entries()){DOWN.uniforms.t.value=src.texture;DOWN.uniforms.px.value.set(1/src.width,1/src.height);DOWN.uniforms.cut.value=i?0:1.16;run(DOWN,t);src=t}
   OUT.uniforms.seed.value=(time*60%64)|0;run(OUT,screen)
  }
- function warm(){const it=items.find(q=>q.b&&!q.on)||items[0],m=wave.visible;it.b.show(.5,.2);wave.visible=true;const far=it.b.root.position.clone();it.b.root.position.set(now.t.x,.2,now.t.z);draw();it.b.root.position.copy(far);wave.visible=m;it.b.show(it.k,it.lift);draw()}
- function size(w,h,dpr=1){W=w;Hh=h;upright=h>w*1.02;const most=[1.1e6,2.2e6,3.9e6][tier-1],k=Math.min(dpr,[1,1.5,2][tier-1],Math.sqrt(most/(w*h))),x=Math.round(w*k),y=Math.round(h*k);r.setPixelRatio(1);r.setSize(x,y,false);main.setSize(x,y);const q=tier>2?2:3;refl.setSize(Math.ceil(x/q),Math.ceil(y/q));ao.setSize(x>>1,y>>1);ao2.setSize(x>>1,y>>1);res.value.set(x>>1,y>>1);let a=x>>1,b=y>>1;gl.forEach((t,i)=>{a=Math.max(4,a>>1);b=Math.max(4,b>>1);t.setSize(a,b);OUT.uniforms['p'+i].value.set(1/a,1/b)});dust.material.uniforms.size.value=y*1.7
-  if(!fly)now=pose(slide);else fly.to=pose(slide)}
- return {r,cam,scene,items,stages,islands,build,warm,go,step,draw,size,pose,get tier(){return tier},set tier(t){tier=t;main.samples=t>1?4:2;main.dispose();key.shadow.mapSize.setScalar(t>2?2048:t>1?1536:1024);key.shadow.map?.dispose();key.shadow.map=null},
-  start(p){now={...pose(0),...p}},get flying(){return !!fly},get quiet(){return quiet},set quiet(q){quiet=q||calm},turn(x,y){orbit.X=clamp(orbit.X+x,-1.1,1.1);orbit.Y=clamp(orbit.Y+y,-.35,.75);busy=1},point(x,y){look.X=x;look.Y=y},wake(){busy=1},
-  frame(n){const it=items.find(q=>q.slide===n);if(!it)return null;const B=it.b.box,v=V(),k=[9,9,-9,-9];it.b.root.updateMatrixWorld(true);for(let i=0;i<8;i++){v.set(i&1?B.max.x:B.min.x,i&2?B.max.y:B.min.y,i&4?B.max.z:B.min.z).applyMatrix4(it.b.root.matrixWorld).project(cam);k[0]=Math.min(k[0],v.x*.5+.5);k[1]=Math.min(k[1],.5-v.y*.5);k[2]=Math.max(k[2],v.x*.5+.5);k[3]=Math.max(k[3],.5-v.y*.5)}return k.map(x=>+x.toFixed(3))}}
+ function warm(){const it=items.find(q=>q.b&&!q.on&&!q.s.scene)||items.at(-1),p=it.b.root.position.clone(),v=it.b.root.visible,l=[...rings.l.slice(0,1),thread.m,...hops.map(h=>h.q.m)],seen=l.map(q=>q.visible);it.b.show(.5,.2);it.b.root.visible=true;for(const q of l)q.visible=true;it.b.root.position.set(now.t.x,.2,now.t.z);draw();it.b.root.position.copy(p);l.forEach((q,i)=>q.visible=seen[i]);it.b.show(it.k,it.lift,it.isle?it.isle.y:0);it.b.root.visible=v;draw()}
+ function size(w,h,dpr=1){W=w;Hh=h;upright=h>w*1.02;RIDE[LAST].yaw=upright?1.2:.95;const most=[1.1e6,2.2e6,3.9e6][tier-1],k=Math.min(dpr,[1,1.5,2][tier-1],Math.sqrt(most/(w*h))),x=Math.round(w*k),y=Math.round(h*k);r.setPixelRatio(1);r.setSize(x,y,false);main.setSize(x,y);const q=tier>2?2:3;refl.setSize(Math.ceil(x/q),Math.ceil(y/q));ao.setSize(x>>1,y>>1);ao2.setSize(x>>1,y>>1);res.value.set(x>>1,y>>1);let a=x>>1,b=y>>1;gl.forEach((t,i)=>{a=Math.max(4,a>>1);b=Math.max(4,b>>1);t.setSize(a,b);OUT.uniforms['p'+i].value.set(1/a,1/b)});dust.material.uniforms.size.value=spark.m.material.uniforms.size.value=y*1.7
+  if(!fly)now=pose(slide);else if(fly.next)fly.next=pose(slide);else fly.to=pose(slide)}
+ return {r,cam,scene,items,stages,islands,build,warm,go,open,step,draw,size,pose,get rider(){return rider},get tier(){return tier},set tier(t){tier=t;main.samples=t>1?4:2;main.dispose();key.shadow.mapSize.setScalar(t>2?2048:t>1?1536:1024);key.shadow.map?.dispose();key.shadow.map=null},
+  set light(f){light=f},set low(y){low=y},get flying(){return !!fly},get quiet(){return quiet},set quiet(q){quiet=q||calm},turn(x,y){orbit.X=clamp(orbit.X+x,-1.1,1.1);orbit.Y=clamp(orbit.Y+y,-.35,.75);busy=1},point(x,y){look.X=x;look.Y=y},wake(){busy=1},
+  frame(n){const k=[9,9,-9,-9],v=V(),see=(B,m)=>{for(let i=0;i<8;i++){v.set(i&1?B.max.x:B.min.x,i&2?B.max.y:B.min.y,i&4?B.max.z:B.min.z).applyMatrix4(m).project(cam);k[0]=Math.min(k[0],v.x*.5+.5);k[1]=Math.min(k[1],.5-v.y*.5);k[2]=Math.max(k[2],v.x*.5+.5);k[3]=Math.max(k[3],.5-v.y*.5)}}
+   const l=items.filter(q=>q.slide===n&&(q.isle||q.high));for(const it of l){const B=it.b.box.clone();if(!it.isle)B.min.y=Math.max(B.min.y,-.3);it.b.root.updateMatrixWorld(true);see(B,it.b.root.matrixWorld)}if(PLACES[n]?.link&&rider){rider.root.updateMatrixWorld(true);see(new T.Box3(V(-1.5,-.1,-1.2),V(1.5,1.9,1.2)),rider.root.matrixWorld)}return k[0]>1?null:k.map(x=>+x.toFixed(3))}}
 }
 return {COLOR,PLACES,makeWorld}})();
 PARTS['player.js']=(()=>{
 const {makeWorld,PLACES}=PARTS['world.js'];
 const $=s=>document.querySelector(s),slides=[...document.querySelectorAll('.slide')],ticks=[...document.querySelectorAll('nav i')],canvas=$('#world'),flat=$('#flat'),body=document.body,LAST=slides.length
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),ask=new URLSearchParams(location.search)
-let at=-1,w=null,held=false,isFlat=false,awake=false
+let at=-1,w=null,held=false,isFlat=false,awake=false,opened=false,low=.515,late=0
 
 {const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true}),shape={'🟦':['#3b9bf5','M3 3h18v18H3z'],'🟨':['#fdcb2f','M3 3h18v18H3z'],'🟩':['#4cbf56','M3 3h18v18H3z'],'🩷':['#f79fc4','M12 21C5 16 2 12.500 2 8.500 2 5.500 4.300 3.500 7 3.500c2 0 4 1 5 3 1-2 3-3 5-3 2.700 0 5 2 5 5 0 4-3 7.500-10 12.500z']},ok={}
  const drawn=e=>{x.clearRect(0,0,24,24);x.fillStyle='#000';x.font='18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(e,1,19);const d=x.getImageData(0,0,24,24).data;for(let i=0;i<d.length;i+=4)if(d[i+3]>90&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])>40)return true;return false}
@@ -32462,22 +32705,25 @@ let at=-1,w=null,held=false,isFlat=false,awake=false
 
 const upright=()=>innerWidth<innerHeight*.98
 function fit(s){
- const t=s.querySelector('.t');if(!t)return;const up=upright(),low=innerHeight-(innerHeight<460?52:up?Math.max(70,innerHeight*.078):Math.max(70,innerHeight*.1)),room=low-t.getBoundingClientRect().top,most=up?Math.min(innerWidth*.072,50):Math.min(innerWidth*.0365,innerHeight*.064,92),least=up?15:innerHeight<460?12.5:15
- let a=least,b=most;for(let i=0;i<9;i++){const m=(a+b)/2;t.style.setProperty('--fs',m+'px');if(t.scrollHeight<=room&&t.scrollWidth<=t.clientWidth+1)a=m;else b=m}t.style.setProperty('--fs',a.toFixed(2)+'px')
+ const t=s.querySelector('.t'),up=upright(),push=y=>{document.documentElement.style.setProperty('--push',y.toFixed(1)+'px');low=.515+y/innerHeight;if(w)w.low=low};push(0);if(!t)return;const foot=innerHeight-(innerHeight<460?52:up?Math.max(innerHeight<700?70:84,innerHeight*.09):Math.max(70,innerHeight*.1)),room=foot-t.offsetTop-(t.offsetParent?.getBoundingClientRect().top||0),most=up?Math.min(innerWidth*.072,50):Math.min(innerWidth*.0365,innerHeight*.064,92),least=up?15:innerHeight<460?12.5:15
+ let a=least,b=most;for(let i=0;i<9;i++){const m=(a+b)/2;t.style.setProperty('--fs',m+'px');if(t.scrollHeight<=room&&t.scrollWidth<=t.clientWidth+1)a=m;else b=m}
+ for(a-=.1;;a-=.25){t.style.setProperty('--fs',Math.max(least,a).toFixed(2)+'px');if(a<=least||t.scrollHeight<=room)break}if(up)push(Math.max(0,Math.min(room-t.scrollHeight-innerHeight*.01,innerHeight*.17)))
 }
 
-const text=s=>s.textContent.replace(/\s+/g,' ').trim(),title=s=>s.dataset.title
+const text=s=>s.textContent.replace(/\s+/g,' ').trim(),title=s=>s.dataset.title,lines=s=>[...s.querySelectorAll('.t>h2,.t>p')]
+function turn(s,wait){clearTimeout(late);const l=lines(s);l.forEach((q,i)=>{q.classList.toggle('wait',wait&&i>0);q.classList.remove('lit')});if(wait&&l.length>1)late=setTimeout(()=>l.forEach(q=>q.classList.remove('wait')),9000)}
+const light=i=>{const q=slides[at]&&lines(slides[at])[i];if(q&&q.classList.contains('wait')){q.classList.remove('wait');q.classList.add('lit')}}
 function go(n,how='step'){
  n=Math.max(0,Math.min(LAST,n));if(n===at)return;const from=slides[at],to=slides[n],on=n>at;at=n
  for(const s of slides)s.classList.remove('on','fresh','samek','samel')
- body.classList.toggle('over',!to);body.classList.toggle('cross',how==='step'&&on&&!!from&&!!to&&(to.classList.contains('intro')||to.classList.contains('cover')));if(to){to.classList.add('on','fresh');fit(to);if(from){to.classList.toggle('samek',from.dataset.step===to.dataset.step&&!from.classList.contains('cover'));to.classList.toggle('samel',from.dataset.set===to.dataset.set&&!!to.dataset.set)}}
- ticks.forEach((q,i)=>{q.className=(q.classList.contains('big')?'big ':'')+(i<n?'done':i===n?'now':'')});for(const a of document.querySelectorAll('nav a')){if(to&&a.dataset.step===to.dataset.step)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')}
+ body.classList.toggle('over',!to);body.classList.toggle('cross',how==='step'&&on&&!!from&&!!to&&(to.classList.contains('intro')||to.classList.contains('cover')));if(to){to.classList.add('on','fresh');fit(to);turn(to,how==='step'&&on&&!!w&&!calm.matches);if(from){to.classList.toggle('samek',from.dataset.step===to.dataset.step&&!from.classList.contains('cover'));to.classList.toggle('samel',from.dataset.set===to.dataset.set&&!!to.dataset.set)}}
+ ticks.forEach((q,i)=>{q.className=(q.classList.contains('big')?'big ':q.classList.contains('dot')?'dot ':'')+(i<n?'done':i===n?'now':'')});for(const a of document.querySelectorAll('nav a')){if(to&&a.dataset.step===to.dataset.step)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')}
  $('#back').disabled=n===0;$('#next').disabled=n===LAST
- document.title=to?title(to):'The 4 steps';$('#say').textContent=to?text(to):''
+ document.title=to&&n?title(to):'The 4 steps';$('#say').textContent=to?text(to):''
  try{if(how!=='pop')history[how==='first'?'replaceState':'pushState'](null,'','#'+(to?to.id:'end'))}catch{}
  if(isFlat){show(n)}else if(w){if(calm.matches&&how!=='first'){body.classList.add('blink');setTimeout(()=>{w.go(n,true);awake=true;body.classList.remove('blink')},100)}else w.go(n,how==='first');awake=true}else if(!flat.hidden)show(n)
 }
-const find=h=>h==='#end'?LAST:slides.findIndex(s=>'#'+s.id===h)
+const find=h=>h==='#end'?LAST:slides.findIndex(s=>'#'+s.id===h||(' '+s.dataset.parts+' ').includes(' '+h.slice(1)+' '))
 $('#back').onclick=()=>go(at-1);$('#next').onclick=()=>go(at+1)
 $('footer').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(find(a.getAttribute('href')),'jump')}if(e.detail)document.activeElement?.blur?.()})
 addEventListener('popstate',()=>{const n=find(location.hash);if(n>=0)go(n,'pop')})
@@ -32506,12 +32752,12 @@ function test(){ // the best quality this computer can move smoothly
 function climb(){fine=0;ups++;const t=w.tier,s=scale;if(scale<1)scale=1;else w.tier++;size();if(cost()>13){w.tier=t;scale=s;size()}}
 function frame(t){
  raf=requestAnimationFrame(frame);if(document.hidden)return;const gap=t-last;if(!awake&&gap<(held||calm.matches?120:30))return;last=t
- if(built<1&&letters){built=w.build(burst);if(built>=1)size()}const dt=Math.min(.05,gap/1000);if(!awake&&(held||calm.matches)&&built>=1&&tested)return;awake=w.step(dt)||built<1;w.draw();if((built>=1||burst<9)&&!canvas.classList.contains('on')){canvas.classList.add('on');setTimeout(()=>{if(w)flat.hidden=true},950)}
+ if(built<1&&letters){built=w.build(burst);if(built>=1)size()}if(!opened&&w.rider){opened=true;w.open()}const dt=Math.min(.05,gap/1000);if(!awake&&(held||calm.matches)&&built>=1&&tested)return;awake=w.step(dt)||built<1;w.draw();if((built>=1||burst<9)&&opened&&!canvas.classList.contains('on')){canvas.classList.add('on');setTimeout(()=>{if(w)flat.hidden=true},950)}
  if(built>=1&&!tested&&!warming){warming=true;w.r.compileAsync(w.scene,w.cam).catch(()=>{}).then(()=>{if(w){w.warm();test()}})}if(tested&&awake&&gap<400&&!ask.has('q')){slow+=gap;if(++count>=40){const ms=slow/count;slow=count=0;if(ms>46){fine=0;if(w.tier>1)w.tier--;else if(scale>.7)scale=.7;else if(ms>140)return goFlat();size()}else if(ms>21)fine=0;else if(++fine>14&&ups<2&&(w.tier<best||scale<1))climb()}}
 }
 function begin(n){
  built=slow=count=0;warming=tested=false;burst=n?99:2
- w=makeWorld(canvas,{calm:calm.matches,tier:+ask.get('q')||best});w.quiet=held;size();w.go(n,true);awake=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)
+ w=makeWorld(canvas,{calm:calm.matches,tier:+ask.get('q')||best});w.quiet=held;w.low=low;w.light=light;size();w.go(n,true);awake=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)
 }
 canvas.addEventListener('webglcontextlost',e=>{
  e.preventDefault();if(!w)return;const old=w;w=null;cancelAnimationFrame(raf);canvas.classList.remove('on');try{old.r.dispose()}catch{}if(++losses>3)return goFlat();if(!document.hidden)best=Math.max(1,best-1);show(at)
@@ -32529,7 +32775,7 @@ function start(){
 }
 start()
 window.deck={go:n=>go(n,'first'),step:n=>go(n),get ready(){return letters},get at(){return at},get world(){return w},get flat(){return isFlat},slides:LAST,size,
- rest(n,sec=3){go(n,'first');if(!w)return null;built=w.build(99);warming=tested=true;w.go(n,true);for(let i=0;i<sec*30;i++)w.step(1/30);w.draw();return w.frame(n)},stop(){cancelAnimationFrame(raf)},run(){raf=requestAnimationFrame(frame)}}
+ rest(n,sec=3){opened=true;go(n,'first');if(!w)return null;built=w.build(99);warming=tested=true;w.go(n,true);for(let i=0;i<sec*30;i++)w.step(1/30);w.draw();return w.frame(n)},stop(){cancelAnimationFrame(raf)},run(){raf=requestAnimationFrame(frame)}}
 return {}})();
 </script>
 </body>
