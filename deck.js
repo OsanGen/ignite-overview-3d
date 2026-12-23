@@ -56,12 +56,12 @@
   function go(i, focus) {
     if (!scenes[i] || i === at) return;
     const forward = i > at, s = scenes[i]; at = i;
-    scenes.forEach((x, n) => { x.classList.toggle('active', n === i); x.classList.toggle('fresh', n === i && forward); });
+    scenes.forEach((x, n) => { x.classList.toggle('active', n === i); x.classList.toggle('fresh', n === i && forward && !paused); });
     all('.trail a').forEach(a => { const here = a.dataset.part === s.dataset.part; a.classList.toggle('here', here); here ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
     $('#number').textContent = i + 1;
     prev.disabled = i === 0; next.disabled = i === scenes.length - 1;
     $('#status').textContent = 'Slide ' + (i + 1) + ' of ' + scenes.length + '. ' + s.querySelector('h1,h2').textContent;
-    try { history.replaceState(null, '', '#' + s.id); } catch (e) {}
+    try { history[focus ? 'pushState' : 'replaceState'](null, '', '#' + s.id); } catch (e) {}   // after a link, the browser's Back returns here
     scrollTo(0, 0); if (focus) s.focus({ preventScroll: true });
     play(forward); getReady(i + 1);
   }
@@ -69,6 +69,8 @@
 
   prev.addEventListener('click', () => go(at - 1));
   next.addEventListener('click', () => go(at + 1));
+  // After a mouse click on Pause, Full screen or Previous, the space bar belongs to the slides again.
+  $('footer').addEventListener('click', e => { if (e.detail && !next.contains(e.target)) document.activeElement.blur(); });
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const i = find(a.getAttribute('href')); if (i >= 0) { e.preventDefault(); go(i, true); } });
   addEventListener('hashchange', () => { const i = find(location.hash); if (i >= 0) go(i); });
   document.addEventListener('keydown', e => {
@@ -82,7 +84,8 @@
   let x0 = null, y0 = 0;
   document.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
   document.addEventListener('touchend', e => {
-    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (x0 === null || (window.visualViewport && visualViewport.scale > 1.05)) return;   // zoomed in: a drag moves the view
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 55 && Math.abs(dx) > 1.8 * Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
