@@ -75,7 +75,7 @@
   addEventListener('hashchange', () => { const i = find(location.hash); if (i >= 0) go(i); });
   document.addEventListener('keydown', e => {
     if (e.altKey || e.metaKey || e.ctrlKey || e.repeat) return;
-    const onControl = e.target.closest && e.target.closest('button,a');
+    const onControl = e.target.closest && e.target.closest('button');
     const to = { ArrowRight: at + 1, PageDown: at + 1, ArrowLeft: at - 1, PageUp: at - 1, Home: 0, End: scenes.length - 1 }[e.key];
     if (to !== undefined) { e.preventDefault(); go(to); }
     else if (e.key === ' ' && !onControl) { e.preventDefault(); go(at + (e.shiftKey ? -1 : 1)); }
